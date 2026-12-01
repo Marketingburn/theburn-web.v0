@@ -5,6 +5,7 @@ import { GlassmorphismNav } from '@/components/glassmorphism-nav'
 import { Footer } from '@/components/footer'
 import Link from 'next/link'
 import { pushEvent } from '@/lib/analytics'
+import { withOrigin } from '@/lib/attribution'
 
 const questions = [
   {
@@ -200,13 +201,13 @@ export default function DiagnosticoExpres() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           nombre,
           email,
           empresa,
           quizResult: result,
           quizScore: totalScore,
-        }),
+        })),
       })
       if (res.ok) {
         pushEvent('lead_captured', {

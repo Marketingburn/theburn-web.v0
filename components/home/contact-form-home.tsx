@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ArrowRight, LoaderCircle } from "lucide-react"
 import { pushEvent } from "@/lib/analytics"
 import { EMAIL } from "@/lib/site-nav"
+import { withOrigin } from "@/lib/attribution"
 
 const field =
   "mt-2 w-full rounded-md border border-[#cfc6b7] bg-paper px-4 py-3 text-base text-ink placeholder:text-smoke/80 transition-[border-color,box-shadow] duration-150 focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-burn/40"
@@ -27,12 +28,12 @@ export function ContactFormHome() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           nombre: String(data.get("nombre") ?? "").trim(),
           email: String(data.get("email") ?? "").trim(),
           comentarios: String(data.get("comentarios") ?? "").trim(),
           necesidad: "Diagnóstico (formulario del home)",
-        }),
+        })),
       })
       if (!res.ok) throw new Error(String(res.status))
       pushEvent("contact_form_submit", { form_type: "contact", necesidad: "home" })

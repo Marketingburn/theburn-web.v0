@@ -6,6 +6,7 @@ import "./globals.css"
 import { PageTransition } from "@/components/page-transition"
 import { NavigationTransition } from "@/components/navigation-transition"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
+import { AttributionCapture } from "@/components/attribution-capture"
 import { ContactProvider } from "@/app/contact-context"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Barlow_Condensed, Barlow, JetBrains_Mono } from "next/font/google"
@@ -164,6 +165,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <PageTransition>{children}</PageTransition>
           </Suspense>
           <WhatsAppFloat />
+          <AttributionCapture />
         </ContactProvider>
         <SpeedInsights />
       </body>
