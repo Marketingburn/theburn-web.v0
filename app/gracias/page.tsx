@@ -55,7 +55,7 @@ export default function GraciasPage() {
               className="bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold px-8 py-4 rounded-full text-base transition-all duration-300 hover:scale-105 inline-flex items-center justify-center gap-2"
               style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
             >
-              Seguir en WhatsApp →
+              Seguir en WhatsApp
             </a>
             <Link
               href="/"

@@ -70,7 +70,7 @@ export function WebinarRegistrationForm({ dark = false }: { dark?: boolean }) {
         <textarea className={`${input} sm:col-span-2 min-h-24 resize-none`} placeholder="¿Qué te gustaría resolver o saber en el taller?" value={form.informacion} onChange={(e) => update('informacion', e.target.value)} />
       </div>
       <button type="submit" disabled={loading} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FF4500] px-5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#0A0A0A] disabled:opacity-60" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
-        {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Enviando…</> : <>Reservar mi cupo <span>→</span></>}
+        {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Enviando…</> : <>Reservar mi cupo</>}
       </button>
       <p className={`mt-4 text-center text-[10px] uppercase tracking-widest ${dark ? 'text-white/45' : 'text-[#938B82]'}`} style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>Martes 8 de septiembre · 20:00 hrs · Online</p>
       {error && <p className="mt-4 text-sm font-bold text-[#FF4500]" role="alert">{error}</p>}

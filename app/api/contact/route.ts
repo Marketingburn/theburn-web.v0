@@ -233,7 +233,7 @@ export async function POST(request: Request) {
           </table>
         </div>
         <div style="background: #FF4500; padding: 16px 24px; border-radius: 100px; text-align: center;">
-          <a href="mailto:${email}" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Responder a ${nombre} →</a>
+          <a href="mailto:${email}" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Responder a ${nombre}</a>
         </div>
         <p style="color: #938B82; font-size: 11px; text-align: center; margin-top: 24px; letter-spacing: 1px;">THEBURN.CL · SANTIAGO, CHILE</p>
       </div>`,
@@ -263,7 +263,7 @@ export async function POST(request: Request) {
           <p style="color: #938B82; font-size: 14px; line-height: 1.6; margin: 0;">Si tienes urgencia escríbenos por WhatsApp al +56 9 3650 4772.</p>`}
         </div>
         ${isQuizLead ? `<div style="background: #FF4500; padding: 16px 24px; border-radius: 100px; text-align: center; margin-bottom: 16px;">
-          <a href="https://theburn.cl/diagnostico" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Agendar diagnóstico comercial completo →</a>
+          <a href="https://theburn.cl/diagnostico" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Agendar diagnóstico comercial completo</a>
         </div>` : ''}
         <div style="background: #0A0A0A; padding: 20px 24px; border-radius: 12px; margin-bottom: 16px;">
           <p style="color: #938B82; font-size: 11px; letter-spacing: 2px; margin: 0 0 4px 0;">MENOS BLA, MÁS MARKETING.</p>

@@ -108,7 +108,7 @@ function ConsultoriaHero() {
                 className="bg-[#0A0A0A] hover:bg-[#1B1917] text-white font-bold px-8 py-4 rounded-full text-base transition-all duration-300 hover:scale-105 cursor-pointer"
                 style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
               >
-                Agendar Diagnóstico &nbsp;→
+                Agendar Diagnóstico
               </button>
               <button
                 className="border border-[#E8E3DA] text-[#938B82] hover:bg-white hover:border-[#FF4500]/40 hover:text-[#0A0A0A] font-medium px-8 py-4 rounded-full text-base transition-all duration-200 hover:scale-105 bg-transparent cursor-pointer"
@@ -653,7 +653,7 @@ function ClusterHubSection() {
                 className="text-[#FF4500] text-sm font-bold uppercase inline-flex items-center gap-1"
                 style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
               >
-                {label} &nbsp;→
+                {label}
               </a>
             </div>
           ))}
@@ -752,7 +752,7 @@ function CTASection() {
             className="bg-[#0A0A0A] hover:bg-[#1B1917] text-white font-bold px-10 py-5 rounded-full text-lg transition-all duration-300 hover:scale-105 cursor-pointer"
             style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
           >
-            Agendar Diagnóstico &nbsp;→
+            Agendar Diagnóstico
           </button>
         </div>
       </div>

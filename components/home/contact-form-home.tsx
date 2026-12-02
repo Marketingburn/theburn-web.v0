@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowRight, LoaderCircle } from "lucide-react"
+import { LoaderCircle } from "lucide-react"
 import { pushEvent } from "@/lib/analytics"
 import { EMAIL } from "@/lib/site-nav"
 import { withOrigin } from "@/lib/attribution"
@@ -81,11 +81,7 @@ export function ContactFormHome() {
           className="btn-press group inline-flex h-13 items-center gap-2 rounded-full bg-ink px-7 font-heading text-lg font-bold tracking-wide text-cream uppercase hover:bg-burn hover:text-ink disabled:cursor-wait disabled:opacity-70"
         >
           {sending ? "Enviando" : "Enviar mensaje"}
-          {sending ? (
-            <LoaderCircle aria-hidden className="size-5 animate-spin" />
-          ) : (
-            <ArrowRight aria-hidden className="tb-nudge-x size-5 transition-transform duration-200" />
-          )}
+          {sending && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
         </button>
         <p className="text-sm text-smoke" aria-live="polite">
           {status === "error" ? (

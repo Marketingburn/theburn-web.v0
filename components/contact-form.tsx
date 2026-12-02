@@ -200,7 +200,7 @@ export function ContactForm({ isModal = false, onSuccess, defaultNecesidad }: Co
             Enviando...
           </>
         ) : (
-          <>Enviar mensaje →</>
+          <>Enviar mensaje</>
         )}
       </button>
     </form>

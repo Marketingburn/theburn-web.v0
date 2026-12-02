@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { useInView } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 // Posiciones fijas (no aleatorias) para que el render de servidor y cliente coincidan.
@@ -83,7 +82,6 @@ export function BurnSection() {
               className="btn-press group inline-flex h-13 items-center gap-2 rounded-full bg-burn px-7 font-heading text-lg font-bold tracking-wide text-ink uppercase hover:bg-cream"
             >
               Agendar Diagnóstico
-              <ArrowRight aria-hidden className="tb-nudge-x size-5 transition-transform duration-200" />
             </a>
           </div>
           <a

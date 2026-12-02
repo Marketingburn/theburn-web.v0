@@ -54,7 +54,7 @@ export default function ContactPage() {
               className="inline-block text-[#FF4500] font-bold text-lg hover:text-[#FFFFFF] hover:bg-[#FF4500] px-6 py-2 rounded-full transition-all"
               style={{ fontFamily: 'var(--font-barlow-condensed)' }}
             >
-              WhatsApp: +56 9 3650 4772 →
+              WhatsApp: +56 9 3650 4772
             </TrackedLink>
             <p className="text-[#938B82] text-sm" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
               <TrackedLink

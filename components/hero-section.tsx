@@ -80,7 +80,7 @@ export function HeroSection() {
             className="w-full sm:w-auto bg-[#FF4500] text-white rounded-full px-5 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold transition-all duration-300 hover:bg-[#0A0A0A] hover:scale-105 hover:shadow-lg group cursor-pointer min-h-[44px] sm:min-h-auto flex items-center justify-center"
             style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
           >
-            <Link href="/diagnostico">Agendar Diagnóstico<ArrowRight /></Link>
+            <Link href="/diagnostico">Agendar Diagnóstico</Link>
           </Button>
 
           {/* Secondary CTA - Now visible on mobile too, but smaller */}

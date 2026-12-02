@@ -380,7 +380,7 @@ export default function DiagnosticoExpres() {
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
-                {isSubmitting ? 'Enviando...' : 'Ver mi diagnóstico →'}
+                {isSubmitting ? 'Enviando...' : 'Ver mi diagnóstico'}
               </button>
               <p className="text-center text-xs text-[#938B82]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
                 Sin spam. Resultado inmediato.
@@ -471,7 +471,7 @@ export default function DiagnosticoExpres() {
                     WebkitTapHighlightColor: 'transparent',
                   }}
                 >
-                  Agendar diagnóstico comercial →
+                  Agendar diagnóstico comercial
                 </Link>
               </div>
             </div>

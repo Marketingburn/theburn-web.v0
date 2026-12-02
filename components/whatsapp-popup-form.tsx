@@ -149,7 +149,7 @@ export function WhatsAppPopupForm({ onClose }: WhatsAppPopupFormProps) {
             Enviando...
           </>
         ) : (
-          <>Iniciar conversación →</>
+          <>Iniciar conversación</>
         )}
       </button>
     </form>

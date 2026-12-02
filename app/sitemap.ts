@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog-posts'
+import { caseStudies } from '@/lib/casos'
 
 const baseUrl = 'https://theburn.cl'
 
@@ -80,6 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/casos`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/autor/javier-troncoso`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
@@ -111,5 +118,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...blogRoutes]
+  const caseRoutes: MetadataRoute.Sitemap = caseStudies.map((caso) => ({
+    url: `${baseUrl}/casos/${caso.slug}`,
+    lastModified: new Date(caso.dateModifiedISO ?? caso.dateISO),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...blogRoutes, ...caseRoutes]
 }
