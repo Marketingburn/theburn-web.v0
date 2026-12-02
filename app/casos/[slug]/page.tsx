@@ -3,6 +3,11 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site/header"
 import { Reveal } from "@/components/site/reveal"
+import { Scramble } from "@/components/site/scramble"
+import { ReadingProgress } from "@/components/casos/reading-progress"
+import { CaseCifras } from "@/components/casos/case-cifras"
+import { ComparisonChart } from "@/components/casos/comparison-chart"
+import { FlowDiagram } from "@/components/casos/flow-diagram"
 import { Footer } from "@/components/footer"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { caseStudies, getCaseStudyBySlug } from "@/lib/casos"
@@ -96,11 +101,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     ],
   }
 
-  const sections: { label: string; title: string; body: string }[] = [
+  const sections: { label: string; title: string; body: string; flujo?: boolean }[] = [
     { label: "El problema", title: h.contexto ?? "Contexto", body: caso.contexto },
     { label: "Diagnóstico", title: h.diagnostico ?? "Diagnóstico", body: caso.diagnostico },
     { label: "La regla", title: h.estrategia ?? "Estrategia", body: caso.estrategia },
-    { label: "El sistema", title: h.implementacion ?? "Implementación", body: caso.implementacion },
+    { label: "El sistema", title: h.implementacion ?? "Implementación", body: caso.implementacion, flujo: true },
     { label: "Resultado", title: h.resultado ?? "Resultado", body: caso.resultado },
     { label: "Aprendizajes", title: h.aprendizajes ?? "Aprendizajes", body: caso.aprendizajes },
   ]
@@ -114,6 +119,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       >
         Saltar al contenido
       </a>
+      <ReadingProgress />
       <SiteHeader />
 
       <main id="contenido">
@@ -131,6 +137,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <h1 id="caso-title" className="mt-6 max-w-5xl font-heading text-title font-extrabold uppercase text-balance">
               {heading}
             </h1>
+            {caso.marcador && (
+              <p className="mt-6 inline-flex items-center gap-3 rounded-full border border-ink px-4 py-2 font-mono text-[11px] tracking-wide uppercase sm:text-xs sm:tracking-widest">
+                <span aria-hidden className="inline-block motion-safe:animate-pulse size-2 shrink-0 rounded-full bg-burn" />
+                <Scramble text={caso.marcador.toUpperCase()} delay={350} duration={1100} />
+              </p>
+            )}
             <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <p className="max-w-2xl text-lead text-ink/80">{caso.problema}</p>
               <dl className="grid gap-4 self-end border-t border-ink pt-5 font-mono text-xs tracking-widest uppercase">
@@ -169,7 +181,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </div>
               </Reveal>
             )}
-            {caso.kpis.length > 0 && (
+            {caso.comparacion && (
+              <Reveal>
+                <ComparisonChart data={caso.comparacion} />
+              </Reveal>
+            )}
+            {caso.cifras && caso.cifras.length > 0 ? (
+              <CaseCifras cifras={caso.cifras} />
+            ) : caso.kpis.length > 0 && (
               <ol className="mt-16 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line sm:grid-cols-2 lg:grid-cols-4">
                 {caso.kpis.map((kpi, i) => (
                   <Reveal key={kpi} as="li" index={i} className="flex flex-col bg-cream p-6 md:p-8">
@@ -188,7 +207,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <section aria-label="El caso paso a paso" className="border-t border-chart-line bg-paper py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="border-t border-ink">
-              {sections.map(({ label, title, body }, i) => (
+              {sections.map(({ label, title, body, flujo }, i) => (
                 <Reveal
                   key={label}
                   as="article"
@@ -200,6 +219,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     <h2 className="mt-3 font-heading text-3xl font-extrabold uppercase text-balance md:text-4xl">{title}</h2>
                   </div>
                   <p className="text-ink/80 md:pt-7">{body}</p>
+                  {flujo && caso.flujo && caso.flujo.length > 0 && (
+                    <div className="mt-4 md:col-span-2 md:col-start-2 md:mt-6">
+                      <p className="mb-6 font-mono text-[11px] tracking-widest text-smoke uppercase">Diagrama · el flujo</p>
+                      <FlowDiagram pasos={caso.flujo} />
+                    </div>
+                  )}
                 </Reveal>
               ))}
             </div>

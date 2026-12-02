@@ -33,6 +33,29 @@ export interface CaseStudy {
   >
   /** Preguntas frecuentes: se muestran en la página y generan FAQPage. */
   faqs?: CaseFaq[]
+  /** Marcador corto bajo el H1 (mono, animado). Solo cifras ya publicadas en el caso. */
+  marcador?: string
+  /** Cifras para los contadores animados. Si falta, se muestran los `kpis` como texto. */
+  cifras?: CaseCifra[]
+  /** Gráfico antes/después en minutos. Solo datos medidos. */
+  comparacion?: CaseComparacion
+  /** Pasos del sistema para el diagrama de flujo. `destacado` marca el paso humano. */
+  flujo?: { titulo: string; detalle: string; destacado?: boolean }[]
+}
+
+export type CaseCifra = {
+  valor: number
+  unidad: string
+  detalle: string
+}
+
+export type CaseComparacion = {
+  titulo: string
+  /** Máximo del eje, en minutos. */
+  escalaMax: number
+  antes: { etiqueta: string; desde: number; hasta: number; texto: string }
+  despues: { etiqueta: string; valor: number; texto: string }
+  nota?: string
 }
 
 /**
@@ -88,6 +111,26 @@ export const caseStudies: CaseStudy[] = [
       resultado: "¿Qué resultados dio el piloto?",
       aprendizajes: "¿Qué aprendimos?",
     },
+    marcador: "Armado: hasta 2 h · Revisión: 10 min",
+    cifras: [
+      { valor: 10, unidad: "min", detalle: "de revisión por informe, antes de 20 min a 2 h de armado" },
+      { valor: 50, unidad: "h", detalle: "de trabajo manual menos al mes" },
+      { valor: 5, unidad: "tipos", detalle: "de informe en la plantilla Word del cliente" },
+      { valor: 179, unidad: "fotos", detalle: "y 162 páginas analizadas en el diagnóstico" },
+    ],
+    comparacion: {
+      titulo: "Tiempo por informe",
+      escalaMax: 120,
+      antes: { etiqueta: "Antes · armado a mano", desde: 20, hasta: 120, texto: "20 min – 2 h" },
+      despues: { etiqueta: "Después · revisión del borrador", valor: 10, texto: "10 min" },
+      nota: "Medido en el piloto con informes reales. Antes se armaba el informe completo; ahora el jefe técnico revisa el borrador que arma el sistema.",
+    },
+    flujo: [
+      { titulo: "Fotos de terreno", detalle: "El inspector manda las fotos a un bot de Telegram, con texto o notas de voz." },
+      { titulo: "La IA ordena y lee", detalle: "Ordena las fotos por sector y ensayo, lee los valores y revisa series, fechas, unidades y promedios." },
+      { titulo: "Borrador en la plantilla", detalle: "Arma el informe en la plantilla Word del cliente, con lo que falta en rojo y lo que hay que confirmar en amarillo." },
+      { titulo: "El jefe técnico aprueba", detalle: "Revisa y aprueba desde el celular. El correo al cliente queda en borrador y nada se envía solo.", destacado: true },
+    ],
     faqs: [
       {
         pregunta: "¿Se puede automatizar un informe de inspección con IA sin perder control técnico?",

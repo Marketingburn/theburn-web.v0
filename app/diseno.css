@@ -221,6 +221,28 @@
   transform: translateY(0);
 }
 
+/* Barras del gráfico antes/después de los casos: crecen una vez al entrar en pantalla */
+.tb-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1100ms var(--ease-out);
+}
+.tb-bar-late {
+  transition-delay: 450ms;
+}
+.tb-bar-late2 {
+  transition-delay: 900ms;
+}
+[data-visible="true"] .tb-bar {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-bar {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ───────── Menú: desplegable de servicios y panel móvil (UI: < 300 ms) ───────── */
 .tb-pop {
   transform-origin: top left;
