@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/site/reveal"
@@ -42,8 +41,9 @@ const after = [
   "Un proceso comercial que no depende de una sola persona",
 ]
 
-// TODO(Jordan): reemplazar por casos reales documentados. Son plantillas de los casos que conviene crear.
-const cases = [
+// TODO(Jordan): reemplazar los que siguen marcados como "Ejemplo" por casos reales documentados.
+// Los que tienen `href` son casos publicados en /casos.
+const cases: { area: string; who: string; from: string; did: string; result: string; href?: string }[] = [
   {
     area: "Comercial",
     who: "Distribuidora industrial · 40 personas",
@@ -59,11 +59,12 @@ const cases = [
     result: "[Dato por medir: costo por reunión calificada]",
   },
   {
-    area: "Datos y operaciones",
-    who: "Importadora con tres sucursales",
-    from: "El margen por producto se calculaba a mano en Excel, una vez al mes y con retraso.",
-    did: "Dashboard en Power BI con márgenes, stock y pipeline, actualizado todos los días.",
-    result: "[Dato por medir: horas ahorradas y decisiones de precio]",
+    area: "Operaciones e IA",
+    who: "Empresa de inspección de soldadura y END",
+    from: "Unos 80 informes técnicos al mes armados a mano en Word, con fotos de terreno que llegaban por WhatsApp.",
+    did: "Sistema con IA que ordena las fotos, lee los valores y arma el borrador; el jefe técnico revisa y aprueba.",
+    result: "De hasta 2 horas de armado a 10 minutos de revisión por informe, y 50 horas de trabajo manual menos al mes.",
+    href: "/casos/automatizacion-informes-inspeccion-ia",
   },
 ]
 
@@ -225,7 +226,6 @@ export default function HomePage() {
                           className="group flex min-h-12 items-center justify-between gap-4 py-3 font-medium transition-colors duration-150 hover:text-burn-text"
                         >
                           {s.label}
-                          <ArrowUpRight aria-hidden className="tb-nudge size-4 shrink-0" />
                         </Link>
                       </li>
                     ))}
@@ -259,7 +259,6 @@ export default function HomePage() {
                   className="group mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider uppercase underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-burn-text"
                 >
                   Ver todos los casos
-                  <ArrowUpRight aria-hidden className="tb-nudge size-3.5" />
                 </Link>
               </Reveal>
             </div>
@@ -271,9 +270,11 @@ export default function HomePage() {
                     <span className="font-mono text-xs tracking-widest text-smoke uppercase">
                       Caso 0{i + 1} · {c.area}
                     </span>
-                    <span className="rounded-full border border-dashed border-burn-text px-2.5 py-1 font-mono text-[10px] tracking-wider text-burn-text uppercase">
-                      Ejemplo
-                    </span>
+                    {!c.href && (
+                      <span className="rounded-full border border-dashed border-burn-text px-2.5 py-1 font-mono text-[10px] tracking-wider text-burn-text uppercase">
+                        Ejemplo
+                      </span>
+                    )}
                   </div>
                   <h3 className="mt-6 font-heading text-3xl font-extrabold uppercase">{c.who}</h3>
                   <dl className="mt-6 grid gap-5 text-sm">
@@ -288,6 +289,14 @@ export default function HomePage() {
                   </dl>
                   <div className="mt-auto pt-8">
                     <p className="border-t border-ink pt-4 font-mono text-xs leading-relaxed text-ink">{c.result}</p>
+                    {c.href && (
+                      <Link
+                        href={c.href}
+                        className="group mt-4 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider uppercase underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-burn-text"
+                      >
+                        Ver el caso
+                      </Link>
+                    )}
                   </div>
                 </Reveal>
               ))}

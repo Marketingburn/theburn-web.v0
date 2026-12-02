@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as Dialog from "@radix-ui/react-dialog"
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import { Logo } from "@/components/site/logo"
 import { mainNav, serviceGroups } from "@/lib/site-nav"
 import { cn } from "@/lib/utils"
@@ -107,7 +107,6 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
                             className="group flex min-h-10 items-center justify-between gap-3 py-1.5 text-[15px] leading-snug font-medium transition-colors duration-150 hover:text-burn-text"
                           >
                             {s.label}
-                            <ArrowUpRight aria-hidden className="tb-nudge size-3.5 shrink-0" />
                           </Link>
                         </li>
                       ))}
@@ -128,7 +127,6 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
                     3 semanas · $500.000 + IVA
                   </span>
                 </span>
-                <ArrowUpRight aria-hidden className="tb-nudge size-4 text-burn" />
               </Link>
             </div>
           </div>

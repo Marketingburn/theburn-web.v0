@@ -46,7 +46,7 @@ y enlaza a todos los servicios y contenidos del clúster.
 | `/blog/agencia-marketing-comercial-b2b-chile` | agencia marketing y ventas B2B Chile | Informacional |
 | `/blog/como-aumentar-ventas-b2b-chile-2026` | cómo aumentar ventas B2B Chile | Informacional |
 | `/autor/javier-troncoso` | — | Autoridad editorial (E-E-A-T) |
-| `/casos` y `/casos/[slug]` | — | Estructura técnica, sin contenido inventado |
+| `/casos` y `/casos/[slug]` | — | Hub indexable + primer caso publicado (2-dic-2026): `/casos/automatizacion-informes-inspeccion-ia` |
 | `/feed.xml` | — | RSS del blog |
 
 Cada landing transaccional usa el componente compartido `components/transactional-landing.tsx`
@@ -69,7 +69,7 @@ y su contenido vive en `lib/transactional-landings.ts`.
 - **Landings**: `Service` + `BreadcrumbList` en `components/transactional-landing.tsx`.
 - **Blog**: `BlogPosting` (con `image`) + `BreadcrumbList` en `app/blog/[slug]/page.tsx`.
 - **Autor**: `Person` en `app/autor/javier-troncoso/page.tsx`.
-- **Casos**: `Article` + `BreadcrumbList`, listo para cuando existan casos reales.
+- **Casos**: `Article` + `BreadcrumbList` + `FAQPage` (si el caso trae `faqs`), en un solo `@graph`.
 
 Todo el structured data usa únicamente información visible en la página. No se inventaron
 datos, cifras ni testimonios.
@@ -145,3 +145,10 @@ registrado como `alternate` en la metadata raíz.
    completar `lib/casos.ts` y quitar el `noindex` de `/casos`.
 5. Considerar habilitar un teléfono clicable (`tel:`) si la empresa quiere ese canal
    además de WhatsApp.
+
+## Actualización 2-dic-2026 · primer caso publicado
+
+- Se publicó `/casos/automatizacion-informes-inspeccion-ia` (cliente anónimo, datos confirmados por el cliente).
+- `/casos` pasó a `index, follow` y entró al sitemap junto con cada caso (`caseStudies`).
+- `CaseStudy` suma campos opcionales: `titulo`, `seoTitle`, `metaDescription`, `resumen`, `encabezados`, `faqs`.
+- Enlaces al caso desde el home (tarjeta 3 de casos), `/servicios/consultoria-operacional` y `/automatizacion-comercial`.

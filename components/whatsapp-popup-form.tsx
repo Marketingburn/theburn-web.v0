@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Building2, Phone, Loader2 } from 'lucide-react';
 import { pushEvent } from '@/lib/analytics';
+import { withOrigin } from '@/lib/attribution';
 
 interface WhatsAppPopupFormProps {
   onClose?: () => void;
@@ -55,10 +56,10 @@ export function WhatsAppPopupForm({ onClose }: WhatsAppPopupFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           ...formData,
           necesidad: 'Popup WhatsApp Flotante',
-        }),
+        })),
       });
 
       if (!response.ok) throw new Error('Error en el servidor');
@@ -148,7 +149,7 @@ export function WhatsAppPopupForm({ onClose }: WhatsAppPopupFormProps) {
             Enviando...
           </>
         ) : (
-          <>Iniciar conversación →</>
+          <>Iniciar conversación</>
         )}
       </button>
     </form>

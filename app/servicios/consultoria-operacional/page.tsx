@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import { ContactForm } from "@/components/contact-form"
@@ -109,7 +110,7 @@ function OperacionalHero() {
                 className="bg-[#0A0A0A] hover:bg-[#1B1917] text-white font-bold px-8 py-4 rounded-full text-base transition-all duration-300 hover:scale-105 cursor-pointer"
                 style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
               >
-                Agendar Diagnóstico &nbsp;→
+                Agendar Diagnóstico
               </button>
               <button
                 className="border border-[#E8E3DA] text-[#938B82] hover:bg-white hover:border-[#FF4500]/40 hover:text-[#0A0A0A] font-medium px-8 py-4 rounded-full text-base transition-all duration-200 hover:scale-105 bg-transparent cursor-pointer"
@@ -394,7 +395,7 @@ function ProblemSection() {
             className="flex-shrink-0 bg-[#0A0A0A] text-white hover:bg-[#1B1917] font-bold px-8 py-4 rounded-full text-base transition-all duration-300 hover:scale-105 cursor-pointer whitespace-nowrap"
             style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
           >
-            Agendar Diagnóstico &nbsp;→
+            Agendar Diagnóstico
           </button>
         </div>
       </div>
@@ -586,7 +587,7 @@ function DifferentiatorSection() {
             className="flex-shrink-0 bg-[#FF4500] hover:bg-[#FF6B20] text-[#0A0A0A] font-bold px-8 py-4 rounded-full text-base transition-all duration-300 hover:scale-105 cursor-pointer whitespace-nowrap"
             style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
           >
-            Agendar Diagnóstico &nbsp;→
+            Agendar Diagnóstico
           </button>
         </div>
       </div>
@@ -638,9 +639,42 @@ function CTASection() {
             className="bg-[#0A0A0A] hover:bg-[#1B1917] text-white font-bold px-10 py-5 rounded-full text-lg transition-all duration-300 hover:scale-105 cursor-pointer"
             style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.02em" }}
           >
-            Agendar Diagnóstico &nbsp;→
+            Agendar Diagnóstico
           </button>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// CASO RELACIONADO
+// ---------------------------------------------------------------------------
+
+function CaseLinkSection() {
+  return (
+    <section className="bg-white px-4 py-16 sm:py-20 border-t border-[#E8E3DA]">
+      <div className="max-w-3xl mx-auto">
+        <p className="text-xs uppercase tracking-widest text-[#FF4500] mb-3" style={{ fontFamily: "var(--font-jetbrains-mono)" }}>
+          Caso real
+        </p>
+        <h2
+          className="text-3xl sm:text-4xl font-black uppercase text-[#0A0A0A] text-balance leading-none"
+          style={{ fontFamily: "var(--font-barlow-condensed)", lineHeight: "0.92" }}
+        >
+          Informes de inspección con IA: de hasta 2 horas de armado a 10 minutos de revisión
+        </h2>
+        <p className="mt-4 text-[#5A5650] leading-relaxed" style={{ fontFamily: "var(--font-barlow)" }}>
+          Un diagnóstico de 3 semanas mostró que el tiempo no se iba en la parte técnica, sino en el armado repetitivo.
+          Así lo resolvimos con una empresa chilena de inspección de soldadura y END.
+        </p>
+        <Link
+          href="/casos/automatizacion-informes-inspeccion-ia"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase text-[#0A0A0A] underline decoration-[#FF4500] underline-offset-4 hover:text-[#FF4500]"
+          style={{ fontFamily: "var(--font-barlow-condensed)", letterSpacing: "0.04em" }}
+        >
+          Ver el caso
+        </Link>
       </div>
     </section>
   )
@@ -666,6 +700,7 @@ export default function ConsultoriaOperacionalPage() {
         <ProblemSection />
         <WhatWeDoSection />
         <DifferentiatorSection />
+        <CaseLinkSection />
         <CTASection />
         <section id="contacto" className="bg-[#0A0A0A] py-16 px-4">
           <div className="max-w-2xl mx-auto">

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { withOrigin } from '@/lib/attribution'
 
 interface CampaignFormProps {
   variant?: 'hero' | 'closing'
@@ -41,13 +42,13 @@ export function CampaignForm({ variant = 'hero' }: CampaignFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           nombre: formData.nombre,
           whatsapp: formData.whatsapp,
           email: formData.email,
           comentarios: formData.comentarios,
           necesidad: 'Diagnóstico Gratis - Meta Ads',
-        }),
+        })),
       })
 
       if (!response.ok) throw new Error('Error al enviar')

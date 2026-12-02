@@ -2,7 +2,6 @@
 
 import { useRef } from "react"
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Scramble } from "@/components/site/scramble"
 
@@ -118,7 +117,6 @@ export function Hero() {
               className="btn-press group inline-flex h-13 items-center gap-2 rounded-full bg-burn px-7 font-heading text-lg font-bold tracking-wide text-ink uppercase hover:bg-ink hover:text-cream"
             >
               Agendar Diagnóstico
-              <ArrowRight aria-hidden className="tb-nudge-x size-5 transition-transform duration-200" />
             </a>
             <a
               href="#metodo"

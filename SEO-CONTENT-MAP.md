@@ -24,7 +24,8 @@ Mapa de contenido del clúster "Consultoría Comercial B2B". Página padre del c
 | `/blog/agencia-marketing-comercial-b2b-chile` | agencia marketing y ventas B2B Chile | Informacional (MOFU) | Blog | Ver la agencia de marketing y ventas B2B | `/agencia-marketing-ventas-b2b`, `/servicios/funnel-digital-performance` |
 | `/blog/como-aumentar-ventas-b2b-chile-2026` | cómo aumentar ventas B2B Chile | Informacional (BOFU) | Blog | Ver implementación de procesos comerciales | `/estrategia-comercial`, `/consultoria-comercial-b2b`, `/diagnostico` |
 | `/autor/javier-troncoso` | — | Autoridad (E-E-A-T) | Blog | — | Todos los artículos del autor |
-| `/casos` | — | Estructura técnica (sin publicar) | Hub | Solicitar diagnóstico | `/blog`, `/diagnostico` |
+| `/casos` | — | Hub de casos (indexable) | Hub | Solicitar diagnóstico | `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
+| `/casos/automatizacion-informes-inspeccion-ia` | automatización de informes técnicos con IA; informes de inspección / END; software para empresas de inspección; IA para informes de terreno | Caso (BOFU) | `/casos`, home, `/servicios/consultoria-operacional`, `/automatizacion-comercial` | Solicitar diagnóstico | `/servicios/consultoria-operacional`, `/automatizacion-comercial`, `/diagnostico` |
 
 Notas:
 - Todos los artículos comparten un CTA final BOFU hacia `/diagnostico`

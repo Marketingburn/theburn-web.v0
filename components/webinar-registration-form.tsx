@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Check, Loader2 } from 'lucide-react'
+import { withOrigin } from '@/lib/attribution'
 
 const inputClass = 'w-full min-h-12 rounded-2xl border border-black/10 bg-[#F5F1EA] px-4 py-3 text-sm text-[#0A0A0A] placeholder:text-[#938B82] outline-none transition focus:border-[#FF4500] focus:ring-2 focus:ring-[#FF4500]/10'
 const darkInputClass = 'w-full min-h-12 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/50 outline-none transition focus:border-[#FF4500] focus:ring-2 focus:ring-[#FF4500]/20'
@@ -26,14 +27,14 @@ export function WebinarRegistrationForm({ dark = false }: { dark?: boolean }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           nombre: form.nombre,
           email: form.email,
           empresa: form.empresa,
           whatsapp: form.whatsapp,
           comentarios: `Webinar · Cantidad de productos: ${form.productos || 'No indica'} · Qué quiere saber: ${form.informacion || 'No indica'}`,
           necesidad: 'Taller Ejecutivo - De Sell Out a Prioridades Comerciales',
-        }),
+        })),
       })
       if (!response.ok) throw new Error('request failed')
       setSent(true)
@@ -69,7 +70,7 @@ export function WebinarRegistrationForm({ dark = false }: { dark?: boolean }) {
         <textarea className={`${input} sm:col-span-2 min-h-24 resize-none`} placeholder="¿Qué te gustaría resolver o saber en el taller?" value={form.informacion} onChange={(e) => update('informacion', e.target.value)} />
       </div>
       <button type="submit" disabled={loading} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FF4500] px-5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#0A0A0A] disabled:opacity-60" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
-        {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Enviando…</> : <>Reservar mi cupo <span>→</span></>}
+        {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Enviando…</> : <>Reservar mi cupo</>}
       </button>
       <p className={`mt-4 text-center text-[10px] uppercase tracking-widest ${dark ? 'text-white/45' : 'text-[#938B82]'}`} style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>Martes 8 de septiembre · 20:00 hrs · Online</p>
       {error && <p className="mt-4 text-sm font-bold text-[#FF4500]" role="alert">{error}</p>}

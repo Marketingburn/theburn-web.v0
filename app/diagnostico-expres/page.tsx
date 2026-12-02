@@ -5,6 +5,7 @@ import { GlassmorphismNav } from '@/components/glassmorphism-nav'
 import { Footer } from '@/components/footer'
 import Link from 'next/link'
 import { pushEvent } from '@/lib/analytics'
+import { withOrigin } from '@/lib/attribution'
 
 const questions = [
   {
@@ -200,13 +201,13 @@ export default function DiagnosticoExpres() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: JSON.stringify(withOrigin({
           nombre,
           email,
           empresa,
           quizResult: result,
           quizScore: totalScore,
-        }),
+        })),
       })
       if (res.ok) {
         pushEvent('lead_captured', {
@@ -379,7 +380,7 @@ export default function DiagnosticoExpres() {
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
-                {isSubmitting ? 'Enviando...' : 'Ver mi diagnóstico →'}
+                {isSubmitting ? 'Enviando...' : 'Ver mi diagnóstico'}
               </button>
               <p className="text-center text-xs text-[#938B82]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>
                 Sin spam. Resultado inmediato.
@@ -470,7 +471,7 @@ export default function DiagnosticoExpres() {
                     WebkitTapHighlightColor: 'transparent',
                   }}
                 >
-                  Agendar diagnóstico comercial →
+                  Agendar diagnóstico comercial
                 </Link>
               </div>
             </div>

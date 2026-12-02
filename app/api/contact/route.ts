@@ -103,6 +103,31 @@ async function sendEmail(
   return response.json();
 }
 
+// Escapa texto del usuario antes de insertarlo en el HTML del correo.
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+}
+
+type Touch = Record<string, string | undefined>;
+
+// Resume un toque (primera o última visita) en una línea legible.
+function describeTouch(t?: Touch): string {
+  if (!t || typeof t !== 'object') return 'Sin datos';
+  const canal = t.gclid
+    ? 'Google Ads'
+    : t.fbclid
+      ? 'Meta Ads'
+      : t.utm_source
+        ? [t.utm_source, t.utm_medium].filter(Boolean).join(' / ')
+        : t.referrer
+          ? `Referencia: ${t.referrer}`
+          : 'Directo';
+  const extra = [t.utm_campaign && `campaña ${t.utm_campaign}`, t.utm_term && `término "${t.utm_term}"`, t.landing && `entró por ${t.landing}`]
+    .filter(Boolean)
+    .join(' · ');
+  return esc(extra ? `${canal} — ${extra}` : canal);
+}
+
 export async function POST(request: Request) {
   try {
     const BREVO_API_KEY = process.env.BREVO_API_KEY;
@@ -127,6 +152,8 @@ export async function POST(request: Request) {
       necesidad,
       quizResult,
       quizScore,
+      origen,
+      pagina,
     } = body;
 
     const telefonoFinal = telefono || whatsapp || 'No indicado';
@@ -184,6 +211,14 @@ export async function POST(request: Request) {
               <td style="padding: 12px 0; color: #0A0A0A;">${telefonoFinal}</td>
             </tr>
             <tr style="border-bottom: 1px solid #F5F1EA;">
+              <td style="padding: 12px 0; color: #938B82; font-size: 12px; letter-spacing: 1px;">ORIGEN</td>
+              <td style="padding: 12px 0; color: #0A0A0A;">${describeTouch(origen?.ultimo)}${origen?.primero && describeTouch(origen.primero) !== describeTouch(origen.ultimo) ? `<br><span style="color: #938B82; font-size: 13px;">Primera visita: ${describeTouch(origen.primero)}</span>` : ''}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #F5F1EA;">
+              <td style="padding: 12px 0; color: #938B82; font-size: 12px; letter-spacing: 1px;">FORMULARIO EN</td>
+              <td style="padding: 12px 0; color: #0A0A0A;">${esc(pagina) || 'No indicado'}</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #F5F1EA;">
               <td style="padding: 12px 0; color: #938B82; font-size: 12px; letter-spacing: 1px;">WEB</td>
               <td style="padding: 12px 0; color: #0A0A0A;">${web || 'No indicado'}</td>
             </tr>
@@ -198,7 +233,7 @@ export async function POST(request: Request) {
           </table>
         </div>
         <div style="background: #FF4500; padding: 16px 24px; border-radius: 100px; text-align: center;">
-          <a href="mailto:${email}" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Responder a ${nombre} →</a>
+          <a href="mailto:${email}" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Responder a ${nombre}</a>
         </div>
         <p style="color: #938B82; font-size: 11px; text-align: center; margin-top: 24px; letter-spacing: 1px;">THEBURN.CL · SANTIAGO, CHILE</p>
       </div>`,
@@ -228,7 +263,7 @@ export async function POST(request: Request) {
           <p style="color: #938B82; font-size: 14px; line-height: 1.6; margin: 0;">Si tienes urgencia escríbenos por WhatsApp al +56 9 3650 4772.</p>`}
         </div>
         ${isQuizLead ? `<div style="background: #FF4500; padding: 16px 24px; border-radius: 100px; text-align: center; margin-bottom: 16px;">
-          <a href="https://theburn.cl/diagnostico" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Agendar diagnóstico comercial completo →</a>
+          <a href="https://theburn.cl/diagnostico" style="color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 14px;">Agendar diagnóstico comercial completo</a>
         </div>` : ''}
         <div style="background: #0A0A0A; padding: 20px 24px; border-radius: 12px; margin-bottom: 16px;">
           <p style="color: #938B82; font-size: 11px; letter-spacing: 2px; margin: 0 0 4px 0;">MENOS BLA, MÁS MARKETING.</p>

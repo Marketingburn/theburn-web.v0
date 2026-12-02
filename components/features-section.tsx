@@ -160,7 +160,6 @@ export function FeaturesSection() {
                   style={{ fontFamily: "var(--font-barlow-condensed)" }}
                 >
                   Ver servicio
-                  <span className="group-hover/btn:translate-x-1 transition-transform duration-200">→</span>
                 </Link>
               </div>
             ))}

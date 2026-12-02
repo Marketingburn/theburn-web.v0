@@ -252,7 +252,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                   eventParams={{ service: relatedService.label, article: post.slug }}
                   className="inline-flex items-center gap-2 text-[#0A0A0A] font-bold underline underline-offset-2 hover:text-[#FF4500]"
                 >
-                  {relatedService.label} →
+                  {relatedService.label}
                 </TrackedLink>
               </div>
             )}

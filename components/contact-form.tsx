@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, User, Mail, MessageCircle, Globe, MessageSquare, Loader2 } from 'lucide-react';
 import { pushEvent } from '@/lib/analytics';
+import { withOrigin } from '@/lib/attribution';
 
 interface ContactFormProps {
   isModal?: boolean;
@@ -54,7 +55,7 @@ export function ContactForm({ isModal = false, onSuccess, defaultNecesidad }: Co
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(withOrigin(formData)),
       });
 
       if (!response.ok) throw new Error('Error en el servidor');
@@ -199,7 +200,7 @@ export function ContactForm({ isModal = false, onSuccess, defaultNecesidad }: Co
             Enviando...
           </>
         ) : (
-          <>Enviar mensaje →</>
+          <>Enviar mensaje</>
         )}
       </button>
     </form>
