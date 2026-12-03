@@ -16,13 +16,28 @@ const label = "font-mono text-xs tracking-widest text-ink uppercase"
  * Formulario mínimo del home. Usa la misma API que el resto del sitio (/api/contact),
  * registra el evento en GTM y lleva a /gracias, igual que el formulario anterior.
  */
-export function ContactFormHome() {
+type Props = {
+  /** Texto que llega en el correo como "necesidad". */
+  necesidad?: string
+  /** Pide WhatsApp (obligatorio). */
+  telefono?: boolean
+  /** Pregunta de selección única; la respuesta se suma a "necesidad". */
+  pregunta?: { label: string; opciones: string[] }
+}
+
+export function ContactFormHome({
+  necesidad = "Diagnóstico (formulario del home)",
+  telefono = false,
+  pregunta,
+}: Props = {}) {
   const router = useRouter()
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    const respuesta = String(data.get("pregunta") ?? "").trim()
+    const necesidadFinal = respuesta ? `${necesidad} · ${pregunta?.label} ${respuesta}` : necesidad
     setStatus("sending")
     try {
       const res = await fetch("/api/contact", {
@@ -31,12 +46,16 @@ export function ContactFormHome() {
         body: JSON.stringify(withOrigin({
           nombre: String(data.get("nombre") ?? "").trim(),
           email: String(data.get("email") ?? "").trim(),
+          ...(telefono && { whatsapp: String(data.get("whatsapp") ?? "").trim() }),
           comentarios: String(data.get("comentarios") ?? "").trim(),
-          necesidad: "Diagnóstico (formulario del home)",
+          necesidad: necesidadFinal,
         })),
       })
       if (!res.ok) throw new Error(String(res.status))
-      pushEvent("contact_form_submit", { form_type: "contact", necesidad: "home" })
+      pushEvent("contact_form_submit", {
+        form_type: "contact",
+        necesidad: necesidad === "Diagnóstico (formulario del home)" ? "home" : necesidadFinal,
+      })
       router.push("/gracias")
     } catch {
       setStatus("error")
@@ -61,15 +80,48 @@ export function ContactFormHome() {
           <input id="email" name="email" type="email" autoComplete="email" required className={field} />
         </div>
       </div>
+      {telefono && (
+        <div>
+          <label htmlFor="whatsapp" className={label}>
+            WhatsApp
+          </label>
+          <input
+            id="whatsapp"
+            name="whatsapp"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            required
+            placeholder="+56 9 1234 5678"
+            className={field}
+          />
+        </div>
+      )}
+      {pregunta && (
+        <fieldset>
+          <legend className={label}>{pregunta.label}</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {pregunta.opciones.map((op) => (
+              <label
+                key={op}
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-[#cfc6b7] bg-paper px-4 py-3 text-base transition-colors duration-150 hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-cream"
+              >
+                <input type="radio" name="pregunta" value={op} className="size-4 accent-[#ff4500]" />
+                {op}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div>
         <label htmlFor="comentarios" className={label}>
-          Cuéntanos tu caso
+          {pregunta ? "Cuéntanos tu caso (opcional)" : "Cuéntanos tu caso"}
         </label>
         <textarea
           id="comentarios"
           name="comentarios"
           rows={5}
-          required
+          required={!pregunta}
           placeholder="Qué vende tu empresa, cómo llegan hoy los clientes y qué te gustaría ordenar primero."
           className={`${field} resize-y`}
         />

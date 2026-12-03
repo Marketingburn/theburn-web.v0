@@ -60,7 +60,7 @@ export const footerNav: { label: string; links: NavLink[] }[] = [
     label: "Empresa",
     links: [
       { label: "Inicio", href: "/" },
-      { label: "Diagnóstico comercial", href: "/diagnostico" },
+      { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" },
       { label: "Diagnóstico exprés", href: "/diagnostico-expres" },
       { label: "Casos", href: "/casos" },
       { label: "Blog", href: "/blog" },

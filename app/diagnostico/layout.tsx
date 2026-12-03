@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Diagnóstico Comercial para Empresas en Chile | The Burn",
+  title: "Diagnóstico de Marketing, Ventas e IA para Empresas | The Burn",
   description:
-    "Analizamos tu negocio en 3 semanas: márgenes, pipeline, proceso comercial y marketing. Roadmap de crecimiento con datos reales. $500.000 CLP + IVA.",
+    "En 3 semanas revisamos marketing, proceso comercial y tareas que la IA puede automatizar. Roadmap con datos reales. $500.000 CLP + IVA.",
   alternates: {
     canonical: "https://theburn.cl/diagnostico",
   },
