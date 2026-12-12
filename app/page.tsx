@@ -10,6 +10,7 @@ import { ContactFormHome } from "@/components/home/contact-form-home"
 import { COUNTRIES, serviceGroups } from "@/lib/site-nav"
 import { industries } from "@/lib/industry-landings"
 import { blogPosts } from "@/lib/blog-posts"
+import { caseStudies } from "@/lib/casos"
 
 export const metadata: Metadata = {
   title: "Consultora de IA, Marketing y Comercial B2B en Chile | The Burn",
@@ -78,17 +79,17 @@ const faqJsonLd = {
 
 const latestPosts = [...blogPosts].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3)
 
-// Solo casos reales publicados en /casos. No agregar ejemplos ni datos por medir.
-const cases: { area: string; who: string; from: string; did: string; result: string; href?: string }[] = [
-  {
-    area: "Operaciones e IA",
-    who: "Empresa de inspección de soldadura y END",
-    from: "Unos 80 informes técnicos al mes armados a mano en Word, con fotos de terreno que llegaban por WhatsApp.",
-    did: "Sistema con IA que ordena las fotos, lee los valores y arma el borrador; el jefe técnico revisa y aprueba.",
-    result: "De hasta 2 horas de armado a 10–15 minutos de revisión por informe, y 45–50 horas de trabajo manual menos al mes.",
-    href: "/casos/automatizacion-informes-inspeccion-ia",
-  },
-]
+// Solo casos reales publicados en /casos (lib/casos.ts). Los tres primeros van en la home.
+const cases: { area: string; who: string; from: string; did: string; result: string; href?: string }[] = caseStudies
+  .slice(0, 3)
+  .map((c) => ({
+    area: c.industria.split(" · ")[0],
+    who: c.cliente,
+    from: c.problema,
+    did: c.queHicimos ?? c.implementacion,
+    result: c.kpis[0] ?? c.resultado,
+    href: `/casos/${c.slug}`,
+  }))
 
 function SectionLabel({ n, children }: { n: string; children: React.ReactNode }) {
   return (
