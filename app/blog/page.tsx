@@ -62,7 +62,7 @@ export default function BlogPage() {
       <section className="px-4 py-20 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.map((post) => (
+            {[...blogPosts].sort((a, b) => (a.dateISO < b.dateISO ? 1 : -1)).map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <article className="group h-full p-6 rounded-2xl border border-[#E8E3DA] bg-white hover:border-[#FF4500]/30 transition-all duration-300 cursor-pointer hover:shadow-lg">
                   {/* Category Badge */}

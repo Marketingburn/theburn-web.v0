@@ -8,6 +8,9 @@ Mapa de contenido del clúster "Consultoría Comercial B2B". Página padre del c
 | URL | Keyword principal | Intención | Página padre | CTA principal | Artículos/páginas relacionadas |
 |---|---|---|---|---|---|
 | `/servicios/implementacion-ia` | implementación de IA en empresas; agentes de IA para empresas; automatización de procesos con IA | Hub IA / Transaccional | Home | Conversemos sobre tu negocio | `/casos/automatizacion-informes-inspeccion-ia`, `/automatizacion-comercial`, `/servicios/automatizacion-marketing`, `/diagnostico` |
+| `/servicios/implementacion-ia/informes-tecnicos-con-ia` | informes técnicos con IA; automatizar informes de inspección | Transaccional | `/servicios/implementacion-ia` | Conversemos sobre tu negocio | `/servicios/implementacion-ia`, `/diagnostico` |
+| `/servicios/implementacion-ia/cotizaciones-con-ia` | cotizaciones con IA; automatizar cotizaciones | Transaccional | `/servicios/implementacion-ia` | Conversemos sobre tu negocio | `/servicios/implementacion-ia`, `/diagnostico` |
+| `/servicios/implementacion-ia/seguimiento-de-clientes-con-ia` | seguimiento de clientes con IA; seguimiento comercial automático | Transaccional | `/servicios/implementacion-ia` | Conversemos sobre tu negocio | `/servicios/implementacion-ia`, `/diagnostico` |
 | `/servicios/consultoria-comercial` | consultoría comercial | Hub / Transaccional | Home | Agendar diagnóstico | Los 7 servicios/landings del clúster + 6 artículos |
 | `/consultora-comercial-santiago` | consultora comercial Santiago | Transaccional | Hub | Conversemos sobre tu negocio | `/blog/consultora-comercial-santiago`, `/diagnostico`, `/servicios/consultoria-comercial` |
 | `/consultoria-comercial-b2b` | consultoría comercial B2B | Transaccional | Hub | Conversemos sobre tu negocio | `/servicios/funnel-digital-performance`, `/servicios/business-intelligence-power-bi`, `/blog` |

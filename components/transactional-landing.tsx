@@ -11,11 +11,11 @@ import { landingPath, type TransactionalLanding as LandingData } from "@/lib/tra
 const siteUrl = "https://theburn.cl"
 
 export function TransactionalLanding({ landing }: { landing: LandingData }) {
-  const parent = landing.slug === "power-bi-ventas"
+  const parent = landing.parent ?? (landing.slug === "power-bi-ventas"
     ? { name: "Business Intelligence y Power BI", path: "/servicios/business-intelligence-power-bi" }
     : landing.slug === "consultora-comercial-santiago"
       ? { name: "Consultoría comercial", path: "/servicios/consultoria-comercial" }
-      : null
+      : null)
   const schemaBreadcrumbs = [{ name: "Inicio", path: "" }, ...(parent ? [parent] : []), { name: landing.h1, path: landingPath(landing) }]
   const visibleBreadcrumbs = [{ name: "Inicio", href: "/" }, ...(parent ? [{ name: parent.name, href: parent.path }] : []), { name: landing.h1 }]
   const serviceSchema = {
