@@ -21,7 +21,7 @@ export function TestimonialsSection() {
             </article>
           ))}
         </div>
-        <Link href="/diagnostico" className="mt-10 inline-flex rounded-full bg-[#FF4500] px-6 py-3 font-bold text-white">Conocer el diagnóstico: 3 semanas · $500.000 + IVA</Link>
+        <Link href="/diagnostico" className="mt-10 inline-flex rounded-full bg-[#FF4500] px-6 py-3 font-bold text-white">Conocer el diagnóstico: 3 semanas · $400.000 + IVA</Link>
       </div>
     </section>
   )

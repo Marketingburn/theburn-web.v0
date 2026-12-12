@@ -8,7 +8,7 @@ export function FAQSection() {
   const faqs = [
     {
       q: '¿La reunión tiene costo?',
-      a: 'No. La primera conversación de 30 minutos es sin costo. Si hay espacio para ayudarte, te proponemos el diagnóstico de 3 semanas, que cuesta $500.000 + IVA y se descuenta del primer mes si decides seguir trabajando con nosotros.',
+      a: 'No. La primera conversación de 30 minutos es sin costo. Si hay espacio para ayudarte, te proponemos el diagnóstico de 3 semanas, que cuesta $400.000 + IVA y se descuenta del primer mes si decides seguir trabajando con nosotros.',
     },
     {
       q: '¿Qué pasa si no avanzamos después de la reunión?',

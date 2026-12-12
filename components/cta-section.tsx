@@ -48,7 +48,7 @@ export function CTASection() {
               <span className="text-[#FF4500]">AVANZAR.</span>
             </h3>
             <p className="fade-in-element text-base md:text-lg text-[#938B82] mb-8 max-w-2xl leading-relaxed" style={{ fontFamily: "var(--font-barlow)" }}>
-              El diagnóstico te muestra exactamente qué está frenando tu crecimiento y el roadmap para desbloquearlo. 3 semanas. $500.000 CLP.
+              El diagnóstico te muestra exactamente qué está frenando tu crecimiento y el roadmap para desbloquearlo. 3 semanas. $400.000 CLP.
             </p>
 
             <div className="fade-in-element flex flex-col sm:flex-row items-start gap-4">
@@ -75,7 +75,7 @@ export function CTASection() {
             </div>
 
             <p className="mt-6 text-[#938B82]/60 text-xs" style={{ fontFamily: "var(--font-jetbrains-mono)", letterSpacing: "0.05em" }}>
-              3 SEMANAS · $500.000 CLP · SANTIAGO, CHILE
+              3 SEMANAS · $400.000 CLP · SANTIAGO, CHILE
             </p>
           </div>
         </div>

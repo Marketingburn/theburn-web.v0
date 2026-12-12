@@ -104,10 +104,14 @@ const organizationJsonLd = {
     addressLocality: "Santiago",
     addressCountry: "CL",
   },
-  areaServed: {
-    "@type": "Country",
-    name: "Chile",
-  },
+  areaServed: [
+    { "@type": "Country", name: "Chile" },
+    { "@type": "Country", name: "Argentina" },
+    { "@type": "Country", name: "México" },
+    { "@type": "Country", name: "Perú" },
+    { "@type": "Country", name: "Colombia" },
+    { "@type": "Country", name: "España" },
+  ],
   email: "marketing@theburn.cl",
   telephone: "+56936504772",
   numberOfEmployees: { "@type": "QuantitativeValue", minValue: 20 },
@@ -116,11 +120,13 @@ const organizationJsonLd = {
     contactType: "sales",
     telephone: "+56936504772",
     email: "marketing@theburn.cl",
-    areaServed: "CL",
+    areaServed: ["CL", "AR", "MX", "PE", "CO", "ES"],
     availableLanguage: "es",
   },
-  // TODO(Jordan): agregar las URL reales de LinkedIn e Instagram de The Burn.
-  sameAs: [],
+  sameAs: [
+    "https://www.linkedin.com/company/the-burn-consultoria-comercial-y-marketing/",
+    "https://www.instagram.com/the.burn.cl/",
+  ],
   priceRange: "$$",
 }
 

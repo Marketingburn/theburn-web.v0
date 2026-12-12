@@ -453,7 +453,7 @@ export default function DiagnosticoExpres() {
                   El Diagnóstico Exprés te da claridad. El diagnóstico comercial completo de 3 semanas te da el roadmap exacto con datos reales de tu empresa.
                 </p>
                 <div className="flex flex-wrap gap-4 py-2">
-                  <span className="text-2xl font-black text-[#FF4500]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>$500.000 CLP</span>
+                  <span className="text-2xl font-black text-[#FF4500]" style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>$400.000 CLP</span>
                   <span className="text-lg font-black text-white" style={{ fontFamily: 'var(--font-barlow-condensed)' }}>3 semanas</span>
                   <span className="text-xs text-[#938B82] self-center" style={{ fontFamily: 'var(--font-barlow)' }}>Sin compromiso posterior</span>
                 </div>

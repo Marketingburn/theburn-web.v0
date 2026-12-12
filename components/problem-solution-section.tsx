@@ -140,7 +140,7 @@ export function ProblemSolutionSection() {
           }`}
         >
           {[
-            { value: "$500k CLP", label: "diagnóstico inicial de 3 semanas" },
+            { value: "$400k CLP", label: "diagnóstico inicial de 3 semanas" },
             { value: "3 semanas", label: "para entender tu negocio en profundidad" },
             { value: "1 equipo", label: "estrategia, marketing y datos juntos" },
           ].map((stat) => (

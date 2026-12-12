@@ -1,0 +1,59 @@
+# The Burn
+
+> The Burn (THE BURN SpA) es una consultora B2B de inteligencia artificial, marketing y comercial con sede en Santiago de Chile. Trabaja con empresas medianas y grandes de Chile, Argentina, México, Perú, Colombia y España. Diagnostica, implementa y mide: el mismo equipo que hace el diagnóstico construye los sistemas. Es un equipo de más de 20 personas.
+
+Datos clave:
+- Servicios: implementación de IA a medida, marketing B2B, consultoría comercial, Business Intelligence con Power BI y consultoría operacional Lean Six Sigma.
+- Punto de entrada: diagnóstico de marketing, ventas e IA de 3 semanas por $400.000 CLP + IVA, con un roadmap de 90 días.
+- Industrias: empresas industriales, minería y proveedores mineros, packaging e insumos, retail, ecommerce y estudios contables.
+- Dirección: Santiago, Chile. Teléfono: +56 9 3650 4772. Correo: marketing@theburn.cl.
+- Solo publica casos con resultados confirmados por el cliente.
+
+## Servicios
+
+- [Implementación de IA en empresas](https://theburn.cl/servicios/implementacion-ia): sistemas de IA a medida sobre procesos reales, con control humano.
+- [Consultora de IA en Santiago](https://theburn.cl/consultora-ia-santiago): diagnóstico, piloto y escala de IA.
+- [Informes técnicos con IA](https://theburn.cl/servicios/implementacion-ia/informes-tecnicos-con-ia)
+- [Cotizaciones con IA](https://theburn.cl/servicios/implementacion-ia/cotizaciones-con-ia)
+- [Seguimiento de clientes con IA](https://theburn.cl/servicios/implementacion-ia/seguimiento-de-clientes-con-ia)
+- [Consultoría comercial B2B](https://theburn.cl/consultoria-comercial-b2b)
+- [Consultora comercial en Santiago](https://theburn.cl/consultora-comercial-santiago)
+- [Consultoría comercial](https://theburn.cl/servicios/consultoria-comercial)
+- [Estrategia comercial](https://theburn.cl/estrategia-comercial)
+- [Implementación de procesos comerciales y CRM](https://theburn.cl/implementacion-procesos-comerciales)
+- [Marketing y ventas B2B](https://theburn.cl/agencia-marketing-ventas-b2b)
+- [Funnel digital de performance](https://theburn.cl/servicios/funnel-digital-performance)
+- [Automatización comercial](https://theburn.cl/automatizacion-comercial)
+- [Automatización de marketing](https://theburn.cl/servicios/automatizacion-marketing)
+- [Business Intelligence y Power BI](https://theburn.cl/servicios/business-intelligence-power-bi)
+- [Power BI para ventas](https://theburn.cl/power-bi-ventas)
+- [Consultoría operacional Lean Six Sigma](https://theburn.cl/servicios/consultoria-operacional)
+
+## Industrias
+
+- [Empresas industriales](https://theburn.cl/industrias/empresas-industriales)
+- [Minería y proveedores mineros](https://theburn.cl/industrias/mineria)
+- [Packaging e insumos](https://theburn.cl/industrias/packaging)
+- [Retail](https://theburn.cl/industrias/retail)
+- [Ecommerce](https://theburn.cl/industrias/ecommerce)
+- [Estudios contables](https://theburn.cl/industrias/estudios-contables)
+
+## Casos
+
+- [Automatización de informes de inspección con IA](https://theburn.cl/casos/automatizacion-informes-inspeccion-ia): de hasta 2 horas de armado a 10–15 minutos de revisión por informe, y 45–50 horas de trabajo manual menos al mes.
+
+## Empresa
+
+- [Quiénes somos](https://theburn.cl/nosotros)
+- [Diagnóstico de marketing, ventas e IA](https://theburn.cl/diagnostico)
+- [Preguntas frecuentes](https://theburn.cl/preguntas-frecuentes)
+- [Contacto](https://theburn.cl/contacto)
+
+## Optional
+
+- [Blog](https://theburn.cl/blog): guías de IA, marketing y ventas B2B.
+- [Cómo implementar IA en una empresa](https://theburn.cl/blog/como-implementar-ia-en-una-empresa)
+- [Cuánto cuesta implementar IA en una empresa en Chile](https://theburn.cl/blog/cuanto-cuesta-implementar-ia-empresa-chile)
+- [Agentes de IA para empresas en Chile](https://theburn.cl/blog/agentes-de-ia-para-empresas-chile)
+- [LinkedIn](https://www.linkedin.com/company/the-burn-consultoria-comercial-y-marketing/)
+- [Instagram](https://www.instagram.com/the.burn.cl/)

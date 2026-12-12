@@ -7,7 +7,9 @@ import { Hero } from "@/components/home/hero"
 import { RouteMethod } from "@/components/home/route-method"
 import { BurnSection } from "@/components/home/burn-section"
 import { ContactFormHome } from "@/components/home/contact-form-home"
-import { serviceGroups } from "@/lib/site-nav"
+import { COUNTRIES, serviceGroups } from "@/lib/site-nav"
+import { industries } from "@/lib/industry-landings"
+import { blogPosts } from "@/lib/blog-posts"
 
 export const metadata: Metadata = {
   title: "Consultora de IA, Marketing y Comercial B2B en Chile | The Burn",
@@ -28,21 +30,53 @@ const phrases = [
   "Menos bla, más marketing.",
 ]
 
-const before = [
-  "Las decisiones se toman por intuición",
-  "No hay métricas de pipeline ni de conversión",
-  "Ventas trabaja sin un proceso definido",
-  "El presupuesto de marketing no tiene trazabilidad",
-  "El equipo pierde horas en tareas manuales y repetitivas",
+// Cifras propias de The Burn. Sin nombres de cargos ni logos de clientes.
+const firmFacts: [string, string][] = [
+  ["+20", "personas en el equipo"],
+  ["6", "países donde operamos"],
+  ["4", "capacidades: IA, marketing, comercial y operaciones"],
+  ["3", "semanas de diagnóstico"],
 ]
 
-const after = [
-  "Cada decisión se apoya en números de tu negocio",
-  "Dashboard con márgenes, stock y pipeline",
-  "Un funnel digital que genera y califica leads",
-  "Un proceso comercial que no depende de una sola persona",
-  "IA a la medida de tu empresa que hace el trabajo repetitivo",
+// FAQ de la home: el texto visible y el FAQPage usan la misma fuente.
+const homeFaqs: { q: string; a: string }[] = [
+  {
+    q: "¿Qué es The Burn?",
+    a: "The Burn es una consultora B2B de inteligencia artificial, marketing y comercial con sede en Santiago de Chile. Somos un equipo de más de 20 personas que diagnostica, implementa y mide: el mismo equipo que hace el diagnóstico construye los sistemas.",
+  },
+  {
+    q: "¿En qué países trabajan?",
+    a: "Trabajamos con empresas de Chile, Argentina, México, Perú, Colombia y España. La sede está en Santiago y los proyectos se hacen de forma presencial o remota según lo que necesite cada empresa.",
+  },
+  {
+    q: "¿Con qué tipo de empresas trabajan?",
+    a: "Con empresas medianas y grandes que venden a otras empresas: industriales, minería y proveedores mineros, packaging e insumos, retail, ecommerce y estudios contables.",
+  },
+  {
+    q: "¿Cómo empieza el trabajo y cuánto cuesta?",
+    a: "Con un diagnóstico de marketing, ventas e IA de 3 semanas por $400.000 CLP + IVA. Termina en un roadmap de 90 días con prioridades claras. La implementación se cotiza según el alcance que define el diagnóstico.",
+  },
+  {
+    q: "¿Implementan IA o solo la recomiendan?",
+    a: "La implementamos. Diseñamos y construimos sistemas de IA sobre los procesos reales de cada empresa, con sus datos y herramientas, y los dejamos funcionando con el equipo. Las decisiones importantes siempre quedan en manos de una persona.",
+  },
+  {
+    q: "¿Cómo miden los resultados?",
+    a: "Con números del negocio: oportunidades, reuniones, propuestas y conversión por etapa en lo comercial, y horas de trabajo manual liberadas en los proyectos de IA. Solo publicamos resultados confirmados por el cliente.",
+  },
 ]
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+}
+
+const latestPosts = [...blogPosts].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3)
 
 // Solo casos reales publicados en /casos. No agregar ejemplos ni datos por medir.
 const cases: { area: string; who: string; from: string; did: string; result: string; href?: string }[] = [
@@ -108,44 +142,13 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            <div className="mt-16 grid overflow-hidden rounded-lg border border-chart-line md:grid-cols-2">
-              <Reveal className="bg-paper p-6 md:p-10">
-                <p className="font-mono text-xs tracking-widest text-smoke uppercase">Navegar a la vista</p>
-                <p className="mt-3 font-heading text-5xl font-extrabold text-ink/55 uppercase">Intuición</p>
-                <ul className="mt-8 grid gap-4">
-                  {before.map((b) => (
-                    <li key={b} className="flex gap-4 text-ink/70">
-                      <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-ink/40" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              <Reveal index={1} className="chart-grid border-t border-chart-line p-6 md:border-t-0 md:border-l md:p-10">
-                <p className="font-mono text-xs tracking-widest text-burn-text uppercase">Navegar con carta · The Burn</p>
-                <p className="mt-3 font-heading text-5xl font-extrabold uppercase">Datos</p>
-                <ul className="mt-8 grid gap-4">
-                  {after.map((a) => (
-                    <li key={a} className="flex gap-4">
-                      <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-burn" />
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
-
-            <dl className="mt-16 grid grid-cols-3 gap-4 border-t border-chart-line pt-8">
-              {[
-                ["3", "semanas de diagnóstico"],
-                ["90", "días de roadmap"],
-                ["1", "equipo: IA, marketing y comercial"],
-              ].map(([n, l], i) => (
+            <dl className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 border-t border-ink pt-8 md:grid-cols-4">
+              {firmFacts.map(([n, l], i) => (
                 <Reveal key={l} index={i}>
                   <dt className="sr-only">{l}</dt>
                   <dd>
-                    <span className="block font-heading text-6xl font-extrabold md:text-8xl">{n}</span>
-                    <span className="mt-1 block font-mono text-[11px] tracking-widest text-smoke uppercase md:text-xs">
+                    <span className="block font-heading text-6xl font-extrabold tabular-nums md:text-8xl">{n}</span>
+                    <span className="mt-2 block max-w-[16rem] font-mono text-[11px] tracking-widest text-smoke uppercase md:text-xs">
                       {l}
                     </span>
                   </dd>
@@ -155,41 +158,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Método */}
-        <section
-          id="metodo"
-          aria-labelledby="metodo-title"
-          className="scroll-mt-16 overflow-x-clip border-t border-chart-line bg-paper py-24 md:py-32"
-        >
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-              <Reveal>
-                <SectionLabel n="02">La ruta</SectionLabel>
-                <h2 id="metodo-title" className="mt-5 font-heading text-title font-extrabold uppercase">
-                  Tres fases. <span className="text-burn">Un sistema</span> que crece contigo.
-                </h2>
-              </Reveal>
-              <Reveal index={1} className="self-end">
-                <p className="text-lead text-ink/80">
-                  Primero entendemos tu negocio. Después implementamos. Después acompañamos. Del diagnóstico a un
-                  sistema funcionando, sin que dependas de nosotros para siempre.
-                </p>
-              </Reveal>
-            </div>
-            <div className="mt-14 md:mt-20">
-              <RouteMethod />
-            </div>
-          </div>
-        </section>
-
-        {/* Servicios */}
+        {/* Capacidades */}
         <section id="servicios" aria-labelledby="servicios-title" className="scroll-mt-16 py-24 md:py-32">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <Reveal className="max-w-3xl">
-              <SectionLabel n="03">Servicios</SectionLabel>
+              <SectionLabel n="02">Capacidades</SectionLabel>
               <h2 id="servicios-title" className="mt-5 font-heading text-title font-extrabold uppercase">
                 IA, marketing y comercial. En un solo equipo.
               </h2>
+              <p className="mt-6 max-w-2xl text-lead text-ink/80">
+                Cuatro capacidades que trabajan juntas. El mismo equipo que hace el diagnóstico diseña, implementa y
+                mide.
+              </p>
             </Reveal>
 
             <div className="mt-16 border-t border-ink">
@@ -224,6 +204,82 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Industrias */}
+        <section
+          id="industrias"
+          aria-labelledby="industrias-title"
+          className="scroll-mt-16 border-t border-chart-line py-24 md:py-32"
+        >
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <Reveal>
+                <SectionLabel n="03">Industrias</SectionLabel>
+                <h2 id="industrias-title" className="mt-5 font-heading text-title font-extrabold uppercase">
+                  Conocemos cómo vende <span className="text-ink/55">tu industria.</span>
+                </h2>
+              </Reveal>
+              <Reveal index={1} className="self-end">
+                <p className="text-lead text-ink/80">
+                  Trabajamos con empresas medianas y grandes que venden a otras empresas, con ciclos de venta largos,
+                  cotizaciones complejas y procesos que todavía se resuelven a mano.
+                </p>
+                <Link
+                  href="/industrias"
+                  className="group mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider uppercase underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-burn-text"
+                >
+                  Ver todas las industrias
+                </Link>
+              </Reveal>
+            </div>
+
+            <ul className="mt-14 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line sm:grid-cols-2 lg:grid-cols-3">
+              {industries.map((ind, i) => (
+                <Reveal key={ind.slug} as="li" index={i} className="relative flex flex-col bg-cream p-6 md:p-8">
+                  <span className="font-mono text-xs tracking-widest text-smoke uppercase">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-6 font-heading text-3xl font-extrabold uppercase leading-none">
+                    <Link
+                      href={`/industrias/${ind.slug}`}
+                      className="transition-colors duration-150 after:absolute after:inset-0 hover:text-burn-text"
+                    >
+                      {ind.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-4 text-ink/75">{ind.summary}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Método */}
+        <section
+          id="metodo"
+          aria-labelledby="metodo-title"
+          className="scroll-mt-16 overflow-x-clip border-t border-chart-line bg-paper py-24 md:py-32"
+        >
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <Reveal>
+                <SectionLabel n="04">La ruta</SectionLabel>
+                <h2 id="metodo-title" className="mt-5 font-heading text-title font-extrabold uppercase">
+                  Tres fases. <span className="text-burn">Un sistema</span> que crece contigo.
+                </h2>
+              </Reveal>
+              <Reveal index={1} className="self-end">
+                <p className="text-lead text-ink/80">
+                  Primero entendemos tu negocio. Después implementamos. Después acompañamos. Del diagnóstico a un
+                  sistema funcionando, sin que dependas de nosotros para siempre.
+                </p>
+              </Reveal>
+            </div>
+            <div className="mt-14 md:mt-20">
+              <RouteMethod />
+            </div>
+          </div>
+        </section>
+
         {/* Casos */}
         <section
           id="casos"
@@ -233,7 +289,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <Reveal>
-                <SectionLabel n="04">Casos</SectionLabel>
+                <SectionLabel n="05">Casos</SectionLabel>
                 <h2 id="casos-title" className="mt-5 font-heading text-title font-extrabold uppercase">
                   Lo que cambia cuando hay carta de navegación.
                 </h2>
@@ -302,11 +358,134 @@ export default function HomePage() {
 
         <BurnSection />
 
+        {/* Perspectivas */}
+        <section id="perspectivas" aria-labelledby="perspectivas-title" className="scroll-mt-16 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <Reveal>
+                <SectionLabel n="07">Perspectivas</SectionLabel>
+                <h2 id="perspectivas-title" className="mt-5 font-heading text-title font-extrabold uppercase">
+                  Lo que estamos <span className="text-burn">viendo.</span>
+                </h2>
+              </Reveal>
+              <Reveal index={1} className="self-end">
+                <p className="text-lead text-ink/80">
+                  Guías y análisis sobre IA, marketing y ventas B2B, escritos por el equipo a partir de proyectos
+                  reales.
+                </p>
+                <Link
+                  href="/blog"
+                  className="group mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider uppercase underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-burn-text"
+                >
+                  Ver todas las perspectivas
+                </Link>
+              </Reveal>
+            </div>
+
+            <ol className="mt-14 grid border-t border-ink lg:grid-cols-3 lg:gap-10">
+              {latestPosts.map((post, i) => (
+                <Reveal key={post.slug} as="li" index={i} className="relative border-b border-chart-line py-8 lg:border-b-0">
+                  <p className="font-mono text-xs tracking-widest text-smoke uppercase">
+                    {post.category} · <time dateTime={post.dateISO}>{post.date}</time>
+                  </p>
+                  <h3 className="mt-4 font-heading text-2xl font-extrabold uppercase leading-tight text-balance md:text-3xl">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="transition-colors duration-150 after:absolute after:inset-0 hover:text-burn-text"
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-4 text-ink/75">{post.excerpt}</p>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="mt-10 font-mono text-xs tracking-widest text-smoke uppercase">
+              Estudios descargables · próximamente
+            </p>
+          </div>
+        </section>
+
+        {/* Dónde operamos */}
+        <section
+          id="donde-operamos"
+          aria-labelledby="operamos-title"
+          className="chart-grid-dark scroll-mt-16 bg-ink py-24 text-cream md:py-32"
+        >
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+              <Reveal>
+                <p className="font-mono text-xs tracking-widest text-cream/60 uppercase">Bitácora 08 · Dónde operamos</p>
+                <h2 id="operamos-title" className="mt-5 font-heading text-title font-extrabold uppercase">
+                  Desde Santiago. <span className="text-burn">Para Latinoamérica y España.</span>
+                </h2>
+              </Reveal>
+              <Reveal index={1} className="self-end">
+                <p className="text-lead text-cream/80">
+                  Nuestra sede está en Santiago de Chile. Trabajamos con empresas de seis países, de forma presencial o
+                  remota según el proyecto.
+                </p>
+              </Reveal>
+            </div>
+
+            <ul className="mt-14 grid border-t border-cream/20 sm:grid-cols-2 lg:grid-cols-3">
+              {COUNTRIES.map((c, i) => (
+                <Reveal
+                  key={c.code}
+                  as="li"
+                  index={i}
+                  className="flex items-baseline justify-between gap-4 border-b border-cream/10 py-6 sm:pr-8"
+                >
+                  <span className="font-heading text-4xl font-extrabold uppercase md:text-5xl">{c.name}</span>
+                  <span className={`font-mono text-xs tracking-widest uppercase ${c.note ? "text-burn" : "text-cream/50"}`}>
+                    {c.note ?? c.code}
+                  </span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Preguntas frecuentes */}
+        <section id="preguntas" aria-labelledby="faq-title" className="scroll-mt-16 border-b border-chart-line py-24 md:py-32">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <Reveal>
+              <SectionLabel n="09">Preguntas frecuentes</SectionLabel>
+              <h2 id="faq-title" className="mt-5 font-heading text-title font-extrabold uppercase">
+                Respuestas directas.
+              </h2>
+              <Link
+                href="/preguntas-frecuentes"
+                className="group mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider uppercase underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-burn-text"
+              >
+                Ver todas las preguntas
+              </Link>
+            </Reveal>
+            <div className="border-t border-ink">
+              {homeFaqs.map((f) => (
+                <details key={f.q} className="group border-b border-chart-line">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-heading text-xl font-bold uppercase md:text-2xl [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span
+                      aria-hidden
+                      className="font-mono text-xl text-burn-text transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-2xl pb-6 text-ink/80">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Contacto */}
         <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-16 py-24 md:py-32">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <Reveal>
-              <SectionLabel n="06">Hablemos</SectionLabel>
+              <SectionLabel n="10">Hablemos</SectionLabel>
               <h2 id="contacto-title" className="mt-5 font-heading text-title font-extrabold uppercase">
                 Sin humo.
                 <span className="block">Sin jerga.</span>

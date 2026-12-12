@@ -104,7 +104,7 @@ const ficha: [string, string][] = [
   ["Reuniones", "3 de 90 minutos"],
   ["Áreas", "Marketing, ventas e IA"],
   ["Entregable", "Roadmap de 90 días"],
-  ["Inversión", "$500.000 + IVA"],
+  ["Inversión", "$400.000 + IVA"],
 ]
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -304,7 +304,7 @@ export default function DiagnosticoPage() {
               <h2 id="inversion-title" className="mt-5 font-heading text-title font-extrabold uppercase">
                 Lo que vale saber antes de <span className="text-burn">gastar.</span>
               </h2>
-              <p className="mt-10 font-heading text-7xl font-extrabold tabular-nums md:text-8xl">$500.000</p>
+              <p className="mt-10 font-heading text-7xl font-extrabold tabular-nums md:text-8xl">$400.000</p>
               <p className="mt-2 font-mono text-xs tracking-widest text-smoke uppercase">CLP + IVA · pago único</p>
             </Reveal>
             <Reveal index={1} className="self-end">
@@ -394,7 +394,7 @@ export default function DiagnosticoPage() {
                 Cuéntanos tu caso. Te respondemos en menos de 24 horas hábiles.
               </p>
               <p className="mt-8 font-mono text-xs tracking-widest text-smoke uppercase">
-                3 semanas · $500.000 + IVA · Santiago, Chile
+                3 semanas · $400.000 + IVA · Santiago, Chile
               </p>
             </Reveal>
             <Reveal index={1}>

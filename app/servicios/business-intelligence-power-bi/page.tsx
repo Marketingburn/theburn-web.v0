@@ -893,7 +893,7 @@ function BICTA() {
                 className="text-[#FF4500]"
                 style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "0.85em" }}
               >
-                $500.000 CLP
+                $400.000 CLP
               </span>
             </button>
           </div>
