@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Logo } from "@/components/site/logo"
-import { EMAIL, footerNav } from "@/lib/site-nav"
+import { EMAIL, SOCIAL, footerNav } from "@/lib/site-nav"
 
 // Footer del rediseño. Se mantiene el nombre `Footer` porque lo importan todas las páginas.
 export function Footer() {
@@ -22,7 +22,18 @@ export function Footer() {
                 {EMAIL}
               </a>
             </li>
-            {/* TODO(Jordan): agregar las URL reales de LinkedIn e Instagram */}
+            {SOCIAL.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="inline-flex min-h-11 items-center text-cream/85 transition-colors duration-150 hover:text-burn"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -48,7 +59,7 @@ export function Footer() {
       </div>
       <div className="border-t border-cream/10">
         <p className="mx-auto max-w-7xl px-5 py-6 font-mono text-[11px] tracking-widest text-cream/60 uppercase md:px-8">
-          © {new Date().getFullYear()} The Burn SpA · Santiago, Chile
+          © {new Date().getFullYear()} The Burn SpA · Santiago, Chile · Operamos en Chile, Argentina, México, Perú, Colombia y España
         </p>
       </div>
     </footer>

@@ -53,7 +53,7 @@ export function BurnSection() {
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <p className="font-mono text-xs tracking-widest text-cream/60 uppercase">Bitácora 05 · El diagnóstico</p>
+          <p className="font-mono text-xs tracking-widest text-cream/60 uppercase">Bitácora 06 · El diagnóstico</p>
           <h2 id="diagnostico-title" className="mt-5 font-heading text-title font-extrabold uppercase">
             Quema los barcos.
             <span className="block text-burn">Empieza a avanzar.</span>
@@ -74,7 +74,7 @@ export function BurnSection() {
 
           <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-4">
             <p>
-              <span className="block font-heading text-5xl font-extrabold">$500.000</span>
+              <span className="block font-heading text-5xl font-extrabold">$400.000</span>
               <span className="font-mono text-xs tracking-widest text-cream/60 uppercase">+ IVA · 3 semanas · Santiago</span>
             </p>
             <a

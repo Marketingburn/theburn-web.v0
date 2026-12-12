@@ -25,7 +25,7 @@ export function ClosingSection() {
             className="text-[#FF4500] font-bold text-sm uppercase tracking-widest"
             style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
           >
-            Diagnóstico de 3 semanas · $500.000 + IVA
+            Diagnóstico de 3 semanas · $400.000 + IVA
           </p>
         </div>
       </div>

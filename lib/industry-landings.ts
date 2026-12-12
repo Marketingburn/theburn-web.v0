@@ -9,7 +9,7 @@ import type { TransactionalLanding } from "@/lib/transactional-landings"
 const parent = { name: "Industrias", path: "/industrias" }
 const CASO_IA = "/casos/automatizacion-informes-inspeccion-ia"
 const SCOPE =
-  "Partimos con el diagnóstico de 3 semanas por $500.000 CLP + IVA. Con sus hallazgos proponemos qué implementar primero; la implementación se cotiza según el alcance. Trabajamos de forma remota en todo Chile o presencial en Santiago."
+  "Partimos con el diagnóstico de 3 semanas por $400.000 CLP + IVA. Con sus hallazgos proponemos qué implementar primero; la implementación se cotiza según el alcance. Trabajamos de forma remota en todo Chile o presencial en Santiago."
 
 export const industries: { slug: string; name: string; summary: string }[] = [
   { slug: "empresas-industriales", name: "Empresas industriales", summary: "Cotizaciones técnicas, informes y ventas a otras empresas con ciclos largos." },

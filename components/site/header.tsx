@@ -195,7 +195,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
                       Diagnóstico de marketing, ventas e IA
                     </span>
                     <span className="font-mono text-[11px] tracking-widest text-cream/65 uppercase">
-                      3 semanas · $500.000 + IVA
+                      3 semanas · $400.000 + IVA
                     </span>
                   </span>
                 </Link>

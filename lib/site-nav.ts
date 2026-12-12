@@ -63,6 +63,21 @@ export const PHONE = "+56 9 3650 4772"
 export const PHONE_HREF = "tel:+56936504772"
 export const WHATSAPP_HREF = "https://wa.me/56936504772"
 
+export const SOCIAL: NavLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/the-burn-consultoria-comercial-y-marketing/" },
+  { label: "Instagram", href: "https://www.instagram.com/the.burn.cl/" },
+]
+
+/** Países donde trabajamos. La sede está en Santiago de Chile. */
+export const COUNTRIES: { code: string; name: string; note?: string }[] = [
+  { code: "CL", name: "Chile", note: "Sede · Santiago" },
+  { code: "AR", name: "Argentina" },
+  { code: "MX", name: "México" },
+  { code: "PE", name: "Perú" },
+  { code: "CO", name: "Colombia" },
+  { code: "ES", name: "España" },
+]
+
 /** Menús desplegables del header (además de Servicios, que usa `serviceGroups`). */
 import { industries } from "@/lib/industry-landings"
 
@@ -83,6 +98,7 @@ export const navMenus: NavMenu[] = [
     label: "Implementación de IA",
     links: [
       { label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia", hint: "Sistemas de IA a la medida" },
+      { label: "Consultora de IA en Santiago", href: "/consultora-ia-santiago", hint: "Diagnóstico, piloto y escala" },
       { label: "Informes técnicos con IA", href: "/servicios/implementacion-ia/informes-tecnicos-con-ia" },
       { label: "Cotizaciones con IA", href: "/servicios/implementacion-ia/cotizaciones-con-ia" },
       { label: "Seguimiento de clientes con IA", href: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia" },
@@ -103,7 +119,7 @@ export const navMenus: NavMenu[] = [
     links: [
       { label: "Blog", href: "/blog", hint: "Guías de IA, marketing y ventas B2B" },
       { label: "Diagnóstico exprés", href: "/diagnostico-expres", hint: "6 preguntas, resultado inmediato" },
-      { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico", hint: "3 semanas · $500.000 + IVA" },
+      { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico", hint: "3 semanas · $400.000 + IVA" },
     ],
   },
 ]
@@ -132,7 +148,7 @@ export const footerNav: { label: string; links: NavLink[] }[] = [
   },
   {
     label: "IA y marketing",
-    links: [...group("01").filter((l) => !l.href.startsWith("/casos")), ...group("02")],
+    links: [...group("01").filter((l) => !l.href.startsWith("/casos")), { label: "Consultora de IA en Santiago", href: "/consultora-ia-santiago" }, ...group("02")],
   },
   {
     label: "Comercial y operaciones",

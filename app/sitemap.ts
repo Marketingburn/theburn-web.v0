@@ -165,6 +165,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...[
+      'consultora-ia-santiago',
       'consultora-comercial-santiago',
       'consultoria-comercial-b2b',
       'implementacion-procesos-comerciales',

@@ -126,7 +126,7 @@ export function Hero() {
             </a>
           </div>
           <p className="hero-fade mt-5 font-mono text-xs tracking-wider text-ink/70 uppercase [animation-delay:1100ms]">
-            Diagnóstico de 3 semanas · $500.000 + IVA
+            Diagnóstico de 3 semanas · $400.000 + IVA
           </p>
         </motion.div>
 

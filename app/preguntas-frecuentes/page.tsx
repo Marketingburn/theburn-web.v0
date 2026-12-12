@@ -34,7 +34,7 @@ const grupos: { titulo: string; faqs: Faq[] }[] = [
       },
       {
         q: "¿Trabajan solo en Santiago?",
-        a: "Estamos en Santiago y trabajamos con empresas de todo Chile, de forma remota o presencial según el proyecto.",
+        a: "Nuestra sede está en Santiago. Trabajamos con empresas de Chile, Argentina, México, Perú, Colombia y España, de forma presencial o remota según el proyecto.",
       },
     ],
   },
@@ -48,7 +48,7 @@ const grupos: { titulo: string; faqs: Faq[] }[] = [
       },
       {
         q: "¿Cuánto cuesta el diagnóstico?",
-        a: "$500.000 CLP + IVA. Si decides continuar trabajando con nosotros, ese valor se descuenta del primer mes.",
+        a: "$400.000 CLP + IVA. Si decides continuar trabajando con nosotros, ese valor se descuenta del primer mes.",
       },
       {
         q: "¿Cómo se cobra la implementación?",

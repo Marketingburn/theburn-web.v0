@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
 </ul>
 
 <h2>¿Cuánto cuesta un diagnóstico comercial en Chile?</h2>
-<p>El precio de un diagnóstico comercial en Chile varía según el alcance y el proveedor. En The Burn, el diagnóstico tiene un valor de $500.000 CLP + IVA, incluye tres semanas de análisis, reuniones presenciales o remotas, y entrega de documentos más presentación ejecutiva.</p>
+<p>El precio de un diagnóstico comercial en Chile varía según el alcance y el proveedor. En The Burn, el diagnóstico tiene un valor de $400.000 CLP + IVA, incluye tres semanas de análisis, reuniones presenciales o remotas, y entrega de documentos más presentación ejecutiva.</p>
 <p>Si la empresa decide continuar trabajando con The Burn después del diagnóstico, ese valor se descuenta del primer mes de implementación.</p>
 
 <h2>¿Qué diferencia a un diagnóstico comercial de una consultoría tradicional?</h2>
@@ -431,7 +431,7 @@ export const blogPosts: BlogPost[] = [
 <h3>¿Una agencia de marketing puede reemplazar al equipo de ventas?</h3>
 <p>No. La agencia genera leads, pero el cierre es responsabilidad del equipo comercial interno. Sin un proceso de ventas ordenado, los leads generados por la agencia no se convierten.</p>
     <h3>¿Cuánto cuesta una consultoría comercial en Chile?</h3>
-<p>Los precios varían según el alcance. En The Burn, el punto de entrada es el diagnóstico comercial a $500.000 CLP, que incluye tres semanas de análisis y un roadmap de 90 días.</p>
+<p>Los precios varían según el alcance. En The Burn, el punto de entrada es el diagnóstico comercial a $400.000 CLP, que incluye tres semanas de análisis y un roadmap de 90 días.</p>
  <p>Si ya tienes claro que necesitas una consultora comercial, revisa la comparativa de <a href="/blog/mejores-consultoras-comerciales-chile-2026">mejores consultoras comerciales en Chile</a> o, si tu empresa está en la Región Metropolitana, la guía específica sobre <a href="/blog/consultora-comercial-santiago">consultora comercial en Santiago</a>. También puedes conocer directamente nuestro servicio de <a href="/servicios/consultoria-comercial">consultoría comercial</a> o la landing de <a href="/consultoria-comercial-b2b">consultoría comercial B2B</a>.</p>`,
   },
   {
@@ -816,7 +816,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2 id="costos">¿Cuánto cuesta una consultoría comercial en Santiago?</h2>
 <p>No existe una tarifa estándar porque los servicios pueden ir desde una sesión estratégica hasta una implementación completa de varios meses. Los modelos más habituales son: diagnóstico de precio fijo, proyecto cerrado, fee mensual, gerente comercial fraccional, implementación tecnológica y fee + variable por resultados en casos específicos.</p>
-<p>Lo importante es comparar <strong>alcance</strong>, no solo precio. Por ejemplo, The Burn publica un Diagnóstico Comercial y Marketing de tres semanas por <strong>$500.000 CLP + IVA</strong>, que incluye análisis comercial, análisis de negocio/marketing y roadmap de 90 días.</p>
+<p>Lo importante es comparar <strong>alcance</strong>, no solo precio. Por ejemplo, The Burn publica un Diagnóstico Comercial y Marketing de tres semanas por <strong>$400.000 CLP + IVA</strong>, que incluye análisis comercial, análisis de negocio/marketing y roadmap de 90 días.</p>
 
 <h2 id="marco">Un marco simple para saber qué necesitas</h2>
 <h3>Si tienes pocas oportunidades</h3>
@@ -1600,7 +1600,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Las partes del costo</h2>
 <h3>1. Diagnóstico</h3>
-<p>Levantar el proceso, medir cuánto tiempo consume hoy y decidir qué conviene automatizar y qué no. En The Burn, el diagnóstico dura 3 semanas y cuesta $500.000 CLP + IVA; si la empresa decide continuar, ese valor se descuenta del primer mes.</p>
+<p>Levantar el proceso, medir cuánto tiempo consume hoy y decidir qué conviene automatizar y qué no. En The Burn, el diagnóstico dura 3 semanas y cuesta $400.000 CLP + IVA; si la empresa decide continuar, ese valor se descuenta del primer mes.</p>
 <h3>2. Piloto</h3>
 <p>Construir una primera versión con datos reales y medir el resultado. Es la etapa que demuestra si vale la pena escalar.</p>
 <h3>3. Implementación</h3>

@@ -5,6 +5,11 @@ export interface CaseFaq {
 
 export interface CaseStudy {
   slug: string
+  /**
+   * Caso en preparación. No aparece en /casos, en la home, en el sitemap ni tiene página.
+   * Se quita cuando el cliente confirma los datos y autoriza publicar.
+   */
+  borrador?: boolean
   cliente: string
   industria: string
   problema: string
@@ -65,7 +70,7 @@ export type CaseComparacion = {
  * cliente. NO agregar casos con datos inventados, aproximados o de ejemplo, y
  * no publicar el nombre del cliente sin su autorización.
  */
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     slug: "automatizacion-informes-inspeccion-ia",
     cliente: "Empresa de inspección de soldadura y END",
@@ -162,7 +167,43 @@ export const caseStudies: CaseStudy[] = [
     ],
     dateISO: "2026-12-02",
   },
+
+  // ── Casos en preparación (borrador: true) ─────────────────────────────────
+  // Estructura lista para completar con las respuestas del cliente.
+  // NO agregar cifras, nombres ni resultados hasta tenerlos confirmados.
+  ...(
+    [
+      ["empresa-migra-a-colombia", "Expansión de una empresa a Colombia", "Comercial e internacionalización"],
+      ["informes-y-analisis-con-ia", "Informes y análisis con IA, con mejoras implementadas", "IA y datos"],
+      ["rentabilidad-marketing-ferial-exponor", "Rentabilidad del marketing ferial B2B en Exponor", "Marketing B2B y ferias"],
+      ["mas-ventas-con-menos-marketing-digital", "Más ventas recortando el marketing digital y enfocándose en la oferta", "Estrategia comercial"],
+      ["informes-que-detectan-perdidas-y-multas", "Informes que detectan a tiempo pérdidas de presupuestos, contratos y multas de flota", "IA, datos y operaciones"],
+    ] as const
+  ).map(([slug, titulo, industria]) => ({
+    slug,
+    borrador: true,
+    titulo,
+    cliente: "PENDIENTE",
+    industria,
+    problema: "PENDIENTE",
+    contexto: "PENDIENTE",
+    diagnostico: "PENDIENTE",
+    estrategia: "PENDIENTE",
+    implementacion: "PENDIENTE",
+    tecnologia: [],
+    resultado: "PENDIENTE",
+    kpis: [],
+    aprendizajes: "PENDIENTE",
+    serviciosUtilizados: [],
+    dateISO: "2026-12-12",
+  })),
 ]
+
+/** Casos publicados: los únicos que se muestran y entran al sitemap. */
+export const caseStudies: CaseStudy[] = allCaseStudies.filter((c) => !c.borrador)
+
+/** Casos en preparación (uso interno, no se renderizan). */
+export const caseStudyDrafts: CaseStudy[] = allCaseStudies.filter((c) => c.borrador)
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug)

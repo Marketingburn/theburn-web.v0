@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'IA, Marketing y Comercial para tu Empresa | The Burn',
-  description: 'Conversemos 30 minutos sobre dónde la IA, el marketing y tu proceso comercial pueden hacer crecer tu empresa. Diagnóstico de 3 semanas: $500.000 + IVA.',
+  description: 'Conversemos 30 minutos sobre dónde la IA, el marketing y tu proceso comercial pueden hacer crecer tu empresa. Diagnóstico de 3 semanas: $400.000 + IVA.',
   // Landing exclusiva para tráfico pagado de Meta Ads: se mantiene fuera del
   // índice para no competir con /diagnostico-expres por las mismas keywords.
   robots: 'noindex, follow',
