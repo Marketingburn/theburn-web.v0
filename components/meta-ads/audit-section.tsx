@@ -12,7 +12,7 @@ export function AuditSection() {
         </h2>
 
         {/* Bitácora List */}
-        <div className="space-y-6 mb-12">
+        <div className="space-y-6">
           {[
             'BITÁCORA 01 // Implementación de IA (tareas repetitivas que hoy hace tu equipo y que la IA puede hacer por él)',
             'BITÁCORA 02 // Consultoría marketing y comercial',
@@ -35,15 +35,6 @@ export function AuditSection() {
           ))}
         </div>
 
-        {/* Highlight Case */}
-        <div className="bg-[#FF4500] p-8 sm:p-10 mt-12">
-          <p className="text-[#0A0A0A] font-bold" style={{ fontFamily: 'var(--font-barlow)' }}>
-            <span className="font-black" style={{ fontFamily: 'var(--font-barlow-condensed)' }}>
-              Un retail especializado
-            </span>
-            {' '}que no sabía qué producto realmente dejaba margen hoy tiene un dashboard con ventas, stock y campañas conectados en un solo lugar.
-          </p>
-        </div>
       </div>
     </section>
   )
