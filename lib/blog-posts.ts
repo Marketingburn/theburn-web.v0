@@ -1455,6 +1455,243 @@ export const blogPosts: BlogPost[] = [
 <p>Revisa nuestra <a href="/estrategia-comercial">estrategia comercial</a> o la <a href="/consultoria-comercial-b2b">consultoría comercial B2B</a> como puntos de partida para ordenar este sistema.</p>
 <p><a href="/diagnostico">Empieza con el Diagnóstico Comercial y Marketing de The Burn</a></p>`,
   },
+  {
+    slug: "agentes-de-ia-para-empresas-chile",
+    title: "Agentes de IA para empresas en Chile: qué son, para qué sirven y cómo partir",
+    seoTitle: "Agentes de IA para empresas en Chile: guía 2026",
+    metaDescription: "Qué es un agente de IA, en qué se diferencia de un chatbot, qué tareas puede hacer en una empresa chilena y cómo implementarlo sin perder el control.",
+    category: "Inteligencia Artificial",
+    date: "11 de diciembre de 2026",
+    dateISO: "2026-12-11",
+    author: "Javier Troncoso",
+    authorRole: "Co-founder, The Burn SpA",
+    excerpt: "Qué es un agente de IA, en qué se diferencia de un chatbot y cómo implementarlo en una empresa sin perder el control del proceso.",
+    content: `<blockquote><p><strong>Respuesta rápida:</strong> Un agente de IA es un sistema que, además de responder, ejecuta pasos de un proceso: lee información, consulta tus herramientas, prepara un resultado y lo deja listo para que una persona lo apruebe. Funciona bien en tareas repetitivas con reglas claras, y mal sobre procesos que nadie ha definido.</p></blockquote>
+<h2>¿Qué es un agente de IA?</h2>
+<p>Un agente de IA es un programa que usa un modelo de lenguaje (como los que están detrás de ChatGPT o Claude) para completar una tarea con varios pasos. A diferencia de una conversación con un asistente, el agente trabaja con tus datos y tus herramientas: lee un correo o una foto, busca información en una planilla o en el CRM, aplica las reglas que le diste y entrega un resultado concreto.</p>
+<p>La diferencia práctica es esta: un asistente te ayuda a escribir; un agente hace una parte del trabajo por ti.</p>
+
+<h2>¿En qué se diferencia de un chatbot?</h2>
+<p>Un chatbot tradicional responde preguntas siguiendo un guion. Un agente de IA entiende el contexto, decide qué paso sigue y puede actuar sobre otros sistemas. Algunos ejemplos de la diferencia:</p>
+<ul>
+<li><strong>Chatbot:</strong> responde "nuestro horario es de 9 a 18 horas".</li>
+<li><strong>Agente:</strong> lee la consulta, revisa el stock o el estado del pedido, prepara la respuesta y, si el caso es complejo, lo deriva a la persona correcta con el resumen hecho.</li>
+</ul>
+
+<h2>¿Para qué sirven los agentes de IA en una empresa?</h2>
+<p>Las tareas donde un agente aporta más son las que se repiten, consumen horas y siguen un criterio que se puede escribir. En empresas B2B chilenas aparecen sobre todo en:</p>
+<h3>Informes y documentos</h3>
+<p>Ordenar fotos, transcribir valores y armar borradores de informes técnicos, actas o reportes en la plantilla de la empresa. En nuestro <a href="/casos/automatizacion-informes-inspeccion-ia">caso de informes de inspección con IA</a>, el armado de cada informe pasó de entre 20 minutos y 2 horas a 10–15 minutos de revisión.</p>
+<h3>Atención y seguimiento de clientes</h3>
+<p>Responder consultas frecuentes por WhatsApp o correo, calificar contactos nuevos y recordar seguimientos para que ninguna cotización quede olvidada.</p>
+<h3>Datos comerciales</h3>
+<p>Resumir ventas, stock o pipeline y avisar cuando algo se sale de lo normal, en vez de que alguien arme el reporte a mano cada lunes.</p>
+<h3>Tareas administrativas</h3>
+<p>Leer facturas, órdenes de compra o formularios y cargar la información en el sistema que corresponde.</p>
+
+<h2>¿Cuándo no conviene un agente de IA?</h2>
+<p>No conviene cuando el proceso cambia en cada caso, cuando no hay datos de donde leer o cuando el error tiene un costo alto y nadie lo va a revisar. Tampoco conviene si el proceso está desordenado: un agente sobre un proceso mal definido solo hace el desorden más rápido. En esos casos, primero hay que ordenar el proceso.</p>
+
+<h2>Cómo implementar un agente de IA paso a paso</h2>
+<ol>
+<li><strong>Elegir un proceso concreto:</strong> uno que se repita, que tome horas y que tenga un responsable claro.</li>
+<li><strong>Medir cuánto cuesta hoy:</strong> tiempo por tarea, volumen mensual y errores frecuentes. Sin esa línea base no vas a saber si funcionó.</li>
+<li><strong>Definir qué decide la IA y qué decide una persona:</strong> el agente prepara; una persona aprueba lo importante.</li>
+<li><strong>Construir un piloto con datos reales:</strong> no con ejemplos inventados, sino con casos de la semana pasada.</li>
+<li><strong>Medir, ajustar y recién después escalar</strong> a otros procesos.</li>
+</ol>
+
+<h2>¿Qué necesita mi empresa para partir?</h2>
+<p>Menos de lo que parece. No hace falta un equipo de datos ni cambiar de sistemas. Basta con un proceso que duela, alguien que lo conozca bien y acceso a la información con la que se trabaja hoy (planillas, correos, fotos, CRM o ERP).</p>
+<p>Si quieres ver cómo lo hacemos, revisa nuestro servicio de <a href="/servicios/implementacion-ia">implementación de IA</a> o parte por el <a href="/diagnostico">diagnóstico de marketing, ventas e IA</a>, donde vemos en 3 semanas qué conviene automatizar y qué no.</p>
+
+<h2>Preguntas frecuentes sobre agentes de IA</h2>
+<h3>¿Un agente de IA reemplaza a una persona?</h3>
+<p>En la práctica, reemplaza tareas, no personas. Libera horas de trabajo repetitivo para que el equipo se dedique a revisar, decidir y atender clientes.</p>
+<h3>¿Es seguro darle acceso a los datos de la empresa?</h3>
+<p>Depende de cómo se diseñe. Hay que definir qué datos usa el agente, quién accede, dónde se guardan y qué decisiones siempre pasan por una persona.</p>
+<h3>¿Cuánto demora implementar un agente de IA?</h3>
+<p>Un piloto acotado puede estar funcionando en semanas. El plazo real depende del proceso, de las integraciones y de la calidad de los datos.</p>
+<h3>¿Sirve para una pyme?</h3>
+<p>Sí, si hay una tarea que se repite lo suficiente como para que valga la pena. El criterio no es el tamaño de la empresa, sino cuántas horas al mes se van en esa tarea.</p>`,
+  },
+  {
+    slug: "automatizacion-de-procesos-con-ia",
+    title: "Automatización de procesos con IA: qué automatizar primero y cómo hacerlo bien",
+    seoTitle: "Automatización de procesos con IA: por dónde partir",
+    metaDescription: "Guía práctica para automatizar procesos con IA en una empresa: cómo elegir el primer proceso, qué diferencia hay con la automatización tradicional y qué medir.",
+    category: "Inteligencia Artificial",
+    date: "11 de diciembre de 2026",
+    dateISO: "2026-12-11",
+    author: "Javier Troncoso",
+    authorRole: "Co-founder, The Burn SpA",
+    excerpt: "Cómo elegir el primer proceso, qué diferencia hay con la automatización tradicional y qué medir para saber si funcionó.",
+    content: `<blockquote><p><strong>Respuesta rápida:</strong> La automatización de procesos con IA sirve para tareas que antes no se podían automatizar porque requerían "leer" o "entender": fotos, documentos, correos o conversaciones. El primer proceso a automatizar debería ser el que más horas consume, se repite cada semana y tiene un criterio claro de cómo hacerlo bien.</p></blockquote>
+<h2>¿Qué es la automatización de procesos con IA?</h2>
+<p>La automatización tradicional mueve datos que ya están ordenados: si llega un formulario, crea un contacto en el CRM. La automatización con IA agrega una capacidad nueva: entender información desordenada. Puede leer una foto con valores escritos a mano, clasificar un correo según su intención o resumir una conversación, y con eso alimentar el resto del proceso.</p>
+
+<h2>Automatización tradicional versus automatización con IA</h2>
+<ul>
+<li><strong>Tradicional:</strong> reglas fijas sobre datos estructurados. Ejemplo: enviar un correo cuando una oportunidad cambia de etapa.</li>
+<li><strong>Con IA:</strong> interpretación de datos no estructurados. Ejemplo: leer el correo del cliente, detectar que pide una cotización urgente y crear la tarea con el resumen.</li>
+</ul>
+<p>Las dos se complementan. La mayoría de los sistemas que funcionan combinan reglas simples con IA solo donde hace falta interpretar.</p>
+
+<h2>¿Qué proceso automatizar primero?</h2>
+<p>Usa estos cuatro criterios para elegir:</p>
+<ol>
+<li><strong>Volumen:</strong> se repite muchas veces al mes.</li>
+<li><strong>Tiempo:</strong> cada repetición toma minutos u horas de alguien.</li>
+<li><strong>Criterio claro:</strong> se puede explicar cómo se hace bien.</li>
+<li><strong>Revisión posible:</strong> una persona puede revisar el resultado en menos tiempo del que toma hacerlo.</li>
+</ol>
+<p>Un buen ejemplo es el armado de informes técnicos. En nuestro <a href="/casos/automatizacion-informes-inspeccion-ia">caso de informes de inspección con IA</a>, una empresa emitía unos 80 informes al mes armados a mano en Word. Con un sistema que ordena las fotos, lee los valores y arma el borrador, el equipo liberó entre 45 y 50 horas de trabajo manual al mes.</p>
+
+<h2>Procesos que suelen dar buenos resultados</h2>
+<ul>
+<li>Informes, reportes y documentos que repiten la misma estructura.</li>
+<li>Clasificación y respuesta de consultas de clientes.</li>
+<li>Seguimiento de cotizaciones y recordatorios comerciales.</li>
+<li>Lectura de facturas, órdenes de compra y formularios.</li>
+<li>Resúmenes de ventas, stock o campañas para la gerencia.</li>
+</ul>
+
+<h2>Errores comunes al automatizar con IA</h2>
+<h3>Partir por la herramienta</h3>
+<p>Comprar una plataforma y después buscarle uso. El orden correcto es al revés: primero el proceso y el problema, después la herramienta.</p>
+<h3>Automatizar un proceso desordenado</h3>
+<p>Si cada persona hace la tarea de una forma distinta, la IA no sabe cuál es la buena. Antes hay que acordar el estándar.</p>
+<h3>No medir la línea base</h3>
+<p>Sin saber cuánto tomaba antes, no hay forma de demostrar el ahorro ni de decidir si escalar.</p>
+<h3>Sacar a la persona del proceso</h3>
+<p>En tareas con consecuencias, la IA prepara y una persona aprueba. Así se gana tiempo sin perder control.</p>
+
+<h2>Qué medir</h2>
+<ul>
+<li>Tiempo por tarea antes y después.</li>
+<li>Horas liberadas al mes.</li>
+<li>Errores o reprocesos.</li>
+<li>Uso real del sistema por el equipo.</li>
+</ul>
+<p>Si quieres saber qué procesos de tu empresa conviene automatizar, revisa nuestro servicio de <a href="/servicios/implementacion-ia">implementación de IA</a>. Si además te interesa ordenar el seguimiento comercial, mira la <a href="/automatizacion-comercial">automatización comercial</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Necesito cambiar mis sistemas para automatizar con IA?</h3>
+<p>No necesariamente. Se puede partir con lo que ya usas: planillas, correo, WhatsApp, CRM o ERP.</p>
+<h3>¿Qué pasa si la IA se equivoca?</h3>
+<p>Por eso el diseño incluye una revisión humana en los puntos importantes y una medición de errores durante el piloto.</p>
+<h3>¿Cuánto tiempo toma ver resultados?</h3>
+<p>En un piloto acotado, el ahorro se puede medir en pocas semanas. Escalar a más procesos depende de lo que muestre ese piloto.</p>`,
+  },
+  {
+    slug: "cuanto-cuesta-implementar-ia-empresa-chile",
+    title: "¿Cuánto cuesta implementar IA en una empresa en Chile?",
+    seoTitle: "Cuánto cuesta implementar IA en una empresa en Chile",
+    metaDescription: "De qué depende el costo de implementar inteligencia artificial en una empresa chilena: diagnóstico, piloto, integraciones, licencias y soporte mensual.",
+    category: "Inteligencia Artificial",
+    date: "11 de diciembre de 2026",
+    dateISO: "2026-12-11",
+    author: "Javier Troncoso",
+    authorRole: "Co-founder, The Burn SpA",
+    excerpt: "De qué depende el costo de implementar IA en una empresa: diagnóstico, piloto, integraciones, licencias y soporte.",
+    content: `<blockquote><p><strong>Respuesta rápida:</strong> El costo de implementar IA en una empresa no está en la suscripción a ChatGPT u otra herramienta, sino en diseñar y conectar el sistema a tus procesos y datos. Se compone de cuatro partes: diagnóstico, piloto, implementación y soporte mensual, más el consumo de la IA y las licencias de terceros.</p></blockquote>
+<h2>Por qué no hay un precio único</h2>
+<p>Implementar IA no es comprar un software estándar. Es construir un sistema sobre un proceso específico de tu empresa. Un sistema que responde consultas frecuentes no cuesta lo mismo que uno que lee fotos de terreno y arma informes técnicos de 30 páginas. Por eso, cualquier precio serio parte de entender el proceso.</p>
+
+<h2>Las partes del costo</h2>
+<h3>1. Diagnóstico</h3>
+<p>Levantar el proceso, medir cuánto tiempo consume hoy y decidir qué conviene automatizar y qué no. En The Burn, el diagnóstico dura 3 semanas y cuesta $500.000 CLP + IVA; si la empresa decide continuar, ese valor se descuenta del primer mes.</p>
+<h3>2. Piloto</h3>
+<p>Construir una primera versión con datos reales y medir el resultado. Es la etapa que demuestra si vale la pena escalar.</p>
+<h3>3. Implementación</h3>
+<p>Dejar el sistema funcionando en el día a día: integraciones, ajustes, capacitación del equipo y documentación.</p>
+<h3>4. Soporte y mejora mensual</h3>
+<p>Los sistemas de IA necesitan seguimiento: nuevos casos, cambios en plantillas o reglas, y mejoras a partir del uso.</p>
+<h3>5. Consumo y licencias</h3>
+<p>El uso de los modelos de IA se cobra por consumo, y algunas integraciones requieren licencias de terceros. Una propuesta seria los detalla por separado de los honorarios.</p>
+
+<h2>Qué hace subir o bajar el costo</h2>
+<ul>
+<li><strong>Calidad de los datos:</strong> si la información está ordenada, el trabajo es menor; si hay que limpiarla, sube.</li>
+<li><strong>Integraciones:</strong> conectar una planilla es simple; conectar un ERP, un CRM y WhatsApp requiere más trabajo.</li>
+<li><strong>Variedad de casos:</strong> un tipo de documento cuesta menos que siete tipos distintos.</li>
+<li><strong>Nivel de revisión humana:</strong> definir quién aprueba y cómo también es parte del diseño.</li>
+<li><strong>Volumen:</strong> más volumen sube el consumo de IA, pero también el ahorro.</li>
+</ul>
+
+<h2>Cómo saber si la inversión se justifica</h2>
+<p>La cuenta es simple: horas que se liberan al mes multiplicadas por el costo de esas horas, comparadas con el costo del sistema. En nuestro <a href="/casos/automatizacion-informes-inspeccion-ia">caso de informes de inspección con IA</a>, el equipo liberó entre 45 y 50 horas de trabajo manual al mes. Con la línea base medida en el diagnóstico, esa cuenta se puede hacer antes de invertir en la implementación.</p>
+
+<h2>Señales de una mala cotización</h2>
+<ul>
+<li>Un precio cerrado sin haber visto el proceso ni los datos.</li>
+<li>No separa honorarios, consumo de IA y licencias.</li>
+<li>No incluye un piloto medible antes de la implementación completa.</li>
+<li>No dice quién revisa el resultado de la IA.</li>
+</ul>
+<p>Si quieres una estimación para tu empresa, parte por el <a href="/diagnostico">diagnóstico de marketing, ventas e IA</a> o revisa cómo trabajamos la <a href="/servicios/implementacion-ia">implementación de IA</a>. Para comparar con otro tipo de proyecto, también puedes ver <a href="/blog/cuanto-cuesta-power-bi-empresa-chile">cuánto cuesta implementar Power BI</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Puedo partir solo con ChatGPT?</h3>
+<p>Para tareas personales, sí. Para un proceso de la empresa con datos, reglas y responsables, se necesita un sistema conectado y medido.</p>
+<h3>¿Hay financiamiento para implementar IA?</h3>
+<p>Existen programas públicos de apoyo a la innovación, como los de CORFO, con requisitos propios. Conviene revisar las bases vigentes en el sitio oficial antes de postular.</p>
+<h3>¿El costo es único o mensual?</h3>
+<p>Normalmente hay un costo de implementación y luego un costo mensual de soporte, consumo y licencias.</p>`,
+  },
+  {
+    slug: "como-implementar-ia-en-una-empresa",
+    title: "Cómo implementar IA en una empresa: guía paso a paso",
+    seoTitle: "Cómo implementar IA en una empresa: guía paso a paso",
+    metaDescription: "Guía en 6 pasos para implementar inteligencia artificial en una empresa: elegir el proceso, medir, diseñar el control humano, pilotear, escalar y medir el ahorro.",
+    category: "Inteligencia Artificial",
+    date: "11 de diciembre de 2026",
+    dateISO: "2026-12-11",
+    author: "Javier Troncoso",
+    authorRole: "Co-founder, The Burn SpA",
+    excerpt: "Seis pasos para implementar IA en una empresa: desde elegir el proceso hasta medir el ahorro y escalar.",
+    content: `<blockquote><p><strong>Respuesta rápida:</strong> Para implementar IA en una empresa hay que partir por un proceso concreto, medir cuánto cuesta hoy, definir qué hace la IA y qué revisa una persona, probarlo con datos reales y recién después escalar. El error más común es partir por la herramienta.</p></blockquote>
+<h2>Por qué tantas empresas prueban IA y no la implementan</h2>
+<p>Muchos equipos ya usan ChatGPT u otras herramientas por su cuenta, pero pocas empresas tienen la IA integrada a sus procesos. La razón suele ser la misma: se prueba la herramienta sin elegir un problema, sin medir y sin un responsable. El resultado son ensayos aislados que no cambian el trabajo diario.</p>
+
+<h2>Paso 1: elegir un proceso, no una herramienta</h2>
+<p>Busca una tarea que se repita cada semana, consuma horas y tenga un responsable. Informes, cotizaciones, respuestas a clientes y reportes de ventas suelen ser buenos candidatos.</p>
+
+<h2>Paso 2: medir la línea base</h2>
+<p>¿Cuántas veces al mes se hace? ¿Cuánto tarda cada una? ¿Qué errores aparecen? Sin estos números no podrás demostrar el resultado ni decidir si escalar.</p>
+
+<h2>Paso 3: diseñar qué hace la IA y qué decide una persona</h2>
+<p>La IA prepara, ordena, lee y redacta. Una persona revisa y aprueba lo que tiene consecuencias. Este diseño es lo que permite ganar tiempo sin perder control.</p>
+
+<h2>Paso 4: construir un piloto con datos reales</h2>
+<p>Usa casos reales de las últimas semanas. En nuestro <a href="/casos/automatizacion-informes-inspeccion-ia">caso de informes de inspección con IA</a>, antes del piloto revisamos página por página 11 informes reales; eso mostró que el tiempo se iba en ordenar fotos y transcribir valores, y por ahí partió el sistema.</p>
+
+<h2>Paso 5: medir y ajustar</h2>
+<p>Compara contra la línea base: tiempo por tarea, horas liberadas, errores y uso. Ajusta reglas y plantillas con lo que aparezca.</p>
+
+<h2>Paso 6: escalar a otros procesos</h2>
+<p>Con un piloto que funciona y números a la vista, es más fácil decidir el siguiente proceso y conseguir el apoyo del equipo.</p>
+
+<h2>Quién debe participar</h2>
+<ul>
+<li><strong>Un responsable del proceso</strong> que conozca cómo se hace bien.</li>
+<li><strong>Quien revisará los resultados</strong> de la IA en el día a día.</li>
+<li><strong>Gerencia</strong>, para priorizar y decidir con los números del piloto.</li>
+</ul>
+
+<h2>Cómo encaja con marketing y ventas</h2>
+<p>La IA rinde más cuando se conecta con el resto del negocio: contactos que llegan desde marketing, seguimiento comercial y datos para decidir. Por eso en The Burn trabajamos IA, marketing y comercial como un solo sistema. Revisa nuestro servicio de <a href="/servicios/implementacion-ia">implementación de IA</a> o parte por el <a href="/diagnostico">diagnóstico de marketing, ventas e IA</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Necesito un área de tecnología para implementar IA?</h3>
+<p>No. Se necesita un responsable del proceso y un equipo externo o interno que construya y mantenga el sistema.</p>
+<h3>¿Cuánto demora una implementación?</h3>
+<p>Un piloto acotado puede estar listo en semanas; escalar depende del número de procesos e integraciones.</p>
+<h3>¿Qué pasa con los datos sensibles?</h3>
+<p>Se define desde el diseño qué datos usa el sistema, quién accede y dónde se guardan.</p>
+<h3>¿Por dónde parto si no sé qué automatizar?</h3>
+<p>Por un diagnóstico: medir dónde se van las horas y priorizar según el ahorro y el riesgo.</p>`,
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
