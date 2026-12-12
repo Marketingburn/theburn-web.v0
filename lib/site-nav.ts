@@ -64,6 +64,8 @@ export const PHONE_HREF = "tel:+56936504772"
 export const WHATSAPP_HREF = "https://wa.me/56936504772"
 
 /** Menús desplegables del header (además de Servicios, que usa `serviceGroups`). */
+import { industries } from "@/lib/industry-landings"
+
 export type NavMenu = { id: string; label: string; links: (NavLink & { hint?: string })[] }
 
 export const navMenus: NavMenu[] = [
@@ -85,6 +87,14 @@ export const navMenus: NavMenu[] = [
       { label: "Cotizaciones con IA", href: "/servicios/implementacion-ia/cotizaciones-con-ia" },
       { label: "Seguimiento de clientes con IA", href: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia" },
       { label: "Caso: informes de inspección con IA", href: "/casos/automatizacion-informes-inspeccion-ia" },
+    ],
+  },
+  {
+    id: "industrias",
+    label: "Industrias",
+    links: [
+      ...industries.map((i) => ({ label: i.name, href: `/industrias/${i.slug}` })),
+      { label: "Todas las industrias", href: "/industrias" },
     ],
   },
   {
@@ -115,6 +125,7 @@ export const footerNav: { label: string; links: NavLink[] }[] = [
       { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" },
       { label: "Diagnóstico exprés", href: "/diagnostico-expres" },
       { label: "Casos", href: "/casos" },
+      { label: "Industrias", href: "/industrias" },
       { label: "Blog", href: "/blog" },
       { label: "Contacto", href: "/contacto" },
     ],

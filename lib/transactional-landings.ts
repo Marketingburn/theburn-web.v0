@@ -1,3 +1,5 @@
+import { industryLandings } from "@/lib/industry-landings"
+
 export type TransactionalLanding = {
   slug: string
   /** Ruta pública si no es `/${slug}` (por ejemplo, páginas bajo /servicios). */
@@ -276,6 +278,7 @@ export const transactionalLandings: TransactionalLanding[] = [
     resource: { label: "Agentes de IA para empresas en Chile: qué son y cómo partir", href: "/blog/agentes-de-ia-para-empresas-chile" },
     need: "Seguimiento de clientes con IA",
   },
+  ...industryLandings,
 ]
 
 export const transactionalLandingBySlug = Object.fromEntries(transactionalLandings.map((landing) => [landing.slug, landing])) as Record<string, TransactionalLanding>

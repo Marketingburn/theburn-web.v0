@@ -74,7 +74,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
 
   const solid = !transparentAtTop || scrolled || open !== null
   const linkClass =
-    "font-mono text-xs tracking-wider text-ink/75 uppercase transition-colors duration-150 hover:text-ink"
+    "font-mono text-[11px] tracking-wide text-ink/75 uppercase xl:text-xs xl:tracking-wider transition-colors duration-150 hover:text-ink"
   const toggle = (id: string) => setOpen((v) => (v === id ? null : id))
   const panelClass =
     "tb-pop absolute top-full mt-3 overflow-hidden rounded-lg border border-chart-line bg-paper shadow-[0_24px_48px_-24px_rgb(10_10_10/0.35)]"
@@ -114,7 +114,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
     </div>
   )
 
-  const [nosotros, ia, recursos] = navMenus
+  const [nosotros, ia, industriasMenu, recursos] = navMenus
 
   return (
     <>
@@ -153,9 +153,11 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
 
         {/* Barra principal */}
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-          <Logo />
+          <div className="shrink-0 whitespace-nowrap">
+            <Logo />
+          </div>
 
-          <nav ref={navRef} aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <nav ref={navRef} aria-label="Principal" className="hidden items-center gap-4 lg:flex xl:gap-7">
             {simpleMenu(nosotros)}
 
             <div className="relative">
@@ -202,6 +204,8 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
 
             {simpleMenu(ia)}
 
+            {simpleMenu(industriasMenu)}
+
             <Link href="/casos" className={linkClass}>
               Casos
             </Link>
@@ -223,7 +227,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
             </TrackedLink>
             <Link
               href={ctaHref}
-              className="btn-press hidden h-10 items-center rounded-full bg-burn px-5 font-heading text-base font-bold tracking-wide whitespace-nowrap text-ink uppercase hover:bg-ink hover:text-cream sm:inline-flex"
+              className="btn-press hidden h-10 shrink-0 items-center rounded-full bg-burn px-4 font-heading xl:px-5 text-base font-bold tracking-wide whitespace-nowrap text-ink uppercase hover:bg-ink hover:text-cream sm:inline-flex"
             >
               Agendar Diagnóstico
             </Link>
@@ -269,6 +273,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
                     {[
                       { label: "Implementación de IA", links: ia.links },
                       { label: "Servicios", links: serviceGroups.flatMap((g) => g.services) },
+                      { label: "Industrias", links: industriasMenu.links },
                       { label: "Nosotros", links: nosotros.links },
                     ].map((section) => (
                       <div key={section.label}>

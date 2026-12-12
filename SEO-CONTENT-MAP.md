@@ -33,6 +33,7 @@ Mapa de contenido del clúster "Consultoría Comercial B2B". Página padre del c
 | `/blog/automatizacion-de-procesos-con-ia` | automatización de procesos con IA | Informacional (TOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
 | `/blog/cuanto-cuesta-implementar-ia-empresa-chile` | costo implementar IA Chile | Informacional (MOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
 | `/blog/como-implementar-ia-en-una-empresa` | cómo implementar IA en una empresa | Informacional (MOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
+| `/industrias` (+ 6 páginas: empresas-industriales, mineria, packaging, retail, ecommerce, estudios-contables) | IA / marketing / comercial + industria | Industria | Home | Agendar diagnóstico | servicios, caso IA, blog |
 | `/nosotros` | — | Confianza (E-E-A-T) | Home | Ver el diagnóstico | `/preguntas-frecuentes`, servicios |
 | `/preguntas-frecuentes` | — | Confianza / FAQPage | Home | Ver el diagnóstico | `/diagnostico`, `/servicios/implementacion-ia`, `/nosotros` |
 | `/autor/javier-troncoso` | — | Autoridad (E-E-A-T) | Blog | — | Todos los artículos del autor |
