@@ -49,6 +49,7 @@ export function CaseCifras({ cifras }: { cifras: CaseCifra[] }) {
           <span className="mt-6 flex items-baseline gap-2 border-t border-ink pt-4 font-heading font-extrabold uppercase leading-none">
             <span className="text-6xl md:text-7xl">
               <Counter value={c.valor} start={inView} />
+              {c.hasta !== undefined && <span className="tabular-nums">–{c.hasta}</span>}
             </span>
             <span className="text-2xl text-burn-text md:text-3xl">{c.unidad}</span>
           </span>

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Diagnóstico Gratis - 3 Cupos Limitados | The Burn',
-  description: 'Buscamos 3 dueños de empresa que quieran ordenar y escalar. Diagnóstico comercial gratis de 30 min, sin compromiso.',
+  title: 'IA, Marketing y Comercial para tu Empresa | The Burn',
+  description: 'Conversemos 30 minutos sobre dónde la IA, el marketing y tu proceso comercial pueden hacer crecer tu empresa. Diagnóstico de 3 semanas: $500.000 + IVA.',
   // Landing exclusiva para tráfico pagado de Meta Ads: se mantiene fuera del
   // índice para no competir con /diagnostico-expres por las mismas keywords.
   robots: 'noindex, follow',
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
     canonical: 'https://theburn.cl/meta-ads-campana',
   },
   openGraph: {
-    title: 'Diagnóstico Gratis - 3 Cupos Limitados | The Burn',
-    description: 'Buscamos 3 dueños de empresa que quieran ordenar y escalar. Diagnóstico comercial gratis.',
+    title: 'IA, Marketing y Comercial para tu Empresa | The Burn',
+    description: 'Implementación de IA a medida, marketing y consultoría comercial para empresas B2B en Chile.',
     type: 'website',
     locale: 'es_CL',
   },

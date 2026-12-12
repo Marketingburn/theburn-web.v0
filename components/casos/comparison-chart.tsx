@@ -60,6 +60,12 @@ export function ComparisonChart({ data }: { data: CaseComparacion }) {
           </div>
           <div aria-hidden className="relative mt-3 h-10 overflow-hidden rounded-sm bg-paper md:h-12">
             <div className="tb-bar tb-bar-late2 absolute inset-y-0 left-0 bg-burn" style={{ width: pct(data.despues.valor) }} />
+            {data.despues.hasta !== undefined && (
+              <div
+                className="tb-bar tb-bar-late2 absolute inset-y-0 bg-[repeating-linear-gradient(135deg,var(--color-burn)_0_6px,transparent_6px_11px)] opacity-70"
+                style={{ left: pct(data.despues.valor), width: pct(data.despues.hasta - data.despues.valor) }}
+              />
+            )}
           </div>
         </div>
       </dl>

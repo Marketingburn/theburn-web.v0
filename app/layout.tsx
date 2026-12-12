@@ -33,10 +33,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "The Burn | Consultora Comercial B2B en Chile",
+  title: "The Burn | Consultora de IA, Marketing y Comercial B2B en Chile",
   description:
-    "Consultora comercial B2B en Chile. Conectamos estrategia comercial, marketing, ventas y datos con implementación y un roadmap claro de crecimiento.",
-  generator: "v0.app",
+    "Consultora de implementación de IA a medida, marketing y consultoría comercial B2B en Chile. Conectamos IA, marketing, ventas y datos con implementación.",
   robots: "index, follow",
   metadataBase: new URL("https://theburn.cl"),
   alternates: {
@@ -58,14 +57,14 @@ export const metadata: Metadata = {
     locale: "es_CL",
     url: "https://theburn.cl",
     siteName: "The Burn",
-    title: "The Burn | Consultora Comercial B2B en Chile",
-    description: "Conectamos estrategia comercial, marketing, ventas y datos para empresas B2B en Chile.",
+    title: "The Burn | Consultora de IA, Marketing y Comercial B2B en Chile",
+    description: "Implementamos IA a medida y conectamos marketing, ventas y datos para empresas B2B en Chile.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "The Burn - Consultoría Comercial B2B",
+        alt: "The Burn - Consultora de IA, Marketing y Comercial B2B",
       },
     ],
   },
@@ -92,7 +91,14 @@ const organizationJsonLd = {
   logo: "https://theburn.cl/logo-theburn.png",
   image: "https://theburn.cl/og-image.png",
   description:
-    "Consultora comercial B2B en Chile que conecta estrategia, marketing, ventas y datos con implementación.",
+    "Consultora B2B en Chile que implementa IA a medida y conecta marketing, ventas y datos con implementación.",
+  knowsAbout: [
+    "Implementación de inteligencia artificial en empresas",
+    "Automatización de procesos con IA",
+    "Marketing B2B",
+    "Consultoría comercial",
+    "Business Intelligence y Power BI",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Santiago",

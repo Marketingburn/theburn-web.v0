@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/contact-form"
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { TrackedLink } from "@/components/tracked-link"
-import type { TransactionalLanding as LandingData } from "@/lib/transactional-landings"
+import { landingPath, type TransactionalLanding as LandingData } from "@/lib/transactional-landings"
 
 const siteUrl = "https://theburn.cl"
 
@@ -16,7 +16,7 @@ export function TransactionalLanding({ landing }: { landing: LandingData }) {
     : landing.slug === "consultora-comercial-santiago"
       ? { name: "Consultoría comercial", path: "/servicios/consultoria-comercial" }
       : null
-  const schemaBreadcrumbs = [{ name: "Inicio", path: "" }, ...(parent ? [parent] : []), { name: landing.h1, path: `/${landing.slug}` }]
+  const schemaBreadcrumbs = [{ name: "Inicio", path: "" }, ...(parent ? [parent] : []), { name: landing.h1, path: landingPath(landing) }]
   const visibleBreadcrumbs = [{ name: "Inicio", href: "/" }, ...(parent ? [{ name: parent.name, href: parent.path }] : []), { name: landing.h1 }]
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -25,7 +25,7 @@ export function TransactionalLanding({ landing }: { landing: LandingData }) {
     description: landing.description,
     provider: { "@type": "ProfessionalService", name: "The Burn", url: siteUrl },
     areaServed: { "@type": "Country", name: "Chile" },
-    url: `${siteUrl}/${landing.slug}`,
+    url: `${siteUrl}${landingPath(landing)}`,
     image: `${siteUrl}/og-image.png`,
   }
 

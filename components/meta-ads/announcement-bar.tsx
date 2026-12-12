@@ -7,7 +7,7 @@ export function AnnouncementBar() {
         className="text-[#F5F1EA] text-xs sm:text-sm font-bold uppercase tracking-widest"
         style={{ fontFamily: 'var(--font-jetbrains-mono)' }}
       >
-        Solo 3 cupos de diagnóstico gratis este mes
+        IA, marketing y comercial · Un solo equipo
       </p>
     </div>
   )

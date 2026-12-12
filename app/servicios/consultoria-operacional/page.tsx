@@ -662,7 +662,7 @@ function CaseLinkSection() {
           className="text-3xl sm:text-4xl font-black uppercase text-[#0A0A0A] text-balance leading-none"
           style={{ fontFamily: "var(--font-barlow-condensed)", lineHeight: "0.92" }}
         >
-          Informes de inspección con IA: de hasta 2 horas de armado a 10 minutos de revisión
+          Informes de inspección con IA: de hasta 2 horas de armado a 10–15 minutos de revisión
         </h2>
         <p className="mt-4 text-[#5A5650] leading-relaxed" style={{ fontFamily: "var(--font-barlow)" }}>
           Un diagnóstico de 3 semanas mostró que el tiempo no se iba en la parte técnica, sino en el armado repetitivo.

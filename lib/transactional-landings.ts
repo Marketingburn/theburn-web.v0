@@ -1,5 +1,7 @@
 export type TransactionalLanding = {
   slug: string
+  /** Ruta pública si no es `/${slug}` (por ejemplo, páginas bajo /servicios). */
+  path?: string
   title: string
   description: string
   h1: string
@@ -20,6 +22,34 @@ export type TransactionalLanding = {
 }
 
 export const transactionalLandings: TransactionalLanding[] = [
+  {
+    slug: "implementacion-ia",
+    path: "/servicios/implementacion-ia",
+    title: "Implementación de IA para Empresas en Chile | The Burn",
+    description: "Implementamos IA a medida en empresas de Chile: agentes, automatización de procesos e informes con IA sobre tus datos y herramientas. Diagnóstico de 3 semanas.",
+    h1: "Implementación de IA a la medida de tu empresa",
+    eyebrow: "Implementación de IA · Sistemas a medida",
+    intro: "No vendemos una herramienta de catálogo. Diseñamos e implementamos sistemas de IA sobre tus procesos reales, para que el trabajo repetitivo lo haga la IA y tu equipo revise, decida y venda.",
+    audience: "Dueños y gerentes de empresas B2B en Chile con tareas manuales que se repiten cada semana: informes, cotizaciones, seguimiento de clientes, carga de datos o respuestas a consultas.",
+    problem: "Probar ChatGPT no es implementar IA. Para que la IA ahorre horas de verdad tiene que conectarse con tus datos, seguir tus reglas y dejar la decisión final en manos de una persona. Por eso partimos por el proceso, no por la herramienta.",
+    symptoms: ["Informes o documentos que se arman a mano copiando datos de varias fuentes", "Consultas de clientes que se responden tarde o con información distinta", "Datos que llegan por WhatsApp, correo o planillas y alguien tiene que ordenarlos", "El equipo probó herramientas de IA, pero nada quedó integrado al trabajo diario"],
+    method: ["Levantamos el proceso y medimos cuánto tiempo consume hoy", "Elegimos dónde la IA aporta más y dónde debe decidir una persona", "Construimos un piloto con tus datos y tus herramientas", "Medimos el ahorro, ajustamos y lo dejamos funcionando con tu equipo"],
+    outcomes: ["Menos horas en trabajo manual y repetitivo", "Un sistema hecho para tu empresa, no una plantilla genérica", "Control humano en cada decisión importante"],
+    metrics: ["Horas de trabajo manual al mes", "Tiempo por tarea antes y después", "Errores o reprocesos", "Uso del sistema por el equipo"],
+    related: [{ label: "Caso: informes de inspección con IA", href: "/casos/automatizacion-informes-inspeccion-ia" }, { label: "Automatización comercial", href: "/automatizacion-comercial" }, { label: "Automatización de marketing", href: "/servicios/automatizacion-marketing" }, { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" }],
+    faq: [
+      { question: "¿Qué significa implementar IA en una empresa?", answer: "Conectar modelos de IA a un proceso concreto de tu empresa, con tus datos y tus reglas, para que hagan parte del trabajo de forma confiable. Incluye diseño, construcción, pruebas con el equipo y seguimiento." },
+      { question: "¿Qué procesos se pueden automatizar con IA?", answer: "Los que se repiten y siguen un criterio claro: armar informes, ordenar fotos o documentos, clasificar consultas, preparar cotizaciones, resumir datos de ventas o dar seguimiento a clientes. En el diagnóstico priorizamos según el tiempo que consumen y el riesgo de error." },
+      { question: "¿Es un agente de IA o un chatbot?", answer: "Depende del problema. A veces es un agente que responde y deriva consultas; otras veces es un sistema interno que prepara borradores para que una persona los revise. Elegimos la forma según tu proceso." },
+      { question: "¿Necesitamos cambiar nuestras herramientas?", answer: "No necesariamente. Partimos con lo que ya usas (planillas, CRM, WhatsApp, correo, ERP) y evaluamos qué conviene conectar antes de proponer cambios." },
+      { question: "¿Qué pasa con la seguridad de nuestros datos?", answer: "Definimos qué datos usa el sistema, quién accede y dónde se guardan. Las decisiones importantes siempre quedan con una persona del equipo." },
+      { question: "¿Cuánto cuesta implementar IA?", answer: "Partimos con un diagnóstico de 3 semanas por $500.000 CLP + IVA. La implementación se cotiza según el sistema, las integraciones y los datos de cada empresa; los costos de licencias o servicios de terceros se detallan aparte." },
+    ],
+    deliverables: ["Mapa del proceso actual con el tiempo que consume cada tarea", "Priorización de qué automatizar con IA y qué debe revisar una persona", "Piloto funcionando con tus datos y tus herramientas", "Medición del ahorro y plan para escalar a otros procesos"],
+    scope: "Comenzamos con el diagnóstico de 3 semanas por $500.000 CLP + IVA. Con sus hallazgos proponemos el sistema, el piloto y los plazos. La implementación se cotiza por separado y se acompaña con un fee mensual de soporte y mejora. Trabajamos de forma remota en Chile o presencial en Santiago.",
+    resource: { label: "Caso: de hasta 2 horas de armado a minutos de revisión por informe", href: "/casos/automatizacion-informes-inspeccion-ia" },
+    need: "Implementación de IA",
+  },
   {
     slug: "consultora-comercial-santiago",
     title: "Consultora Comercial en Santiago | The Burn",
@@ -169,14 +199,17 @@ export const transactionalLandings: TransactionalLanding[] = [
 
 export const transactionalLandingBySlug = Object.fromEntries(transactionalLandings.map((landing) => [landing.slug, landing])) as Record<string, TransactionalLanding>
 
+export const landingPath = (landing: TransactionalLanding) => landing.path ?? `/${landing.slug}`
+
 export function buildLandingMetadata(slug: string) {
   const landing = transactionalLandingBySlug[slug]
-  const url = `https://theburn.cl/${landing.slug}`
+  const path = landingPath(landing)
+  const url = `https://theburn.cl${path}`
   return {
     title: landing.title,
     description: landing.description,
     robots: "index, follow",
-    alternates: { canonical: `/${landing.slug}` },
+    alternates: { canonical: path },
     openGraph: {
       title: landing.title,
       description: landing.description,

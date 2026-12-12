@@ -12,7 +12,7 @@ export function HeroSection() {
           className="font-black uppercase text-4xl sm:text-5xl lg:text-6xl text-[#0A0A0A] mb-6 leading-tight text-center burn-reveal"
           style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '-0.02em' }}
         >
-          Buscamos 3 dueños de empresas que quieran ordenar y escalar
+          Ordena y escala tu empresa con IA, marketing y un proceso comercial que funcione
         </h1>
 
         {/* Subtitle */}
@@ -20,7 +20,7 @@ export function HeroSection() {
           className="text-center text-lg sm:text-xl text-[#D6862C] font-bold mb-10"
           style={{ fontFamily: 'var(--font-barlow)' }}
         >
-          30 minutos. Sin costo. Sales con un plan priorizado para tu negocio.
+          Conversemos 30 minutos, sin costo. Si vemos cómo ayudarte, te proponemos por dónde partir.
         </p>
 
         {/* Form */}

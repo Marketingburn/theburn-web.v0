@@ -92,7 +92,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
               data-open={servicesOpen}
               className="tb-pop absolute top-full left-[-1.5rem] mt-3 w-[54rem] overflow-hidden rounded-lg border border-chart-line bg-paper shadow-[0_24px_48px_-24px_rgb(10_10_10/0.35)]"
             >
-              <div className="grid grid-cols-3 gap-px bg-chart-line">
+              <div className="grid grid-cols-2 gap-px bg-chart-line">
                 {serviceGroups.map((g) => (
                   <div key={g.id} className="bg-paper p-5">
                     <p className="font-mono text-[11px] tracking-widest text-smoke uppercase">
@@ -121,7 +121,7 @@ export function SiteHeader({ transparentAtTop = false, ctaHref = "/diagnostico" 
               >
                 <span>
                   <span className="block font-heading text-xl font-bold tracking-wide uppercase">
-                    Diagnóstico comercial
+                    Diagnóstico de marketing, ventas e IA
                   </span>
                   <span className="font-mono text-[11px] tracking-widest text-cream/65 uppercase">
                     3 semanas · $500.000 + IVA

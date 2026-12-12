@@ -45,6 +45,8 @@ export interface CaseStudy {
 
 export type CaseCifra = {
   valor: number
+  /** Extremo superior si la cifra es un rango (por ejemplo 10–15). */
+  hasta?: number
   unidad: string
   detalle: string
 }
@@ -54,7 +56,7 @@ export type CaseComparacion = {
   /** Máximo del eje, en minutos. */
   escalaMax: number
   antes: { etiqueta: string; desde: number; hasta: number; texto: string }
-  despues: { etiqueta: string; valor: number; texto: string }
+  despues: { etiqueta: string; valor: number; hasta?: number; texto: string }
   nota?: string
 }
 
@@ -68,12 +70,12 @@ export const caseStudies: CaseStudy[] = [
     slug: "automatizacion-informes-inspeccion-ia",
     cliente: "Empresa de inspección de soldadura y END",
     industria: "Inspección de soldadura y ensayos no destructivos (END) · Minería e industria pesada · Chile",
-    titulo: "Informes de inspección con IA: de hasta 2 horas de armado a 10 minutos de revisión",
+    titulo: "Informes de inspección con IA: de hasta 2 horas de armado a 10–15 minutos de revisión",
     seoTitle: "Automatización de informes de inspección con IA | The Burn",
     metaDescription:
-      "Caso: una empresa chilena de inspección de soldadura y END pasó de 20 min–2 h de armado por informe a 10 min de revisión con IA.",
+      "Caso: una empresa chilena de inspección de soldadura y END pasó de 20 min–2 h de armado por informe a 10–15 min de revisión con IA.",
     resumen:
-      "Una empresa chilena de inspección de soldadura y ensayos no destructivos (END) armaba a mano en Word unos 80 informes técnicos al mes, con fotos de terreno que llegaban por WhatsApp. Implementamos un sistema con IA que ordena esas fotos, lee los valores y arma el borrador en la plantilla del cliente; el jefe técnico lo revisa y lo aprueba. En el piloto, el armado de cada informe bajó de entre 20 minutos y 2 horas a 10 minutos de revisión, y se redujeron 50 horas de trabajo manual al mes.",
+      "Una empresa chilena de inspección de soldadura y ensayos no destructivos (END) armaba a mano en Word unos 80 informes técnicos al mes, con fotos de terreno que llegaban por WhatsApp. Implementamos un sistema con IA que ordena esas fotos, lee los valores y arma el borrador en la plantilla del cliente; el jefe técnico lo revisa y lo aprueba. En el piloto, el armado de cada informe bajó de entre 20 minutos y 2 horas a 10–15 minutos de revisión, y se liberaron entre 45 y 50 horas de trabajo manual al mes.",
     problema:
       "Unos 80 informes técnicos al mes armados a mano en Word, con fotos de terreno que llegaban por WhatsApp.",
     contexto:
@@ -85,10 +87,10 @@ export const caseStudies: CaseStudy[] = [
     implementacion:
       "El inspector manda las fotos a un bot de Telegram, con texto o notas de voz. La IA ordena las fotos por sector y ensayo, lee los valores escritos con plumón y los de las pantallas de los equipos, y revisa series, fechas, unidades y promedios. Con eso arma el borrador por bloques en la plantilla Word del cliente, para 5 tipos de informe: MT, UT, MD, ATV y tracción. El borrador trae una hoja de revisión: en rojo lo que falta y en amarillo lo que hay que confirmar. Cada orden de trabajo tiene estados (abierta, parcial, en revisión, aprobada, enviada) y avisa qué falta. El jefe técnico aprueba desde el celular, el correo al cliente queda en borrador y nada se envía solo. Todo queda archivado en el Drive de la empresa por cliente final y pieza.",
     resultado:
-      "El piloto funcionó con informes reales de tolvas y el cliente lo confirmó. El sistema arma el borrador de los informes MT, MD, ATV y tracción a partir de las fotos de terreno, y el jefe técnico lo revisa y aprueba. El armado de cada informe bajó de entre 20 minutos y 2 horas a 10 minutos de revisión. Con eso se redujeron 50 horas de trabajo manual al mes en el equipo de oficina.",
+      "El piloto funcionó con informes reales de tolvas y el cliente lo confirmó. El sistema arma el borrador de los informes MT, MD, ATV y tracción a partir de las fotos de terreno, y el jefe técnico lo revisa y aprueba. El armado de cada informe bajó de entre 20 minutos y 2 horas a 10–15 minutos de revisión. Con eso se liberaron entre 45 y 50 horas de trabajo manual al mes en el equipo de oficina.",
     kpis: [
-      "De 20 min–2 h de armado a 10 min de revisión por informe",
-      "50 horas de trabajo manual menos al mes",
+      "De 20 min–2 h de armado a 10–15 min de revisión por informe",
+      "45–50 horas de trabajo manual menos al mes",
       "5 tipos de informe en la plantilla Word del cliente",
       "162 páginas y 179 fotos analizadas en el diagnóstico",
     ],
@@ -111,10 +113,10 @@ export const caseStudies: CaseStudy[] = [
       resultado: "¿Qué resultados dio el piloto?",
       aprendizajes: "¿Qué aprendimos?",
     },
-    marcador: "Armado: hasta 2 h · Revisión: 10 min",
+    marcador: "Armado: hasta 2 h · Revisión: 10–15 min",
     cifras: [
-      { valor: 10, unidad: "min", detalle: "de revisión por informe, antes de 20 min a 2 h de armado" },
-      { valor: 50, unidad: "h", detalle: "de trabajo manual menos al mes" },
+      { valor: 10, hasta: 15, unidad: "min", detalle: "de revisión por informe, antes de 20 min a 2 h de armado" },
+      { valor: 45, hasta: 50, unidad: "h", detalle: "de trabajo manual menos al mes" },
       { valor: 5, unidad: "tipos", detalle: "de informe en la plantilla Word del cliente" },
       { valor: 179, unidad: "fotos", detalle: "y 162 páginas analizadas en el diagnóstico" },
     ],
@@ -122,7 +124,7 @@ export const caseStudies: CaseStudy[] = [
       titulo: "Tiempo por informe",
       escalaMax: 120,
       antes: { etiqueta: "Antes · armado a mano", desde: 20, hasta: 120, texto: "20 min – 2 h" },
-      despues: { etiqueta: "Después · revisión del borrador", valor: 10, texto: "10 min" },
+      despues: { etiqueta: "Después · revisión del borrador", valor: 10, hasta: 15, texto: "10–15 min" },
       nota: "Medido en el piloto con informes reales. Antes se armaba el informe completo; ahora el jefe técnico revisa el borrador que arma el sistema.",
     },
     flujo: [
@@ -145,7 +147,7 @@ export const caseStudies: CaseStudy[] = [
       {
         pregunta: "¿Cuánto tiempo ahorra automatizar los informes técnicos?",
         respuesta:
-          "En el piloto, el armado de cada informe pasó de entre 20 minutos y 2 horas a 10 minutos de revisión. En total se redujeron 50 horas de trabajo manual al mes en el equipo de oficina.",
+          "En el piloto, el armado de cada informe pasó de entre 20 minutos y 2 horas a 10–15 minutos de revisión. En total se liberaron entre 45 y 50 horas de trabajo manual al mes en el equipo de oficina.",
       },
       {
         pregunta: "¿Qué cambia para el inspector de terreno?",
@@ -154,6 +156,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     serviciosUtilizados: [
+      { label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia" },
       { label: "Consultoría operacional Lean Six Sigma", href: "/servicios/consultoria-operacional" },
       { label: "Automatización comercial", href: "/automatizacion-comercial" },
     ],

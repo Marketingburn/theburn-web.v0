@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `/blog/${post.slug}`
 
   return {
-    title: `${post.title} | The Burn Blog`,
+    title: `${post.seoTitle ?? post.title} | The Burn`,
     description: post.metaDescription,
     robots: "index, follow",
     alternates: {

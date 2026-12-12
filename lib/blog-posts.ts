@@ -1,6 +1,8 @@
 export interface BlogPost {
   slug: string
   title: string
+  /** Título corto para el <title> si `title` pasa de ~60 caracteres. */
+  seoTitle?: string
   metaDescription: string
   category: string
   date: string
@@ -16,6 +18,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "que-es-un-diagnostico-comercial",
     title: "¿Qué es un diagnóstico comercial y cuándo lo necesita una empresa?",
+    seoTitle: "Qué es un diagnóstico comercial y cuándo hacerlo",
     metaDescription: "Un diagnóstico comercial analiza el proceso de ventas y los márgenes para identificar qué frena el crecimiento.",
     category: "Estrategia",
     date: "10 de junio de 2026",
@@ -74,6 +77,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cuanto-cuesta-power-bi-empresa-chile",
     title: "¿Cuánto cuesta implementar Power BI en una empresa en Chile?",
+    seoTitle: "Cuánto cuesta implementar Power BI en Chile",
     metaDescription: "El costo real de Power BI no está en la licencia sino en la implementación. Guía con precios referenciales 2026.",
     category: "Business Intelligence",
     date: "12 de junio de 2026",
@@ -149,6 +153,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "como-crear-funnel-ventas-b2b-chile",
     title: "¿Cómo crear un funnel de ventas B2B en Chile paso a paso?",
+    seoTitle: "Cómo crear un funnel de ventas B2B paso a paso",
     metaDescription: "Un funnel B2B lleva al prospecto desde que descubre tu empresa hasta que firma. Guía práctica paso a paso.",
     category: "Funnel Digital",
     date: "14 de junio de 2026",
@@ -319,6 +324,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "consultoria-comercial-vs-agencia-marketing",
     title: "Consultoría comercial vs agencia de marketing: ¿cuál necesita tu empresa?",
+    seoTitle: "Consultoría comercial vs agencia de marketing",
     metaDescription: "La diferencia entre diseñar el proceso de ventas y ejecutar campañas. Cuándo usar cada una.",
     category: "Consultoría",
     date: "20 de junio de 2026",
@@ -684,6 +690,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "consultora-comercial-santiago",
     title: "Consultora comercial en Santiago: qué hace, cómo elegir y cuándo contratarla",
+    seoTitle: "Consultora comercial en Santiago: cómo elegirla",
     metaDescription: "Guía para elegir una consultora comercial en Santiago: servicios, procesos, CRM, métricas, señales de alerta y criterios para contratar en 2026.",
     category: "Consultoría",
     date: "13 de septiembre de 2026",
@@ -844,6 +851,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "implementacion-procesos-comerciales",
     title: "Implementación de procesos comerciales: guía B2B paso a paso [2026]",
+    seoTitle: "Implementación de procesos comerciales: guía 2026",
     metaDescription: "Cómo implementar un proceso comercial B2B: pipeline, etapas, SLA, CRM, automatización, KPIs, forecast y plan de implementación de 90 días.",
     category: "Estrategia",
     date: "13 de septiembre de 2026",
@@ -1225,6 +1233,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "como-aumentar-ventas-b2b-chile-2026",
     title: "Cómo aumentar las ventas B2B en Chile: guía completa y sistema de diagnóstico [2026]",
+    seoTitle: "Cómo aumentar las ventas B2B en Chile [2026]",
     metaDescription: "Guía 2026 para aumentar ventas B2B en Chile conectando estrategia, marketing, proceso comercial, CRM, automatización, RevOps y Business Intelligence.",
     category: "Growth",
     date: "13 de septiembre de 2026",

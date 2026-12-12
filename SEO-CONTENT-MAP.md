@@ -1,10 +1,13 @@
 # SEO Content Map — The Burn
 
+Concepto del sitio (dic 2026): consultora de implementación de IA, marketing y comercial B2B. Dos clústeres: "Implementación de IA" (hub `/servicios/implementacion-ia`) y "Consultoría Comercial B2B".
+
 Mapa de contenido del clúster "Consultoría Comercial B2B". Página padre del clúster:
 `/servicios/consultoria-comercial` (hub).
 
 | URL | Keyword principal | Intención | Página padre | CTA principal | Artículos/páginas relacionadas |
 |---|---|---|---|---|---|
+| `/servicios/implementacion-ia` | implementación de IA en empresas; agentes de IA para empresas; automatización de procesos con IA | Hub IA / Transaccional | Home | Conversemos sobre tu negocio | `/casos/automatizacion-informes-inspeccion-ia`, `/automatizacion-comercial`, `/servicios/automatizacion-marketing`, `/diagnostico` |
 | `/servicios/consultoria-comercial` | consultoría comercial | Hub / Transaccional | Home | Agendar diagnóstico | Los 7 servicios/landings del clúster + 6 artículos |
 | `/consultora-comercial-santiago` | consultora comercial Santiago | Transaccional | Hub | Conversemos sobre tu negocio | `/blog/consultora-comercial-santiago`, `/diagnostico`, `/servicios/consultoria-comercial` |
 | `/consultoria-comercial-b2b` | consultoría comercial B2B | Transaccional | Hub | Conversemos sobre tu negocio | `/servicios/funnel-digital-performance`, `/servicios/business-intelligence-power-bi`, `/blog` |

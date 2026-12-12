@@ -5,6 +5,10 @@ import { BurnLine } from './burn-line'
 export function ServicesSection() {
   const services = [
     {
+      title: 'Implementación de IA',
+      description: 'Sistemas de IA a la medida de tu empresa: informes, seguimiento de clientes, clasificación de datos y tareas repetitivas, conectados a tus herramientas.',
+    },
+    {
       title: 'Marketing de Performance',
       description: 'Google Search y Performance Max, Meta Ads, LinkedIn Ads, landing pages B2B con foco en conversión, outreach directo.',
     },
