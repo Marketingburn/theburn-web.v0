@@ -27,6 +27,60 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/nosotros`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/preguntas-frecuentes`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/industrias/empresas-industriales`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias/mineria`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias/packaging`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias/retail`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias/ecommerce`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industrias/estudios-contables`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/contacto`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
@@ -36,12 +90,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/webinar`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/car-dealerships`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
@@ -64,6 +112,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/servicios/consultoria-operacional`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/servicios/implementacion-ia`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/servicios/implementacion-ia/informes-tecnicos-con-ia`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/servicios/implementacion-ia/cotizaciones-con-ia`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/servicios/implementacion-ia/seguimiento-de-clientes-con-ia`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -108,6 +180,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
+  // `/car-dealerships` is excluded too: English page for Irish dealerships, noindex since dic-2026.
   // `/meta-ads-campana` is intentionally excluded: it's a noindex landing
   // built exclusively for Meta Ads paid traffic.
 

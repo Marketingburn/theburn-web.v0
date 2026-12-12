@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `/blog/${post.slug}`
 
   return {
-    title: `${post.title} | The Burn Blog`,
+    title: `${post.seoTitle ?? post.title} | The Burn`,
     description: post.metaDescription,
     robots: "index, follow",
     alternates: {
@@ -62,6 +62,7 @@ const categoryToService: Record<string, { label: string; href: string; ctaLabel:
   Performance: { label: "Funnel Digital de Performance", href: "/servicios/funnel-digital-performance", ctaLabel: "Conocer el Funnel Digital de Performance" },
   Consultoría: { label: "Consultoría Comercial B2B", href: "/consultoria-comercial-b2b", ctaLabel: "Conocer la Consultoría Comercial B2B" },
   "Marketing B2B": { label: "Agencia de marketing y ventas B2B", href: "/agencia-marketing-ventas-b2b", ctaLabel: "Ver la agencia de marketing y ventas B2B" },
+  "Inteligencia Artificial": { label: "Implementación de IA", href: "/servicios/implementacion-ia", ctaLabel: "Ver cómo implementamos IA a medida" },
   Growth: { label: "Implementación de procesos comerciales", href: "/implementacion-procesos-comerciales", ctaLabel: "Ver implementación de procesos comerciales" },
 }
 

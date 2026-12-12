@@ -38,7 +38,7 @@ const areas = [
       "Respuestas y seguimientos que se repiten todos los días",
       "Qué se puede automatizar con IA y qué no vale la pena",
     ],
-    link: { href: "/casos/automatizacion-informes-inspeccion-ia", label: "Ver un caso de IA" },
+    link: { href: "/servicios/implementacion-ia", label: "Implementación de IA" },
   },
 ]
 
@@ -95,7 +95,8 @@ const servicios = [
   { href: "/consultoria-comercial-b2b", label: "Consultoría comercial B2B" },
   { href: "/implementacion-procesos-comerciales", label: "Implementación de procesos comerciales" },
   { href: "/automatizacion-comercial", label: "Automatización comercial" },
-  { href: "/casos/automatizacion-informes-inspeccion-ia", label: "Implementación de IA · caso" },
+  { href: "/servicios/implementacion-ia", label: "Implementación de IA en empresas" },
+  { href: "/casos/automatizacion-informes-inspeccion-ia", label: "Caso: informes técnicos con IA" },
 ]
 
 const ficha: [string, string][] = [
@@ -236,7 +237,7 @@ export default function DiagnosticoPage() {
                 <p className="font-mono text-xs tracking-widest text-burn uppercase">Caso · IA</p>
                 <p className="font-heading text-3xl font-extrabold uppercase leading-tight text-balance md:text-4xl">
                   Informes técnicos: de hasta 2 horas de armado a{" "}
-                  <span className="text-burn">10 minutos de revisión.</span>
+                  <span className="text-burn">10–15 minutos de revisión.</span>
                 </p>
                 <span className="font-mono text-xs tracking-wider text-cream/80 uppercase underline decoration-cream/30 underline-offset-4 transition-colors duration-150 group-hover:text-cream group-hover:decoration-burn">
                   Leer el caso

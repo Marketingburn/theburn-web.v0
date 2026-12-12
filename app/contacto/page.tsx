@@ -3,7 +3,7 @@ import { TrackedLink } from '@/components/tracked-link';
 
 export const metadata = {
   title: 'Contacto | The Burn',
-  description: 'Contáctanos para agendar tu diagnóstico comercial gratuito. Consultoría de marketing digital y automatización en Santiago, Chile.',
+  description: 'Conversemos sobre tu empresa. Implementación de IA, marketing y consultoría comercial B2B en Chile. Te respondemos en menos de 24 horas hábiles.',
   alternates: {
     canonical: 'https://theburn.cl/contacto',
   },
@@ -28,7 +28,7 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-lg text-[#938B82] max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: 'var(--font-barlow)' }}>
-            Completa el formulario y te contactaremos en menos de 24 horas hábiles para agendar tu diagnóstico comercial gratuito.
+            Completa el formulario y te contactaremos en menos de 24 horas hábiles para conversar sobre tu empresa y ver si el diagnóstico de 3 semanas tiene sentido para ti.
           </p>
         </div>
 

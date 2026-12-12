@@ -1,5 +1,13 @@
+import { industryLandings } from "@/lib/industry-landings"
+
 export type TransactionalLanding = {
   slug: string
+  /** Ruta pública si no es `/${slug}` (por ejemplo, páginas bajo /servicios). */
+  path?: string
+  /** Página padre para la ruta de navegación (breadcrumbs). */
+  parent?: { name: string; path: string }
+  /** Slugs de artículos del blog que apoyan esta página (enlazado servicio ↔ artículos). */
+  guides?: string[]
   title: string
   description: string
   h1: string
@@ -21,7 +29,37 @@ export type TransactionalLanding = {
 
 export const transactionalLandings: TransactionalLanding[] = [
   {
+    slug: "implementacion-ia",
+    guides: ["agentes-de-ia-para-empresas-chile", "automatizacion-de-procesos-con-ia", "cuanto-cuesta-implementar-ia-empresa-chile", "como-implementar-ia-en-una-empresa"],
+    path: "/servicios/implementacion-ia",
+    title: "Implementación de IA para Empresas en Chile | The Burn",
+    description: "Implementamos IA a medida en empresas de Chile: agentes, automatización de procesos e informes con IA sobre tus datos y herramientas. Diagnóstico de 3 semanas.",
+    h1: "Implementación de IA a la medida de tu empresa",
+    eyebrow: "Implementación de IA · Sistemas a medida",
+    intro: "No vendemos una herramienta de catálogo. Diseñamos e implementamos sistemas de IA sobre tus procesos reales, para que el trabajo repetitivo lo haga la IA y tu equipo revise, decida y venda.",
+    audience: "Dueños y gerentes de empresas B2B en Chile con tareas manuales que se repiten cada semana: informes, cotizaciones, seguimiento de clientes, carga de datos o respuestas a consultas.",
+    problem: "Probar ChatGPT no es implementar IA. Para que la IA ahorre horas de verdad tiene que conectarse con tus datos, seguir tus reglas y dejar la decisión final en manos de una persona. Por eso partimos por el proceso, no por la herramienta.",
+    symptoms: ["Informes o documentos que se arman a mano copiando datos de varias fuentes", "Consultas de clientes que se responden tarde o con información distinta", "Datos que llegan por WhatsApp, correo o planillas y alguien tiene que ordenarlos", "El equipo probó herramientas de IA, pero nada quedó integrado al trabajo diario"],
+    method: ["Levantamos el proceso y medimos cuánto tiempo consume hoy", "Elegimos dónde la IA aporta más y dónde debe decidir una persona", "Construimos un piloto con tus datos y tus herramientas", "Medimos el ahorro, ajustamos y lo dejamos funcionando con tu equipo"],
+    outcomes: ["Menos horas en trabajo manual y repetitivo", "Un sistema hecho para tu empresa, no una plantilla genérica", "Control humano en cada decisión importante"],
+    metrics: ["Horas de trabajo manual al mes", "Tiempo por tarea antes y después", "Errores o reprocesos", "Uso del sistema por el equipo"],
+    related: [{ label: "Informes técnicos con IA", href: "/servicios/implementacion-ia/informes-tecnicos-con-ia" }, { label: "Cotizaciones con IA", href: "/servicios/implementacion-ia/cotizaciones-con-ia" }, { label: "Seguimiento de clientes con IA", href: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia" }, { label: "Caso: informes de inspección con IA", href: "/casos/automatizacion-informes-inspeccion-ia" }, { label: "Automatización comercial", href: "/automatizacion-comercial" }, { label: "Automatización de marketing", href: "/servicios/automatizacion-marketing" }, { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" }],
+    faq: [
+      { question: "¿Qué significa implementar IA en una empresa?", answer: "Conectar modelos de IA a un proceso concreto de tu empresa, con tus datos y tus reglas, para que hagan parte del trabajo de forma confiable. Incluye diseño, construcción, pruebas con el equipo y seguimiento." },
+      { question: "¿Qué procesos se pueden automatizar con IA?", answer: "Los que se repiten y siguen un criterio claro: armar informes, ordenar fotos o documentos, clasificar consultas, preparar cotizaciones, resumir datos de ventas o dar seguimiento a clientes. En el diagnóstico priorizamos según el tiempo que consumen y el riesgo de error." },
+      { question: "¿Es un agente de IA o un chatbot?", answer: "Depende del problema. A veces es un agente que responde y deriva consultas; otras veces es un sistema interno que prepara borradores para que una persona los revise. Elegimos la forma según tu proceso." },
+      { question: "¿Necesitamos cambiar nuestras herramientas?", answer: "No necesariamente. Partimos con lo que ya usas (planillas, CRM, WhatsApp, correo, ERP) y evaluamos qué conviene conectar antes de proponer cambios." },
+      { question: "¿Qué pasa con la seguridad de nuestros datos?", answer: "Definimos qué datos usa el sistema, quién accede y dónde se guardan. Las decisiones importantes siempre quedan con una persona del equipo." },
+      { question: "¿Cuánto cuesta implementar IA?", answer: "Partimos con un diagnóstico de 3 semanas por $500.000 CLP + IVA. La implementación se cotiza según el sistema, las integraciones y los datos de cada empresa; los costos de licencias o servicios de terceros se detallan aparte." },
+    ],
+    deliverables: ["Mapa del proceso actual con el tiempo que consume cada tarea", "Priorización de qué automatizar con IA y qué debe revisar una persona", "Piloto funcionando con tus datos y tus herramientas", "Medición del ahorro y plan para escalar a otros procesos"],
+    scope: "Comenzamos con el diagnóstico de 3 semanas por $500.000 CLP + IVA. Con sus hallazgos proponemos el sistema, el piloto y los plazos. La implementación se cotiza por separado y se acompaña con un fee mensual de soporte y mejora. Trabajamos de forma remota en Chile o presencial en Santiago.",
+    resource: { label: "Caso: de hasta 2 horas de armado a minutos de revisión por informe", href: "/casos/automatizacion-informes-inspeccion-ia" },
+    need: "Implementación de IA",
+  },
+  {
     slug: "consultora-comercial-santiago",
+    guides: ["consultora-comercial-santiago", "mejores-consultoras-comerciales-chile-2026", "que-es-un-diagnostico-comercial"],
     title: "Consultora Comercial en Santiago | The Burn",
     description: "Consultora comercial en Santiago para ordenar ventas B2B, pipeline y prioridades de crecimiento con datos y ejecución.",
     h1: "Consultora comercial en Santiago para ordenar y hacer crecer tus ventas",
@@ -41,6 +79,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "consultoria-comercial-b2b",
+    guides: ["como-aumentar-ventas-b2b-chile-2026", "consultoria-comercial-vs-agencia-marketing", "mejores-consultoras-comerciales-chile-2026"],
     title: "Consultoría Comercial B2B en Chile | The Burn",
     description: "Consultoría comercial B2B para ordenar ciclos de venta complejos, pipeline, forecast y coordinación entre marketing y ventas.",
     h1: "Consultoría comercial B2B para vender con un proceso, no con suerte",
@@ -61,6 +100,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "implementacion-procesos-comerciales",
+    guides: ["implementacion-procesos-comerciales", "como-aumentar-ventas-b2b-chile-2026", "que-es-un-diagnostico-comercial"],
     title: "Implementación de Procesos Comerciales B2B en Chile | The Burn",
     description: "Implementación de procesos comerciales para ordenar etapas, roles, métricas y rutinas de ventas en empresas B2B.",
     h1: "Implementación de procesos comerciales que el equipo sí puede usar",
@@ -81,6 +121,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "agencia-marketing-ventas-b2b",
+    guides: ["agencia-marketing-comercial-b2b-chile", "como-crear-funnel-ventas-b2b-chile", "que-es-costo-por-lead-como-calcularlo", "consultoria-comercial-vs-agencia-marketing"],
     title: "Agencia de Marketing B2B en Chile | Marketing y Ventas — The Burn",
     description: "Agencia de marketing B2B en Chile: conectamos captación, CRM y seguimiento comercial. Diagnóstico de 3 semanas y plan para convertir leads en oportunidades.",
     h1: "Agencia de marketing B2B en Chile que conecta marketing con ventas",
@@ -109,6 +150,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "estrategia-comercial",
+    guides: ["que-es-un-diagnostico-comercial", "como-aumentar-ventas-b2b-chile-2026", "consultoria-comercial-vs-agencia-marketing"],
     title: "Estrategia Comercial para Empresas B2B | The Burn",
     description: "Estrategia comercial para definir foco, segmentos, propuesta de valor, canales y prioridades de crecimiento B2B.",
     h1: "Estrategia comercial para decidir dónde crecer y cómo hacerlo",
@@ -129,6 +171,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "automatizacion-comercial",
+    guides: ["automatizacion-de-procesos-con-ia", "agentes-de-ia-para-empresas-chile", "implementacion-procesos-comerciales"],
     title: "Automatización Comercial y Marketing | The Burn",
     description: "Automatización comercial para ordenar seguimiento, marketing, datos y tareas repetitivas sin perder control del proceso.",
     h1: "Automatización comercial para que ninguna oportunidad dependa de la memoria",
@@ -148,6 +191,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "power-bi-ventas",
+    guides: ["cuanto-cuesta-power-bi-empresa-chile", "como-aumentar-ventas-b2b-chile-2026"],
     title: "Power BI para Ventas y Gestión Comercial | The Burn",
     description: "Power BI para ventas: dashboards comerciales conectados a pipeline, conversión, margen, stock y decisiones de negocio.",
     h1: "Power BI para ventas: convierte tus datos comerciales en decisiones",
@@ -165,18 +209,91 @@ export const transactionalLandings: TransactionalLanding[] = [
     scope: "El alcance, las fuentes a conectar y las licencias necesarias se definen según el proyecto. Los costos de licencias y servicios de terceros se informan en la propuesta.",
     need: "Power BI para ventas",
   },
+  {
+    slug: "informes-tecnicos-con-ia",
+    guides: ["automatizacion-de-procesos-con-ia", "como-implementar-ia-en-una-empresa", "cuanto-cuesta-implementar-ia-empresa-chile"],
+    path: "/servicios/implementacion-ia/informes-tecnicos-con-ia",
+    parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
+    title: "Informes Técnicos con IA para Empresas en Chile | The Burn",
+    description: "Automatizamos informes técnicos con IA: el sistema ordena fotos de terreno, lee valores y arma el borrador en tu plantilla. Tu equipo revisa y aprueba.",
+    h1: "Informes técnicos con IA: del terreno al borrador en minutos",
+    eyebrow: "Implementación de IA · Informes técnicos",
+    intro: "Si tu equipo arma a mano informes de inspección, mantención o terreno, la IA puede hacer el trabajo repetitivo: ordenar fotos, leer valores y armar el borrador en tu plantilla. El jefe técnico revisa y aprueba.",
+    audience: "Empresas de inspección, mantención, ensayos, servicios industriales o terreno que emiten informes con fotos, tablas y valores medidos, y que hoy los arman en Word o Excel.",
+    problem: "El trabajo técnico suele estar bien hecho. El tiempo se va en ordenar fotos que llegan por WhatsApp, transcribir valores escritos en la pieza o en la pantalla del equipo y pegar todo en la plantilla. Eso es justo lo que la IA puede hacer.",
+    symptoms: ["Cada informe toma de minutos a horas de armado en oficina", "Las fotos de terreno llegan desordenadas por WhatsApp o correo", "Los valores se transcriben a mano y aparecen errores de tipeo", "Los informes se acumulan y el cliente espera"],
+    method: ["Revisamos informes reales para ver dónde se va el tiempo", "Definimos qué arma la IA y qué revisa el jefe técnico", "Construimos un piloto con tu plantilla y tus fotos", "Medimos el tiempo por informe y escalamos a otros tipos"],
+    outcomes: ["Menos horas de armado por informe", "Borradores consistentes en tu plantilla de siempre", "El jefe técnico mantiene la aprobación final"],
+    metrics: ["Tiempo de armado por informe", "Informes emitidos al mes", "Horas de oficina liberadas", "Correcciones por informe"],
+    deliverables: ["Revisión de informes reales y medición del tiempo actual", "Diseño del flujo: qué arma la IA y qué aprueba una persona", "Piloto funcionando con tu plantilla y tus fotos", "Medición del ahorro y plan para sumar otros tipos de informe"],
+    related: [{ label: "Caso: informes de inspección con IA", href: "/casos/automatizacion-informes-inspeccion-ia" }, { label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia" }, { label: "Consultoría operacional", href: "/servicios/consultoria-operacional" }, { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" }],
+    faq: [{ question: "¿Funciona con nuestra plantilla actual?", answer: "Sí. El sistema arma el borrador en la plantilla que ya usa tu empresa, para que el cliente reciba el mismo formato de siempre." }, { question: "¿La IA puede leer valores escritos a mano en las fotos?", answer: "En nuestro caso de informes de inspección, el sistema lee valores escritos con plumón en la pieza o en la pantalla del equipo. Igual, el piloto con tus fotos reales es lo que confirma qué tan bien funciona en tu caso." }, { question: "¿Quién firma el informe?", answer: "Tu equipo. La IA prepara el borrador y una persona del área técnica lo revisa y lo aprueba." }, { question: "¿Cuánto tiempo se ahorra?", answer: "Depende del tipo de informe. En el caso publicado, el armado pasó de entre 20 minutos y 2 horas a 10–15 minutos de revisión por informe." }],
+    scope: "Partimos con el diagnóstico de 3 semanas por $500.000 CLP + IVA, donde revisamos informes reales. Con eso proponemos el piloto y los plazos. La implementación se cotiza por separado.",
+    resource: { label: "Leer el caso: de hasta 2 horas de armado a 10–15 minutos de revisión", href: "/casos/automatizacion-informes-inspeccion-ia" },
+    need: "Informes técnicos con IA",
+  },
+  {
+    slug: "cotizaciones-con-ia",
+    guides: ["automatizacion-de-procesos-con-ia", "agentes-de-ia-para-empresas-chile", "cuanto-cuesta-implementar-ia-empresa-chile"],
+    path: "/servicios/implementacion-ia/cotizaciones-con-ia",
+    parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
+    title: "Cotizaciones con IA para Empresas B2B | The Burn",
+    description: "Cotizaciones con IA: el sistema lee la solicitud, busca productos y precios en tus datos y arma el borrador para que tu equipo lo revise y lo envíe.",
+    h1: "Cotizaciones con IA para responder más rápido sin perder el criterio comercial",
+    eyebrow: "Implementación de IA · Cotizaciones",
+    intro: "Cuando cada cotización depende de que alguien lea el correo, busque precios en varias planillas y arme el documento, las respuestas se atrasan. Diseñamos un sistema con IA que prepara el borrador y deja la decisión en tu equipo comercial.",
+    audience: "Empresas B2B que reciben solicitudes de cotización por correo, WhatsApp o formulario y las responden a mano a partir de listas de precios, stock o fichas técnicas.",
+    problem: "En venta B2B, quien responde primero con una propuesta clara suele llevar ventaja. Si armar una cotización toma horas, el equipo prioriza las grandes y las demás esperan o se pierden.",
+    symptoms: ["Solicitudes que esperan días antes de responderse", "Precios y condiciones repartidos en varias planillas", "Cotizaciones con formatos y criterios distintos según quién las arma", "Nadie sabe cuántas cotizaciones se envían ni cuántas se ganan"],
+    method: ["Mapeamos cómo llega una solicitud y cómo se arma hoy la cotización", "Ordenamos las fuentes de precios, stock y condiciones", "Construimos el borrador automático y la revisión del ejecutivo", "Conectamos el envío con el seguimiento comercial y lo medimos"],
+    outcomes: ["Respuestas más rápidas a cada solicitud", "Cotizaciones con un mismo criterio y formato", "Visibilidad de cuántas se envían y cuántas se ganan"],
+    metrics: ["Tiempo desde la solicitud hasta el envío", "Cotizaciones enviadas al mes", "Tasa de cierre de cotizaciones", "Tiempo del ejecutivo por cotización"],
+    deliverables: ["Mapa del flujo actual de cotización y sus tiempos", "Fuentes de precios y condiciones ordenadas", "Piloto de borrador automático con revisión del ejecutivo", "Indicadores de velocidad y cierre de cotizaciones"],
+    related: [{ label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia" }, { label: "Seguimiento de clientes con IA", href: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia" }, { label: "Procesos comerciales y CRM", href: "/implementacion-procesos-comerciales" }, { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" }],
+    faq: [{ question: "¿La IA define los precios?", answer: "No. Usa tus listas de precios y reglas comerciales. Los descuentos y condiciones especiales los decide tu equipo." }, { question: "¿Se conecta con nuestro ERP o CRM?", answer: "Partimos con las fuentes que ya usas y evaluamos en el diagnóstico qué conviene conectar." }, { question: "¿Sirve si cada cotización es distinta?", answer: "Si cada cotización requiere diseño a medida, la IA ayuda a preparar la base y a ordenar la información; el valor está en ahorrar el armado repetitivo." }, { question: "¿Cómo se mide el resultado?", answer: "Con el tiempo desde la solicitud hasta el envío, el volumen enviado y la tasa de cierre, comparados con la medición inicial." }],
+    scope: "Partimos con el diagnóstico de 3 semanas por $500.000 CLP + IVA. La implementación se cotiza según las fuentes de datos y las integraciones que necesite tu empresa.",
+    resource: { label: "Cómo implementar IA en una empresa: guía paso a paso", href: "/blog/como-implementar-ia-en-una-empresa" },
+    need: "Cotizaciones con IA",
+  },
+  {
+    slug: "seguimiento-de-clientes-con-ia",
+    guides: ["agentes-de-ia-para-empresas-chile", "automatizacion-de-procesos-con-ia", "como-implementar-ia-en-una-empresa"],
+    path: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia",
+    parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
+    title: "Seguimiento de Clientes con IA para Empresas B2B | The Burn",
+    description: "Seguimiento de clientes con IA: el sistema clasifica consultas, prepara respuestas y recuerda los próximos pasos para que ninguna oportunidad quede olvidada.",
+    h1: "Seguimiento de clientes con IA para que ninguna oportunidad quede olvidada",
+    eyebrow: "Implementación de IA · Seguimiento comercial",
+    intro: "Las oportunidades se pierden menos por precio que por silencio: una consulta sin respuesta, una cotización sin seguimiento. Diseñamos un sistema con IA que ordena las consultas, prepara respuestas y recuerda a tu equipo qué hacer con cada cliente.",
+    audience: "Equipos comerciales B2B que reciben consultas por WhatsApp, correo y formularios, y que hoy dependen de la memoria de cada ejecutivo para hacer seguimiento.",
+    problem: "Cuando el seguimiento depende de cada persona, los contactos nuevos esperan, las cotizaciones quedan sin respuesta y nadie sabe qué pasó con cada oportunidad. La IA puede ordenar ese flujo, siempre conectada a un proceso comercial claro.",
+    symptoms: ["Consultas que se responden tarde o no se responden", "Cotizaciones enviadas sin un próximo paso", "Información de clientes repartida entre WhatsApp, correo y planillas", "La gerencia no ve el estado real de las oportunidades"],
+    method: ["Definimos el proceso de seguimiento y quién responde qué", "Clasificamos consultas y preparamos respuestas con IA", "Automatizamos recordatorios y resúmenes para el equipo", "Medimos tiempos de respuesta y conversión para ajustar"],
+    outcomes: ["Respuestas más rápidas a cada contacto", "Próximos pasos visibles para el equipo", "Menos oportunidades perdidas por olvido"],
+    metrics: ["Tiempo de primera respuesta", "Oportunidades con próximo paso definido", "Conversión de contacto a reunión", "Cotizaciones con seguimiento"],
+    deliverables: ["Proceso de seguimiento definido con responsables y plazos", "Clasificación de consultas y respuestas preparadas con IA", "Recordatorios y resúmenes automáticos para el equipo", "Indicadores de tiempo de respuesta y conversión"],
+    related: [{ label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia" }, { label: "Cotizaciones con IA", href: "/servicios/implementacion-ia/cotizaciones-con-ia" }, { label: "Automatización comercial", href: "/automatizacion-comercial" }, { label: "Automatización de marketing", href: "/servicios/automatizacion-marketing" }],
+    faq: [{ question: "¿Es un chatbot?", answer: "Puede incluir respuestas automáticas, pero el foco es el seguimiento: ordenar consultas, preparar respuestas y recordar próximos pasos al equipo." }, { question: "¿Responde solo o lo revisa una persona?", answer: "Se define en el diseño. Las respuestas simples pueden ir directo; las que tienen consecuencias comerciales las revisa un ejecutivo." }, { question: "¿Necesitamos un CRM?", answer: "No necesariamente para partir. Si ya tienen uno, lo conectamos; si no, evaluamos en el diagnóstico qué conviene." }, { question: "¿Funciona con WhatsApp?", answer: "Sí, WhatsApp suele ser uno de los canales principales. Se evalúa junto con correo y formularios." }],
+    scope: "Partimos con el diagnóstico de 3 semanas por $500.000 CLP + IVA. La implementación se cotiza según los canales, las herramientas y el volumen de consultas.",
+    resource: { label: "Agentes de IA para empresas en Chile: qué son y cómo partir", href: "/blog/agentes-de-ia-para-empresas-chile" },
+    need: "Seguimiento de clientes con IA",
+  },
+  ...industryLandings,
 ]
 
 export const transactionalLandingBySlug = Object.fromEntries(transactionalLandings.map((landing) => [landing.slug, landing])) as Record<string, TransactionalLanding>
 
+export const landingPath = (landing: TransactionalLanding) => landing.path ?? `/${landing.slug}`
+
 export function buildLandingMetadata(slug: string) {
   const landing = transactionalLandingBySlug[slug]
-  const url = `https://theburn.cl/${landing.slug}`
+  const path = landingPath(landing)
+  const url = `https://theburn.cl${path}`
   return {
     title: landing.title,
     description: landing.description,
     robots: "index, follow",
-    alternates: { canonical: `/${landing.slug}` },
+    alternates: { canonical: path },
     openGraph: {
       title: landing.title,
       description: landing.description,

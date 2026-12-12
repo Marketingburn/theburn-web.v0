@@ -51,7 +51,7 @@ export function DealershipHeroHeader() {
   return (
     <div className="space-y-8">
       <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight text-balance animate-fade-in-heading">
-        Never Miss Another Lead
+        Que ningún lead se te escape
       </h1>
 
       <div className="animate-fade-in-subheading">

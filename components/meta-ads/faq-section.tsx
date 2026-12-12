@@ -7,12 +7,12 @@ export function FAQSection() {
 
   const faqs = [
     {
-      q: '¿Es realmente gratis?',
-      a: 'Sí, sin costo ni tarjeta de crédito.',
+      q: '¿La reunión tiene costo?',
+      a: 'No. La primera conversación de 30 minutos es sin costo. Si hay espacio para ayudarte, te proponemos el diagnóstico de 3 semanas, que cuesta $500.000 + IVA y se descuenta del primer mes si decides seguir trabajando con nosotros.',
     },
     {
-      q: '¿Qué pasa si no seguimos trabajando juntos después?',
-      a: 'Te llevas el plan de acción priorizado igual.',
+      q: '¿Qué pasa si no avanzamos después de la reunión?',
+      a: 'Nada. Si no vemos cómo ayudarte, te lo decimos ahí mismo y te llevas nuestra lectura de por dónde partiríamos.',
     },
     {
       q: '¿Cuánto dura la reunión?',

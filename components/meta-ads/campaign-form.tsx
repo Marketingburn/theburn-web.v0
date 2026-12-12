@@ -47,7 +47,7 @@ export function CampaignForm({ variant = 'hero' }: CampaignFormProps) {
           whatsapp: formData.whatsapp,
           email: formData.email,
           comentarios: formData.comentarios,
-          necesidad: 'Diagnóstico Gratis - Meta Ads',
+          necesidad: 'Conversación inicial - Meta Ads',
         })),
       })
 
@@ -70,7 +70,7 @@ export function CampaignForm({ variant = 'hero' }: CampaignFormProps) {
           ✓ Listo
         </p>
         <p className="text-[#D6862C]" style={{ fontFamily: 'var(--font-barlow)' }}>
-          Te escribimos por WhatsApp para coordinar tu diagnóstico.
+          Te escribimos por WhatsApp para coordinar la conversación.
         </p>
       </div>
     )
@@ -164,7 +164,7 @@ export function CampaignForm({ variant = 'hero' }: CampaignFormProps) {
         className="w-full bg-[#FF4500] hover:bg-[#D6862C] text-white font-black py-3 px-4 uppercase tracking-widest transition-colors disabled:opacity-60 disabled:cursor-not-allowed cta-brasa relative z-10"
         style={{ fontFamily: 'var(--font-barlow-condensed)' }}
       >
-        {isSubmitting ? 'Enviando...' : 'Quiero mi diagnóstico gratis'}
+        {isSubmitting ? 'Enviando...' : 'Agendar conversación'}
       </button>
     </form>
   )

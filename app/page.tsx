@@ -10,9 +10,9 @@ import { ContactFormHome } from "@/components/home/contact-form-home"
 import { serviceGroups } from "@/lib/site-nav"
 
 export const metadata: Metadata = {
-  title: "Consultora Comercial B2B en Chile | The Burn",
+  title: "Consultora de IA, Marketing y Comercial B2B en Chile | The Burn",
   description:
-    "Conectamos estrategia comercial, marketing, ventas y datos para empresas B2B en Chile. Diagnóstico de 3 semanas con un roadmap claro de implementación.",
+    "Implementamos IA a medida y conectamos marketing, ventas y datos para empresas B2B en Chile. Diagnóstico de 3 semanas con un roadmap claro.",
   alternates: {
     canonical: "https://theburn.cl",
   },
@@ -24,6 +24,7 @@ const phrases = [
   "Estrategia sin ejecución es solo un PDF.",
   "Decide con datos.",
   "Una consultora que también ejecuta.",
+  "IA a medida, no de catálogo.",
   "Menos bla, más marketing.",
 ]
 
@@ -32,6 +33,7 @@ const before = [
   "No hay métricas de pipeline ni de conversión",
   "Ventas trabaja sin un proceso definido",
   "El presupuesto de marketing no tiene trazabilidad",
+  "El equipo pierde horas en tareas manuales y repetitivas",
 ]
 
 const after = [
@@ -39,31 +41,17 @@ const after = [
   "Dashboard con márgenes, stock y pipeline",
   "Un funnel digital que genera y califica leads",
   "Un proceso comercial que no depende de una sola persona",
+  "IA a la medida de tu empresa que hace el trabajo repetitivo",
 ]
 
-// TODO(Jordan): reemplazar los que siguen marcados como "Ejemplo" por casos reales documentados.
-// Los que tienen `href` son casos publicados en /casos.
+// Solo casos reales publicados en /casos. No agregar ejemplos ni datos por medir.
 const cases: { area: string; who: string; from: string; did: string; result: string; href?: string }[] = [
-  {
-    area: "Comercial",
-    who: "Distribuidora industrial · 40 personas",
-    from: "Las ventas dependían de dos vendedores senior. Nadie sabía cuántas cotizaciones se perdían ni por qué.",
-    did: "Definimos las etapas del pipeline, ordenamos el CRM y armamos una reunión semanal con métricas.",
-    result: "[Dato por medir: tasa de cierre antes y después]",
-  },
-  {
-    area: "Marketing y performance",
-    who: "Empresa de software B2B",
-    from: "Mucho tráfico pagado y pocas reuniones. Marketing y ventas medían cosas distintas.",
-    did: "Landing por segmento, criterio común de lead calificado y seguimiento automático.",
-    result: "[Dato por medir: costo por reunión calificada]",
-  },
   {
     area: "Operaciones e IA",
     who: "Empresa de inspección de soldadura y END",
     from: "Unos 80 informes técnicos al mes armados a mano en Word, con fotos de terreno que llegaban por WhatsApp.",
     did: "Sistema con IA que ordena las fotos, lee los valores y arma el borrador; el jefe técnico revisa y aprueba.",
-    result: "De hasta 2 horas de armado a 10 minutos de revisión por informe, y 50 horas de trabajo manual menos al mes.",
+    result: "De hasta 2 horas de armado a 10–15 minutos de revisión por informe, y 45–50 horas de trabajo manual menos al mes.",
     href: "/casos/automatizacion-informes-inspeccion-ia",
   },
 ]
@@ -151,7 +139,7 @@ export default function HomePage() {
               {[
                 ["3", "semanas de diagnóstico"],
                 ["90", "días de roadmap"],
-                ["1", "equipo: estrategia, marketing y datos"],
+                ["1", "equipo: IA, marketing y comercial"],
               ].map(([n, l], i) => (
                 <Reveal key={l} index={i}>
                   <dt className="sr-only">{l}</dt>
@@ -200,7 +188,7 @@ export default function HomePage() {
             <Reveal className="max-w-3xl">
               <SectionLabel n="03">Servicios</SectionLabel>
               <h2 id="servicios-title" className="mt-5 font-heading text-title font-extrabold uppercase">
-                Consultoría comercial y marketing B2B. En un solo equipo.
+                IA, marketing y comercial. En un solo equipo.
               </h2>
             </Reveal>
 
@@ -263,7 +251,11 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line lg:grid-cols-3">
+            <ol
+              className={`mt-14 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line ${
+                cases.length === 1 ? "" : cases.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+              }`}
+            >
               {cases.map((c, i) => (
                 <Reveal key={c.who} as="li" index={i} className="flex flex-col bg-cream p-6 md:p-8">
                   <div className="flex items-center justify-between gap-3">
@@ -277,7 +269,7 @@ export default function HomePage() {
                     )}
                   </div>
                   <h3 className="mt-6 font-heading text-3xl font-extrabold uppercase">{c.who}</h3>
-                  <dl className="mt-6 grid gap-5 text-sm">
+                  <dl className={`mt-6 grid gap-5 text-sm ${cases.length === 1 ? "md:grid-cols-2 md:gap-10" : ""}`}>
                     <div>
                       <dt className="font-mono text-[11px] tracking-widest text-smoke uppercase">Punto de partida</dt>
                       <dd className="mt-1.5 text-ink/80">{c.from}</dd>
@@ -288,7 +280,11 @@ export default function HomePage() {
                     </div>
                   </dl>
                   <div className="mt-auto pt-8">
-                    <p className="border-t border-ink pt-4 font-mono text-xs leading-relaxed text-ink">{c.result}</p>
+                    <p
+                      className={`border-t border-ink pt-4 font-mono leading-relaxed text-ink ${cases.length === 1 ? "text-sm" : "text-xs"}`}
+                    >
+                      {c.result}
+                    </p>
                     {c.href && (
                       <Link
                         href={c.href}

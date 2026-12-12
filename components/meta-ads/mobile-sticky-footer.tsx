@@ -12,7 +12,7 @@ export function MobileStickyFooter() {
         className="w-full bg-[#D6862C] hover:bg-[#A02C00] text-white font-black py-3 px-4 uppercase tracking-widest transition-colors"
         style={{ fontFamily: 'var(--font-barlow-condensed)' }}
       >
-        Quiero mi diagnóstico gratis
+        Agendar conversación
       </button>
     </div>
   )

@@ -96,7 +96,7 @@ export function Hero() {
           <h1 id="hero-title" className="flex flex-col gap-4 md:gap-5">
             <span className="hero-fade flex items-center gap-3 font-mono text-xs tracking-widest text-ink/80 uppercase [animation-delay:500ms]">
               <span aria-hidden className="inline-block size-2 shrink-0 rounded-full bg-burn" />
-              Consultoría comercial y marketing B2B en Chile
+              Consultora de IA, marketing y comercial B2B en Chile
             </span>
             <span className="block font-heading text-display font-extrabold uppercase">
               <span className="hero-line block" style={{ ["--i" as string]: 4 }}>
@@ -108,8 +108,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="hero-fade mt-6 max-w-[30rem] text-lead text-ink/85 [animation-delay:900ms] max-md:hidden">
-            Conectamos marketing, ventas y datos para que tu equipo sepa qué oportunidades llegan, cuáles avanzan y
-            cuáles se convierten en clientes. Para dejar de vender por intuición, sin vuelta atrás.
+            Implementamos IA a la medida de tu empresa y conectamos marketing, ventas y datos para que tu equipo
+            sepa qué oportunidades llegan, cuáles avanzan y cuáles se convierten en clientes. Sin vuelta atrás.
           </p>
           <div className="hero-fade mt-6 flex flex-wrap items-center gap-3 [animation-delay:1000ms] md:mt-8">
             <a
