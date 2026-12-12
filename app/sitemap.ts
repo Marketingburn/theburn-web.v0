@@ -39,12 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/car-dealerships`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/servicios/consultoria-comercial`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
@@ -114,6 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
+  // `/car-dealerships` is excluded too: English page for Irish dealerships, noindex since dic-2026.
   // `/meta-ads-campana` is intentionally excluded: it's a noindex landing
   // built exclusively for Meta Ads paid traffic.
 
