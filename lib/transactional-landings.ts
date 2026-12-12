@@ -4,6 +4,8 @@ export type TransactionalLanding = {
   path?: string
   /** Página padre para la ruta de navegación (breadcrumbs). */
   parent?: { name: string; path: string }
+  /** Slugs de artículos del blog que apoyan esta página (enlazado servicio ↔ artículos). */
+  guides?: string[]
   title: string
   description: string
   h1: string
@@ -26,6 +28,7 @@ export type TransactionalLanding = {
 export const transactionalLandings: TransactionalLanding[] = [
   {
     slug: "implementacion-ia",
+    guides: ["agentes-de-ia-para-empresas-chile", "automatizacion-de-procesos-con-ia", "cuanto-cuesta-implementar-ia-empresa-chile", "como-implementar-ia-en-una-empresa"],
     path: "/servicios/implementacion-ia",
     title: "Implementación de IA para Empresas en Chile | The Burn",
     description: "Implementamos IA a medida en empresas de Chile: agentes, automatización de procesos e informes con IA sobre tus datos y herramientas. Diagnóstico de 3 semanas.",
@@ -54,6 +57,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "consultora-comercial-santiago",
+    guides: ["consultora-comercial-santiago", "mejores-consultoras-comerciales-chile-2026", "que-es-un-diagnostico-comercial"],
     title: "Consultora Comercial en Santiago | The Burn",
     description: "Consultora comercial en Santiago para ordenar ventas B2B, pipeline y prioridades de crecimiento con datos y ejecución.",
     h1: "Consultora comercial en Santiago para ordenar y hacer crecer tus ventas",
@@ -73,6 +77,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "consultoria-comercial-b2b",
+    guides: ["como-aumentar-ventas-b2b-chile-2026", "consultoria-comercial-vs-agencia-marketing", "mejores-consultoras-comerciales-chile-2026"],
     title: "Consultoría Comercial B2B en Chile | The Burn",
     description: "Consultoría comercial B2B para ordenar ciclos de venta complejos, pipeline, forecast y coordinación entre marketing y ventas.",
     h1: "Consultoría comercial B2B para vender con un proceso, no con suerte",
@@ -93,6 +98,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "implementacion-procesos-comerciales",
+    guides: ["implementacion-procesos-comerciales", "como-aumentar-ventas-b2b-chile-2026", "que-es-un-diagnostico-comercial"],
     title: "Implementación de Procesos Comerciales B2B en Chile | The Burn",
     description: "Implementación de procesos comerciales para ordenar etapas, roles, métricas y rutinas de ventas en empresas B2B.",
     h1: "Implementación de procesos comerciales que el equipo sí puede usar",
@@ -113,6 +119,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "agencia-marketing-ventas-b2b",
+    guides: ["agencia-marketing-comercial-b2b-chile", "como-crear-funnel-ventas-b2b-chile", "que-es-costo-por-lead-como-calcularlo", "consultoria-comercial-vs-agencia-marketing"],
     title: "Agencia de Marketing B2B en Chile | Marketing y Ventas — The Burn",
     description: "Agencia de marketing B2B en Chile: conectamos captación, CRM y seguimiento comercial. Diagnóstico de 3 semanas y plan para convertir leads en oportunidades.",
     h1: "Agencia de marketing B2B en Chile que conecta marketing con ventas",
@@ -141,6 +148,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "estrategia-comercial",
+    guides: ["que-es-un-diagnostico-comercial", "como-aumentar-ventas-b2b-chile-2026", "consultoria-comercial-vs-agencia-marketing"],
     title: "Estrategia Comercial para Empresas B2B | The Burn",
     description: "Estrategia comercial para definir foco, segmentos, propuesta de valor, canales y prioridades de crecimiento B2B.",
     h1: "Estrategia comercial para decidir dónde crecer y cómo hacerlo",
@@ -161,6 +169,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "automatizacion-comercial",
+    guides: ["automatizacion-de-procesos-con-ia", "agentes-de-ia-para-empresas-chile", "implementacion-procesos-comerciales"],
     title: "Automatización Comercial y Marketing | The Burn",
     description: "Automatización comercial para ordenar seguimiento, marketing, datos y tareas repetitivas sin perder control del proceso.",
     h1: "Automatización comercial para que ninguna oportunidad dependa de la memoria",
@@ -180,6 +189,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "power-bi-ventas",
+    guides: ["cuanto-cuesta-power-bi-empresa-chile", "como-aumentar-ventas-b2b-chile-2026"],
     title: "Power BI para Ventas y Gestión Comercial | The Burn",
     description: "Power BI para ventas: dashboards comerciales conectados a pipeline, conversión, margen, stock y decisiones de negocio.",
     h1: "Power BI para ventas: convierte tus datos comerciales en decisiones",
@@ -199,6 +209,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "informes-tecnicos-con-ia",
+    guides: ["automatizacion-de-procesos-con-ia", "como-implementar-ia-en-una-empresa", "cuanto-cuesta-implementar-ia-empresa-chile"],
     path: "/servicios/implementacion-ia/informes-tecnicos-con-ia",
     parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
     title: "Informes Técnicos con IA para Empresas en Chile | The Burn",
@@ -221,6 +232,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "cotizaciones-con-ia",
+    guides: ["automatizacion-de-procesos-con-ia", "agentes-de-ia-para-empresas-chile", "cuanto-cuesta-implementar-ia-empresa-chile"],
     path: "/servicios/implementacion-ia/cotizaciones-con-ia",
     parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
     title: "Cotizaciones con IA para Empresas B2B | The Burn",
@@ -243,6 +255,7 @@ export const transactionalLandings: TransactionalLanding[] = [
   },
   {
     slug: "seguimiento-de-clientes-con-ia",
+    guides: ["agentes-de-ia-para-empresas-chile", "automatizacion-de-procesos-con-ia", "como-implementar-ia-en-una-empresa"],
     path: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia",
     parent: { name: "Implementación de IA", path: "/servicios/implementacion-ia" },
     title: "Seguimiento de Clientes con IA para Empresas B2B | The Burn",

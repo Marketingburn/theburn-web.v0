@@ -33,6 +33,8 @@ Mapa de contenido del clúster "Consultoría Comercial B2B". Página padre del c
 | `/blog/automatizacion-de-procesos-con-ia` | automatización de procesos con IA | Informacional (TOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
 | `/blog/cuanto-cuesta-implementar-ia-empresa-chile` | costo implementar IA Chile | Informacional (MOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
 | `/blog/como-implementar-ia-en-una-empresa` | cómo implementar IA en una empresa | Informacional (MOFU) | Blog | Ver implementación de IA | `/servicios/implementacion-ia`, `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
+| `/nosotros` | — | Confianza (E-E-A-T) | Home | Ver el diagnóstico | `/preguntas-frecuentes`, servicios |
+| `/preguntas-frecuentes` | — | Confianza / FAQPage | Home | Ver el diagnóstico | `/diagnostico`, `/servicios/implementacion-ia`, `/nosotros` |
 | `/autor/javier-troncoso` | — | Autoridad (E-E-A-T) | Blog | — | Todos los artículos del autor |
 | `/casos` | — | Hub de casos (indexable) | Hub | Solicitar diagnóstico | `/casos/automatizacion-informes-inspeccion-ia`, `/diagnostico` |
 | `/casos/automatizacion-informes-inspeccion-ia` | automatización de informes técnicos con IA; informes de inspección / END; software para empresas de inspección; IA para informes de terreno | Caso (BOFU) | `/casos`, home, `/servicios/consultoria-operacional`, `/automatizacion-comercial` | Solicitar diagnóstico | `/servicios/consultoria-operacional`, `/automatizacion-comercial`, `/diagnostico` |
@@ -42,5 +44,6 @@ Notas:
   (`diagnostico_click`) además del CTA contextual de la tabla.
 - El "servicio relacionado" de cada artículo varía según su categoría (mapa en
   `app/blog/[slug]/page.tsx`, objeto `categoryToService`).
+- Las landings tienen un bloque "Guías relacionadas" (campo `guides` en `lib/transactional-landings.ts`) que enlaza a sus artículos de apoyo; cada artículo enlaza de vuelta a su servicio con `categoryToService`.
 - Las 7 landings comparten estructura pero cada una tiene su propio problema, síntomas,
   método, resultados, métricas y FAQ (ver `lib/transactional-landings.ts`).

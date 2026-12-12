@@ -110,8 +110,27 @@ const organizationJsonLd = {
   },
   email: "marketing@theburn.cl",
   telephone: "+56936504772",
+  numberOfEmployees: { "@type": "QuantitativeValue", minValue: 20 },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: "+56936504772",
+    email: "marketing@theburn.cl",
+    areaServed: "CL",
+    availableLanguage: "es",
+  },
+  // TODO(Jordan): agregar las URL reales de LinkedIn e Instagram de The Burn.
   sameAs: [],
   priceRange: "$$",
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "The Burn",
+  url: "https://theburn.cl",
+  inLanguage: "es-CL",
+  publisher: { "@type": "Organization", name: "The Burn", url: "https://theburn.cl" },
 }
 
 export default function RootLayout({
@@ -127,6 +146,11 @@ export default function RootLayout({
           id="organization-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          id="website-jsonld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {/* Google Tag Manager */}
         <Script

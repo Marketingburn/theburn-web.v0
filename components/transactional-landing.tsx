@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/contact-form"
 import { BreadcrumbSchema } from "@/components/breadcrumb-schema"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { TrackedLink } from "@/components/tracked-link"
+import { blogPosts } from "@/lib/blog-posts"
 import { landingPath, type TransactionalLanding as LandingData } from "@/lib/transactional-landings"
 
 const siteUrl = "https://theburn.cl"
@@ -18,6 +19,7 @@ export function TransactionalLanding({ landing }: { landing: LandingData }) {
       : null)
   const schemaBreadcrumbs = [{ name: "Inicio", path: "" }, ...(parent ? [parent] : []), { name: landing.h1, path: landingPath(landing) }]
   const visibleBreadcrumbs = [{ name: "Inicio", href: "/" }, ...(parent ? [{ name: parent.name, href: parent.path }] : []), { name: landing.h1 }]
+  const guides = (landing.guides ?? []).flatMap((slug) => blogPosts.filter((p) => p.slug === slug))
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -95,6 +97,25 @@ export function TransactionalLanding({ landing }: { landing: LandingData }) {
         <section className="border-t border-[#171717]/10 bg-[#ebe5dc]"><div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[.8fr_1.2fr] lg:px-10 lg:py-24"><div><p className="font-mono text-xs uppercase tracking-[0.18em] text-[#e5532d]">Preguntas frecuentes</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em]">Antes de conversar.</h2></div><div className="divide-y divide-[#171717]/15 border-t border-[#171717]/15">{landing.faq.map((item) => <details key={item.question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">{item.question}<ChevronDown className="size-5 shrink-0 transition group-open:rotate-180" /></summary><p className="max-w-2xl pt-4 leading-7 text-[#57534e]">{item.answer}</p></details>)}</div></div></section>
 
         <section id="contacto" className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[.75fr_1.25fr] lg:px-10 lg:py-28"><div><p className="font-mono text-xs uppercase tracking-[0.18em] text-[#e5532d]">Siguiente paso</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] md:text-6xl">Cuéntanos dónde está el nudo.</h2><p className="mt-6 max-w-md leading-7 text-[#57534e]">Partimos entendiendo tu negocio, tus prioridades y los datos que ya tienes. Sin recetas genéricas.</p></div><ContactForm defaultNecesidad={landing.need} /></section>
+
+        {guides.length > 0 && (
+          <section aria-labelledby="guias-title" className="border-t border-[#171717]/10">
+            <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#e5532d]">Guías relacionadas</p>
+              <h2 id="guias-title" className="mt-4 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">Para profundizar antes de decidir.</h2>
+              <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {guides.map((post) => (
+                  <li key={post.slug}>
+                    <TrackedLink href={`/blog/${post.slug}`} event="service_to_blog_click" eventParams={{ from: landing.slug, post: post.slug }} className="flex h-full flex-col border-t border-[#171717]/20 pt-4 transition hover:text-[#e5532d]">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#78716c]">{post.category}</span>
+                      <span className="mt-2 text-lg font-semibold leading-snug">{post.title}</span>
+                    </TrackedLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="border-t border-[#171717]/10"><div className="mx-auto max-w-7xl px-6 py-12 lg:px-10"><p className="font-mono text-xs uppercase tracking-[0.18em] text-[#78716c]">También puede interesarte</p><div className="mt-5 flex flex-wrap gap-3">{landing.related.map((link) => <TrackedLink key={link.href} href={link.href} event="service_click" eventParams={{ service: link.label, from: landing.slug }} className="rounded-full border border-[#171717]/20 px-4 py-2 text-sm hover:border-[#e5532d] hover:text-[#e5532d]">{link.label}</TrackedLink>)}</div></div></section>
       </main>

@@ -59,10 +59,49 @@ export const serviceGroups: ServiceGroup[] = [
 
 const group = (id: string) => serviceGroups.find((g) => g.id === id)!.services
 
+export const PHONE = "+56 9 3650 4772"
+export const PHONE_HREF = "tel:+56936504772"
+export const WHATSAPP_HREF = "https://wa.me/56936504772"
+
+/** Menús desplegables del header (además de Servicios, que usa `serviceGroups`). */
+export type NavMenu = { id: string; label: string; links: (NavLink & { hint?: string })[] }
+
+export const navMenus: NavMenu[] = [
+  {
+    id: "nosotros",
+    label: "Nosotros",
+    links: [
+      { label: "Quiénes somos", href: "/nosotros", hint: "Un equipo de más de 20 personas" },
+      { label: "Método", href: "/#metodo", hint: "Diagnóstico, implementación y acompañamiento" },
+      { label: "Preguntas frecuentes", href: "/preguntas-frecuentes", hint: "Cómo trabajamos, plazos y precios" },
+    ],
+  },
+  {
+    id: "ia",
+    label: "Implementación de IA",
+    links: [
+      { label: "Implementación de IA en empresas", href: "/servicios/implementacion-ia", hint: "Sistemas de IA a la medida" },
+      { label: "Informes técnicos con IA", href: "/servicios/implementacion-ia/informes-tecnicos-con-ia" },
+      { label: "Cotizaciones con IA", href: "/servicios/implementacion-ia/cotizaciones-con-ia" },
+      { label: "Seguimiento de clientes con IA", href: "/servicios/implementacion-ia/seguimiento-de-clientes-con-ia" },
+      { label: "Caso: informes de inspección con IA", href: "/casos/automatizacion-informes-inspeccion-ia" },
+    ],
+  },
+  {
+    id: "recursos",
+    label: "Recursos",
+    links: [
+      { label: "Blog", href: "/blog", hint: "Guías de IA, marketing y ventas B2B" },
+      { label: "Diagnóstico exprés", href: "/diagnostico-expres", hint: "6 preguntas, resultado inmediato" },
+      { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico", hint: "3 semanas · $500.000 + IVA" },
+    ],
+  },
+]
+
+/** Enlaces directos del header y del menú móvil. */
 export const mainNav: NavLink[] = [
-  { label: "Método", href: "/#metodo" },
-  { label: "Diagnóstico", href: "/diagnostico" },
   { label: "Casos", href: "/casos" },
+  { label: "Diagnóstico", href: "/diagnostico" },
   { label: "Blog", href: "/blog" },
 ]
 
@@ -71,6 +110,8 @@ export const footerNav: { label: string; links: NavLink[] }[] = [
     label: "Empresa",
     links: [
       { label: "Inicio", href: "/" },
+      { label: "Quiénes somos", href: "/nosotros" },
+      { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
       { label: "Diagnóstico de marketing, ventas e IA", href: "/diagnostico" },
       { label: "Diagnóstico exprés", href: "/diagnostico-expres" },
       { label: "Casos", href: "/casos" },
