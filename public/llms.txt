@@ -23,6 +23,7 @@ Datos clave:
 - [Implementación de procesos comerciales y CRM](https://theburn.cl/implementacion-procesos-comerciales)
 - [Marketing y ventas B2B](https://theburn.cl/agencia-marketing-ventas-b2b)
 - [Funnel digital de performance](https://theburn.cl/servicios/funnel-digital-performance)
+- [Marketing ferial B2B](https://theburn.cl/marketing-ferias-b2b): campañas antes de la feria, captura de contactos de calidad durante y seguimiento después.
 - [Automatización comercial](https://theburn.cl/automatizacion-comercial)
 - [Automatización de marketing](https://theburn.cl/servicios/automatizacion-marketing)
 - [Business Intelligence y Power BI](https://theburn.cl/servicios/business-intelligence-power-bi)
@@ -59,5 +60,6 @@ Datos clave:
 - [Cómo implementar IA en una empresa](https://theburn.cl/blog/como-implementar-ia-en-una-empresa)
 - [Cuánto cuesta implementar IA en una empresa en Chile](https://theburn.cl/blog/cuanto-cuesta-implementar-ia-empresa-chile)
 - [Agentes de IA para empresas en Chile](https://theburn.cl/blog/agentes-de-ia-para-empresas-chile)
+- [Guía de marketing ferial B2B (PDF)](https://theburn.cl/guia-marketing-ferial-b2b): qué hacer antes, durante y después de una feria, con checklist.
 - [LinkedIn](https://www.linkedin.com/company/the-burn-consultoria-comercial-y-marketing/)
 - [Instagram](https://www.instagram.com/the.burn.cl/)
