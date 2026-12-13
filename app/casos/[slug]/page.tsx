@@ -105,10 +105,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     { label: "El problema", title: h.contexto ?? "Contexto", body: caso.contexto },
     { label: "Diagnóstico", title: h.diagnostico ?? "Diagnóstico", body: caso.diagnostico },
     { label: "La regla", title: h.estrategia ?? "Estrategia", body: caso.estrategia },
-    { label: "El sistema", title: h.implementacion ?? "Implementación", body: caso.implementacion, flujo: true },
+    { label: caso.flujo ? "El sistema" : "Qué hicimos", title: h.implementacion ?? "Implementación", body: caso.implementacion, flujo: true },
     { label: "Resultado", title: h.resultado ?? "Resultado", body: caso.resultado },
     { label: "Aprendizajes", title: h.aprendizajes ?? "Aprendizajes", body: caso.aprendizajes },
-  ]
+  ].filter((s) => s.body.trim() !== "")
 
   return (
     <div data-tb className="bg-cream">
