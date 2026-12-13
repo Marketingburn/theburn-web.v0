@@ -170,6 +170,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       'consultoria-comercial-b2b',
       'implementacion-procesos-comerciales',
       'agencia-marketing-ventas-b2b',
+      'marketing-ferias-b2b',
+      'guia-marketing-ferial-b2b',
       'estrategia-comercial',
       'automatizacion-comercial',
       'power-bi-ventas',

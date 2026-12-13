@@ -214,6 +214,7 @@ const allCaseStudies: CaseStudy[] = [
       },
     ],
     serviciosUtilizados: [
+      { label: "Marketing ferial B2B", href: "/marketing-ferias-b2b" },
       { label: "Marketing y ventas B2B", href: "/agencia-marketing-ventas-b2b" },
       { label: "Estrategia comercial", href: "/estrategia-comercial" },
     ],
@@ -295,6 +296,7 @@ const allCaseStudies: CaseStudy[] = [
       },
     ],
     serviciosUtilizados: [
+      { label: "Marketing ferial B2B", href: "/marketing-ferias-b2b" },
       { label: "Marketing y ventas B2B", href: "/agencia-marketing-ventas-b2b" },
       { label: "Funnel digital de performance", href: "/servicios/funnel-digital-performance" },
     ],
