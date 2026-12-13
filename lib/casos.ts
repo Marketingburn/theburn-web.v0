@@ -223,21 +223,21 @@ const allCaseStudies: CaseStudy[] = [
     slug: "ecommerce-retorno-8x-optimizacion-marketing",
     cliente: "Ecommerce",
     industria: "Ecommerce",
-    titulo: "Ecommerce: de retorno negativo a 8x optimizando los recursos de marketing",
-    seoTitle: "Ecommerce: de retorno negativo a 8x | The Burn",
+    titulo: "Ecommerce: 80 % menos marketing digital y un retorno que pasó de negativo a 8x",
+    seoTitle: "Ecommerce: −80 % de marketing digital, retorno 8x | The Burn",
     metaDescription:
-      "Caso: un ecommerce que perdía dinero optimizó sus recursos de marketing, su estrategia y su pricing, sumó un producto complementario y pasó de retorno negativo a 8x.",
+      "Caso: un ecommerce que perdía dinero recortó un 80 % su marketing digital, optimizó su estrategia y su pricing, sumó un producto complementario y pasó de retorno negativo a 8x.",
     resumen:
-      "Un ecommerce perdía dinero con su inversión en marketing digital. Optimizamos los recursos de marketing, la estrategia y el pricing, y agregamos un producto complementario adecuado para su público. El retorno de la inversión pasó de negativo a 8x.",
+      "Un ecommerce perdía dinero con su inversión en marketing digital. Recortamos un 80 % el marketing digital y optimizamos los recursos que quedaron, la estrategia y el pricing, y agregamos un producto complementario adecuado para su público. Aun con ese recorte, el retorno de la inversión pasó de negativo a 8x.",
     problema: "Un ecommerce que perdía dinero con su inversión en marketing digital.",
-    queHicimos: "Optimización de los recursos de marketing, la estrategia y el pricing, más un producto complementario.",
+    queHicimos: "Recorte del 80 % del marketing digital, optimización de la estrategia y el pricing, y un producto complementario.",
     contexto: "La tienda invertía en marketing digital y perdía dinero: el retorno de la inversión era negativo.",
     diagnostico: "",
     estrategia: "",
     implementacion:
-      "Optimizamos los recursos de marketing, la estrategia y el pricing de la tienda, y agregamos un producto complementario adecuado para su público.",
-    resultado: "El retorno de la inversión pasó de negativo a 8x, con el producto adecuado para su público.",
-    kpis: ["Retorno de la inversión: de negativo a 8x"],
+      "Recortamos un 80 % el marketing digital y optimizamos los recursos de marketing que quedaron. Además ajustamos la estrategia y el pricing de la tienda, y agregamos un producto complementario adecuado para su público.",
+    resultado: "Aun con un 80 % menos de marketing digital, el retorno de la inversión pasó de negativo a 8x, con el producto adecuado para su público.",
+    kpis: ["Retorno de la inversión: de negativo a 8x con un 80 % menos de marketing digital"],
     tecnologia: [],
     aprendizajes: "",
     encabezados: {
@@ -245,12 +245,12 @@ const allCaseStudies: CaseStudy[] = [
       implementacion: "¿Qué hicimos?",
       resultado: "¿Qué resultado tuvo?",
     },
-    marcador: "Retorno: negativo → 8x",
+    marcador: "Marketing −80 % · Retorno: negativo → 8x",
     faqs: [
       {
         pregunta: "¿Se puede mejorar el retorno de un ecommerce sin invertir más en marketing digital?",
         respuesta:
-          "En este caso sí. Optimizamos los recursos de marketing, la estrategia y el pricing, y agregamos un producto complementario adecuado para el público de la tienda. El retorno de la inversión pasó de negativo a 8x.",
+          "En este caso sí. Recortamos un 80 % el marketing digital, optimizamos la estrategia y el pricing, y agregamos un producto complementario adecuado para el público de la tienda. El retorno de la inversión pasó de negativo a 8x.",
       },
     ],
     serviciosUtilizados: [
