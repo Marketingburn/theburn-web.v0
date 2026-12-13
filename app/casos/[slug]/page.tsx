@@ -189,11 +189,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {caso.cifras && caso.cifras.length > 0 ? (
               <CaseCifras cifras={caso.cifras} />
             ) : caso.kpis.length > 0 && (
-              <ol className="mt-16 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line sm:grid-cols-2 lg:grid-cols-4">
+              <ol
+                className={`mt-16 grid gap-px overflow-hidden rounded-lg border border-chart-line bg-chart-line ${
+                  caso.kpis.length === 1 ? "" : caso.kpis.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"
+                }`}
+              >
                 {caso.kpis.map((kpi, i) => (
                   <Reveal key={kpi} as="li" index={i} className="flex flex-col bg-cream p-6 md:p-8">
-                    <span className="font-mono text-[11px] tracking-widest text-smoke uppercase">Cifra 0{i + 1}</span>
-                    <span className="mt-6 border-t border-ink pt-4 font-heading text-2xl font-extrabold leading-tight uppercase">
+                    <span className="font-mono text-[11px] tracking-widest text-smoke uppercase">
+                      {caso.kpis.length === 1 ? "Resultado" : `Cifra 0${i + 1}`}
+                    </span>
+                    <span
+                      className={`mt-6 border-t border-ink pt-4 font-heading font-extrabold leading-tight uppercase ${
+                        caso.kpis.length === 1 ? "text-3xl md:text-5xl" : "text-2xl"
+                      }`}
+                    >
                       {kpi}
                     </span>
                   </Reveal>
