@@ -1,3 +1,4 @@
+import { CalBooking } from '@/components/cal-booking';
 import { ContactForm } from '@/components/contact-form';
 import { TrackedLink } from '@/components/tracked-link';
 
@@ -35,6 +36,20 @@ export default function ContactPage() {
         {/* Form card */}
         <div className="bg-white rounded-2xl border border-[#E8E3DA] p-10 shadow-lg">
           <ContactForm />
+        </div>
+
+        {/* Agendamiento directo (Cal.com) */}
+        <div id="agendar" className="mt-16 scroll-mt-28">
+          <h2
+            className="text-3xl md:text-4xl font-black uppercase text-[#0A0A0A] text-center mb-4"
+            style={{ fontFamily: 'var(--font-barlow-condensed)', lineHeight: '0.95' }}
+          >
+            ¿Prefieres agendar <span className="text-[#FF4500]">directo</span>?
+          </h2>
+          <p className="text-[#938B82] text-center max-w-2xl mx-auto mb-8" style={{ fontFamily: 'var(--font-barlow)' }}>
+            Elige un horario para una videollamada de 30 minutos, sin costo. Te llega la invitación con el link de Google Meet.
+          </p>
+          <CalBooking landing="contacto" />
         </div>
       </section>
 

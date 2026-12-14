@@ -1,6 +1,7 @@
 'use client'
 
 import { CampaignForm } from './campaign-form'
+import { CalBooking } from '../cal-booking'
 
 export function ClosingSection() {
   return (
@@ -17,6 +18,17 @@ export function ClosingSection() {
         {/* Final Form */}
         <div className="bg-white border-t-[12px] border-t-[#FF4500] p-8 sm:p-10 max-w-2xl mx-auto mb-8">
           <CampaignForm variant="closing" />
+        </div>
+
+        {/* Agendamiento directo (Cal.com) */}
+        <div id="agendar" className="max-w-2xl mx-auto mb-8 scroll-mt-16">
+          <p
+            className="text-white text-center font-black uppercase text-2xl sm:text-3xl mb-6"
+            style={{ fontFamily: 'var(--font-barlow-condensed)' }}
+          >
+            O agenda tu conversación de 30 minutos
+          </p>
+          <CalBooking landing="meta-ads-campana" />
         </div>
 
         {/* Badge */}
