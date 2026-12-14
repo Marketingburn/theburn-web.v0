@@ -19,7 +19,7 @@ const label = "font-mono text-xs tracking-widest text-ink uppercase"
 type Props = {
   /** Texto que llega en el correo como "necesidad". */
   necesidad?: string
-  /** Pide WhatsApp (obligatorio). */
+  /** Pide teléfono o WhatsApp (obligatorio). */
   telefono?: boolean
   /** Pregunta de selección única; la respuesta se suma a "necesidad". */
   pregunta?: { label: string; opciones: string[] }
@@ -83,7 +83,7 @@ export function ContactFormHome({
       {telefono && (
         <div>
           <label htmlFor="whatsapp" className={label}>
-            WhatsApp
+            Teléfono o WhatsApp
           </label>
           <input
             id="whatsapp"
