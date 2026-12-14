@@ -23,7 +23,7 @@ export function ContactSection({ defaultNecesidad }: ContactSectionProps) {
         {/* Subtítulo */}
         <p className="text-[#938B82] mb-12 text-lg"
            style={{ fontFamily: 'var(--font-barlow)' }}>
-          Cuéntanos tu caso. Te respondemos en menos de 24 horas hábiles.
+          Agenda una videollamada de 30 minutos, sin costo.
         </p>
         {/* Formulario — versión oscura */}
         <div className="[&_label]:text-white [&_input]:bg-white/5 [&_input]:border-white/10 [&_input]:text-white [&_input::placeholder]:text-white/30 [&_select]:bg-white/5 [&_select]:border-white/10 [&_select]:text-white [&_textarea]:bg-white/5 [&_textarea]:border-white/10 [&_textarea]:text-white [&_textarea::placeholder]:text-white/30 [&_option]:bg-[#1a1a1a] [&_option]:text-white">
