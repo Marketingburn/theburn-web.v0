@@ -1,7 +1,5 @@
 'use client'
 
-import { CampaignForm } from './campaign-form'
-
 export function ClosingSection() {
   return (
     <section className="bg-[#0A0A0A] py-16 px-4 sm:px-6 lg:px-8">
@@ -14,9 +12,15 @@ export function ClosingSection() {
           Quemamos los barcos. Avanzamos sin vuelta atrás.
         </h2>
 
-        {/* Final Form */}
-        <div className="bg-white border-t-[12px] border-t-[#FF4500] p-8 sm:p-10 max-w-2xl mx-auto mb-8">
-          <CampaignForm variant="closing" />
+        {/* Lleva al calendario del inicio */}
+        <div className="text-center mb-8">
+          <a
+            href="#agendar"
+            className="inline-block bg-[#FF4500] hover:bg-[#A02C00] text-white font-black py-4 px-8 uppercase tracking-widest transition-colors"
+            style={{ fontFamily: 'var(--font-barlow-condensed)' }}
+          >
+            Agendar conversación de 30 minutos
+          </a>
         </div>
 
         {/* Badge */}

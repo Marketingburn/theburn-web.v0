@@ -1,4 +1,4 @@
-import { ContactForm } from '@/components/contact-form';
+import { CalBooking } from '@/components/cal-booking';
 import { TrackedLink } from '@/components/tracked-link';
 
 export const metadata = {
@@ -28,13 +28,13 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-lg text-[#938B82] max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: 'var(--font-barlow)' }}>
-            Completa el formulario y te contactaremos en menos de 24 horas hábiles para conversar sobre tu empresa y ver si el diagnóstico de 3 semanas tiene sentido para ti.
+            Agenda una videollamada de 30 minutos, sin costo. Conversamos sobre tu empresa y vemos si el diagnóstico de 3 semanas tiene sentido para ti.
           </p>
         </div>
 
-        {/* Form card */}
-        <div className="bg-white rounded-2xl border border-[#E8E3DA] p-10 shadow-lg">
-          <ContactForm />
+        {/* Agendamiento directo (Cal.com) */}
+        <div id="agendar" className="scroll-mt-28">
+          <CalBooking landing="contacto" />
         </div>
       </section>
 

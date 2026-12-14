@@ -1,7 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { CampaignForm } from './campaign-form'
+import { CalBooking } from '../cal-booking'
 
 export function HeroSection() {
   return (
@@ -23,9 +22,9 @@ export function HeroSection() {
           Conversemos 30 minutos, sin costo. Si vemos cómo ayudarte, te proponemos por dónde partir.
         </p>
 
-        {/* Form */}
-        <div className="bg-white border-t-[12px] border-t-[#FF4500] p-8 sm:p-10 max-w-2xl mx-auto">
-          <CampaignForm variant="hero" />
+        {/* Agendamiento directo (Cal.com) */}
+        <div id="agendar" className="scroll-mt-16">
+          <CalBooking landing="meta-ads-campana" />
         </div>
       </div>
     </section>
