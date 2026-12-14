@@ -510,7 +510,7 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal index={1}>
-              <ContactFormHome />
+              <ContactFormHome telefono />
             </Reveal>
           </div>
         </section>
