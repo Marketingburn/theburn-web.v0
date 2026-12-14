@@ -492,8 +492,7 @@ export default function HomePage() {
                 <span className="block">Sin jerga.</span>
               </h2>
               <p className="mt-6 max-w-md text-lead text-ink/80">
-                Cuéntanos tu caso. Te respondemos en menos de 24 horas hábiles, con una persona del equipo y no con
-                un bot.
+                Agenda una videollamada de 30 minutos, sin costo, con una persona del equipo y no con un bot.
               </p>
               <p className="mt-6 max-w-md text-ink/80">
                 ¿Todavía no sabes por dónde empezar?{" "}

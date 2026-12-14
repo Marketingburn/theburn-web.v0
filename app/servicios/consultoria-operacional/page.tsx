@@ -720,7 +720,7 @@ export default function ConsultoriaOperacionalPage() {
               className="text-[#938B82] mb-8 text-sm"
               style={{ fontFamily: "var(--font-barlow)" }}
             >
-              Cuéntanos tu caso. Te respondemos en menos de 24 horas hábiles.
+              Agenda una videollamada de 30 minutos, sin costo.
             </p>
               <ContactForm defaultNecesidad="Consultoría Operacional" />
           </div>

@@ -391,7 +391,7 @@ export default function DiagnosticoPage() {
                 <span className="block">Sin jerga.</span>
               </h2>
               <p className="mt-6 max-w-md text-lead text-ink/80">
-                Cuéntanos tu caso. Te respondemos en menos de 24 horas hábiles.
+                Agenda una videollamada de 30 minutos, sin costo.
               </p>
               <p className="mt-8 font-mono text-xs tracking-widest text-smoke uppercase">
                 3 semanas · $400.000 + IVA · Santiago, Chile
