@@ -3,8 +3,7 @@
 // y son parte del enlazado interno que sostiene el SEO.
 
 export const SITE = "https://theburn.cl"
-// TODO(Jordan): confirmar el correo público. La API de contacto notifica a marketing@theburn.cl.
-export const EMAIL = "contacto@theburn.cl"
+export const EMAIL = "marketing@theburn.cl"
 
 export type NavLink = { label: string; href: string }
 

@@ -41,7 +41,7 @@ export function CalBooking({ landing }: { landing: string }) {
     Cal('init', ns, { origin: 'https://app.cal.com' })
     const api = Cal.ns[ns]
     api('inline', { elementOrSelector: `#${id}`, calLink: CAL_LINK, config: { layout: 'month_view', theme: 'light', 'metadata[landing]': landing } })
-    api('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#FF4500', 'cal-brand-text': '#FFFFFF' } } })
+    api('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: true, cssVarsPerTheme: { light: { 'cal-brand': '#FF4500', 'cal-brand-text': '#FFFFFF' } } })
     let sent = false
     const onBooked = () => {
       if (sent) return
@@ -53,5 +53,5 @@ export function CalBooking({ landing }: { landing: string }) {
     api('on', { action: 'bookingSuccessful', callback: onBooked })
   }, [id, landing])
 
-  return <div id={id} className="min-h-[640px] w-full overflow-auto rounded-2xl border border-[#E8E3DA] bg-white" />
+  return <div id={id} className="mx-auto min-h-[480px] w-full max-w-[760px] overflow-auto rounded-2xl border border-[#E8E3DA] bg-white" />
 }

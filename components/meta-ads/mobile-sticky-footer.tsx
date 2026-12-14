@@ -2,7 +2,7 @@
 
 export function MobileStickyFooter() {
   const handleScroll = () => {
-    document.getElementById('closing-form')?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('agendar')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (

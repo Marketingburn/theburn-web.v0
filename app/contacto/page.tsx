@@ -1,5 +1,4 @@
 import { CalBooking } from '@/components/cal-booking';
-import { ContactForm } from '@/components/contact-form';
 import { TrackedLink } from '@/components/tracked-link';
 
 export const metadata = {
@@ -29,26 +28,12 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-lg text-[#938B82] max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: 'var(--font-barlow)' }}>
-            Completa el formulario y te contactaremos en menos de 24 horas hábiles para conversar sobre tu empresa y ver si el diagnóstico de 3 semanas tiene sentido para ti.
+            Agenda una videollamada de 30 minutos, sin costo. Conversamos sobre tu empresa y vemos si el diagnóstico de 3 semanas tiene sentido para ti.
           </p>
-        </div>
-
-        {/* Form card */}
-        <div className="bg-white rounded-2xl border border-[#E8E3DA] p-10 shadow-lg">
-          <ContactForm />
         </div>
 
         {/* Agendamiento directo (Cal.com) */}
-        <div id="agendar" className="mt-16 scroll-mt-28">
-          <h2
-            className="text-3xl md:text-4xl font-black uppercase text-[#0A0A0A] text-center mb-4"
-            style={{ fontFamily: 'var(--font-barlow-condensed)', lineHeight: '0.95' }}
-          >
-            ¿Prefieres agendar <span className="text-[#FF4500]">directo</span>?
-          </h2>
-          <p className="text-[#938B82] text-center max-w-2xl mx-auto mb-8" style={{ fontFamily: 'var(--font-barlow)' }}>
-            Elige un horario para una videollamada de 30 minutos, sin costo. Te llega la invitación con el link de Google Meet.
-          </p>
+        <div id="agendar" className="scroll-mt-28">
           <CalBooking landing="contacto" />
         </div>
       </section>
