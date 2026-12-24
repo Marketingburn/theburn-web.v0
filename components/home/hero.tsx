@@ -1,17 +1,20 @@
 "use client"
 
 import { useRef } from "react"
-import Image from "next/image"
+import { Rotate3d } from "lucide-react"
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { GaleonFijo, useGaleon } from "@/components/home/galeon/galeon-vivo"
 import { Scramble } from "@/components/site/scramble"
 
 /**
  * Hero "Niebla": escena cinematográfica a pantalla completa.
- * La foto ocupa todo; al bajar, la niebla se abre hacia los lados y la cámara se
- * acerca al galeón. El texto sube y deja paso a una segunda frase.
+ * El galeón 3D ocupa todo y se gira arrastrando; al bajar, la niebla se abre hacia los
+ * lados y la cámara se acerca. El texto sube y deja paso a una segunda frase.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
+  const escena = useRef<HTMLDivElement>(null)
+  const { marco, vivo, usado, gira } = useGaleon(escena)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
   // Mapeo por función: evita la aceleración nativa (ScrollTimeline), que calcula mal el
@@ -44,17 +47,13 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} aria-labelledby="hero-title" className="relative h-[230svh]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-cream">
+      <div
+        ref={escena}
+        className={`sticky top-0 h-svh overflow-hidden bg-cream [&_h1]:cursor-auto [&_p]:cursor-auto ${vivo ? "touch-pan-y touch-pinch-zoom" : ""}`}
+      >
         <motion.div className="absolute inset-0 origin-[74%_60%]" style={{ transform: imgTransform }}>
-          <Image
-            src="/images/galeon-amanecer-hd.jpg"
-            alt="Galeón español del siglo XVII navegando entre la bruma al amanecer, con la cruz de Borgoña en la vela mayor"
-            fill
-            priority
-            sizes="100vw"
-            quality={90}
-            className="object-cover object-[74%_50%]"
-          />
+          <GaleonFijo />
+          <div ref={marco} aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${vivo ? "" : "opacity-0"}`} />
         </motion.div>
 
         {/* Escritorio: lavado a la izquierda. Móvil: lavado abajo, para dejar el galeón despejado arriba */}
@@ -81,7 +80,7 @@ export function Hero() {
         {/* Coordenadas */}
         <div
           aria-hidden
-          className="pointer-events-none absolute top-24 right-5 z-10 hidden flex-col items-end gap-1 font-mono text-[11px] tracking-widest text-ink/70 uppercase md:flex md:right-8"
+          className="pointer-events-none absolute top-24 right-5 z-10 hidden flex-col items-end gap-1 max-lg:top-20 max-lg:gap-0.5 font-mono text-[11px] tracking-widest text-ink/70 uppercase md:flex md:right-8"
         >
           <Scramble text="LAT 33°27′S" delay={900} />
           <Scramble text="LON 70°40′W" delay={1050} />
@@ -93,7 +92,7 @@ export function Hero() {
           className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 md:justify-center md:px-8 md:pt-16 md:pb-0"
           style={{ transform: textT, opacity: textOpacity }}
         >
-          <h1 id="hero-title" className="flex flex-col gap-4 md:gap-5">
+          <h1 id="hero-title" className="flex flex-col self-start gap-4 md:gap-5">
             <span className="hero-fade flex items-center gap-3 font-mono text-xs tracking-widest text-ink/80 uppercase [animation-delay:500ms]">
               <span aria-hidden className="inline-block size-2 shrink-0 rounded-full bg-burn" />
               Consultora de IA, marketing y comercial B2B en Chile
@@ -125,10 +124,32 @@ export function Hero() {
               Ver el método
             </a>
           </div>
-          <p className="hero-fade mt-5 font-mono text-xs tracking-wider text-ink/70 uppercase [animation-delay:1100ms]">
+          <p className="hero-fade mt-5 self-start font-mono text-xs tracking-wider text-ink/70 uppercase [animation-delay:1100ms]">
             Diagnóstico de 3 semanas · $400.000 + IVA
           </p>
+          {vivo && (
+            <button
+              type="button"
+              onClick={gira}
+              className={`group inline-flex h-11 items-center gap-3 font-mono text-[11px] tracking-widest text-ink/70 uppercase transition-opacity duration-700 hover:text-ink max-md:order-first max-md:mb-2 max-md:self-end md:absolute md:right-64 md:bottom-14 ${usado ? "pointer-events-none opacity-0 focus-visible:opacity-100" : ""}`}
+            >
+              {/* En pantallas bajas el texto taparía el casco: queda solo el botón, al lado del barco */}
+              <span className="hero-fade [@media(max-height:760px)]:max-md:sr-only">
+                Arrastra para girar<span className="sr-only"> el galeón, o presiona Enter</span>
+              </span>
+              <span aria-hidden className="hero-fade grid size-11 place-items-center rounded-full border border-ink/20 bg-cream/40 group-hover:border-ink">
+                <Rotate3d className="size-5" strokeWidth={1.5} />
+              </span>
+            </button>
+          )}
         </motion.div>
+
+        {/* Bruma baja: sube con la segunda frase, para que el naranjo se lea sobre el agua */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-[radial-gradient(95%_100%_at_28%_100%,rgb(245_241_234/0.94)_0%,rgb(245_241_234/0.78)_48%,transparent_100%)] max-md:bg-[linear-gradient(0deg,rgb(245_241_234/0.94)_0%,rgb(245_241_234/0.76)_60%,transparent_100%)]"
+          style={{ opacity: line2Opacity }}
+        />
 
         {/* Segunda frase */}
         <motion.div

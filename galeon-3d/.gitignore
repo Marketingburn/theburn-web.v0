@@ -1,0 +1,4 @@
+# Se regenera con ./genera.sh
+/cache/
+/previa/
+__pycache__/
