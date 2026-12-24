@@ -49,8 +49,12 @@ export const metadata: Metadata = {
   // método de verificación por DNS/registro del dominio. Sitemap a enviar:
   // https://theburn.cl/sitemap.xml
   icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
+    // El .ico declara 32x32 para que Chrome prefiera el SVG, que se ve nítido en cualquier tamaño.
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   openGraph: {
     type: "website",
