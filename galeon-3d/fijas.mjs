@@ -14,10 +14,10 @@ const pagina = `<!doctype html><meta charset="utf-8"><canvas id="c"></canvas><sc
 import { creaVisor, AZ0 } from "/visor/visor.ts"
 const c = document.getElementById("c")
 const gl = c.getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: true })
-try { window.visor = await creaVisor(gl, "/galeon", 8); window.listo = "ok" } catch (e) { window.listo = e.message }
+try { const v = await creaVisor(gl, "/galeon"); await v.completa(8); window.visor = v; window.listo = "ok" } catch (e) { window.listo = e.message }
 window.foto = async (corte, w, h) => {
   c.width = w; c.height = h
-  visor.dibuja(0, AZ0, 0, corte); gl.finish()
+  visor.dibuja(0, AZ0, 0, corte, true); gl.finish()
   const b = await new Promise((r) => c.toBlob(r, "image/png"))
   await fetch("/sube/" + corte, { method: "POST", body: b })
   return gl.getError()

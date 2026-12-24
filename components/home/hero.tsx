@@ -53,7 +53,8 @@ export function Hero() {
       >
         <motion.div className="absolute inset-0 origin-[74%_60%]" style={{ transform: imgTransform }}>
           <GaleonFijo />
-          <div ref={marco} aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${vivo ? "" : "opacity-0"}`} />
+          {/* Casi transparente mientras ensaya: con opacidad cero el navegador no lo dibuja y no se sabría si alcanza el ritmo */}
+          <div ref={marco} aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${vivo ? "" : "opacity-[0.01]"}`} />
         </motion.div>
 
         {/* Escritorio: lavado a la izquierda. Móvil: lavado abajo, para dejar el galeón despejado arriba */}

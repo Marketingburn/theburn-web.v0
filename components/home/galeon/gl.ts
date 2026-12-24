@@ -95,12 +95,16 @@ export function textura(gl: GL, unidad: number, a: Ajustes = {}, destino: number
   gl.texParameteri(destino, gl.TEXTURE_WRAP_T, a.repiteT ? gl.REPEAT : gl.CLAMP_TO_EDGE)
   gl.texParameteri(destino, gl.TEXTURE_MIN_FILTER, a.min ?? gl.LINEAR)
   gl.texParameteri(destino, gl.TEXTURE_MAG_FILTER, a.mag ?? gl.LINEAR)
-  const ext = a.aniso ? gl.getExtension("EXT_texture_filter_anisotropic") : null
-  if (ext && a.aniso) {
-    const tope = gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number
-    gl.texParameterf(destino, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(a.aniso, tope))
-  }
+  if (a.aniso) nitidez(gl, unidad, a.aniso, destino)
   return t
+}
+
+/** Lecturas de más para que una textura vista casi de lado no se emborrone: a más lecturas, más trabajo. */
+export function nitidez(gl: GL, unidad: number, lecturas: number, destino: number = gl.TEXTURE_2D) {
+  const ext = gl.getExtension("EXT_texture_filter_anisotropic")
+  if (!ext) return
+  gl.activeTexture(gl.TEXTURE0 + unidad)
+  gl.texParameterf(destino, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(lecturas, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))
 }
 
 export function lienzo(gl: GL, t: WebGLTexture, capa?: number): WebGLFramebuffer {

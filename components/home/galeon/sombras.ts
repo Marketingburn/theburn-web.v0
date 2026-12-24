@@ -417,6 +417,10 @@ void main() {
   float i = float(gl_VertexID / int(uMalla.y)), j = float(gl_VertexID % int(uMalla.y));
   float q = (uAbanico.z - uAbanico.w) / (uMalla.x - 1.), r = uOjo.z / tan(uAbanico.z - q * i);
   float a = uAbanico.x + uAbanico.y * (1. - 2. * j / (uMalla.y - 1.));
+  // la orilla se estira hacia afuera: si no, una ola cercana deja ver dónde termina el agua
+  if (i < .5) r *= .3;
+  if (j < .5) a += .6;
+  if (j > uMalla.y - 1.5) a -= .6;
   vX = uOjo.xy + r * vec2(cos(a), sin(a));
   vP = vec3(vX, 0.);
   float paso = max(r * r / uOjo.z * q, r * 2. * uAbanico.y / uMalla.y);

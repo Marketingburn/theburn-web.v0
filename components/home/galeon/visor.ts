@@ -1,10 +1,12 @@
 import { camara, type Corte } from "./camara"
-import { balanceo, buffer, lienzo, malla, programas, respira, textura, type GL, type Mat, type Programa } from "./gl"
+import { balanceo, buffer, lienzo, malla, nitidez, programas, respira, textura, type GL, type Mat, type Programa } from "./gl"
 import { indices, leePaquete, type Paquete } from "./paquete"
 import * as S from "./sombras"
 import { telas } from "./tela"
 
 export { AZ0 } from "./camara"
+export { mideCosto, midePulso } from "./prueba"
+export { llevaRitmo } from "./ritmo"
 
 const TAU = Math.PI * 2
 const GR = Math.PI / 180
@@ -16,6 +18,8 @@ const T = { tRuido: 0, tBruma: 1, tCielo: 2, tEntorno: 3, tCasco: 4, tTela: 5, t
 const REF = { ancho: 66, base: -1, alto: 48, w: 512, h: 128 }
 const JIRONES = [[1.2, 0.42, 5.0], [3.0, 0.42, 4.6], [5.4, 0.36, 4.0], [8.6, 0.28, 3.4]]
 const OLA = 128
+/** Nitidez de las olas a lo lejos en cada calidad. */
+const NITIDAS = { completa: 16, liviana: 2 }
 
 type Pieza = { v: WebGLVertexArrayObject; n: number }
 
@@ -84,11 +88,14 @@ async function imagen(url: string, signal?: AbortSignal): Promise<Blob> {
 const CRUDA: ImageBitmapOptions = { premultiplyAlpha: "none", colorSpaceConversion: "none" }
 
 export type Visor = {
-  dibuja: (seg: number, az: number, el: number, corte: Corte) => void
+  /** Prepara el agua completa, que cuesta casi el doble: cada punto promedia `tomas` direcciones. Antes, todo sale en liviano. */
+  completa: (tomas: number) => Promise<void>
+  dibuja: (seg: number, az: number, el: number, corte: Corte, completo?: boolean) => void
   destruye: () => void
 }
 
-export async function creaVisor(gl: GL, base: string, tomas: number, signal?: AbortSignal): Promise<Visor> {
+/** Deja listo el galeón en calidad liviana: el mismo barco, con un agua más simple. */
+export async function creaVisor(gl: GL, base: string, signal?: AbortSignal): Promise<Visor> {
   if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("galeón: sin texturas de media precisión")
   if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) throw new Error("galeón: texturas muy chicas")
   const turno = async () => {
@@ -109,7 +116,7 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
       jiron: [S.JIRON_V, S.JIRON_F],
       olas: [S.PANTALLA, S.OLAS],
       estela: [S.PANTALLA, S.ESTELA],
-      mar: [S.MAR_V, `#define TOMAS ${tomas}\n${S.MAR_F}`],
+      mar: [S.MAR_V, `#define TOMAS 1\n${S.MAR_F}`],
     },
     T,
     signal,
@@ -164,10 +171,10 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
   textura(gl, T.tCasco1)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, d.casco.length, 1, 0, gl.RED, gl.FLOAT, Float32Array.from(d.casco, (v) => v / 1000))
 
-  const tOlas = textura(gl, T.tOlas, { ...MIP, repiteS: true, repiteT: true, aniso: 16 }, gl.TEXTURE_2D_ARRAY)
+  const tOlas = textura(gl, T.tOlas, { ...MIP, repiteS: true, repiteT: true, aniso: NITIDAS.liviana }, gl.TEXTURE_2D_ARRAY)
   gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 8, gl.RGBA16F, OLA, OLA, m.mar.length)
   const fOlas = m.mar.map((_, i) => lienzo(gl, tOlas, i))
-  const tEstela = textura(gl, T.tEstela, { ...MIP, aniso: 16 })
+  const tEstela = textura(gl, T.tEstela, { ...MIP, aniso: NITIDAS.liviana })
   gl.texStorage2D(gl.TEXTURE_2D, 9, gl.RGBA16F, 256, 256)
   const fEstela = lienzo(gl, tEstela)
   const tEntorno = textura(gl, T.tEntorno, { ...MIP, repiteS: true })
@@ -210,16 +217,19 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
     ])
   const vRectos = cabos(0)
   const vComba = cabos(m.cabosRectos)
-  // la superficie del mar: con más puntos la imagen no cambia y en el celular se nota el costo
-  const [nr, na] = tomas < 4 ? [130, 90] : [190, 110]
-  const red = new Uint16Array((nr - 1) * (na - 1) * 6)
-  for (let i = 0, k = 0; i < nr - 1; i++)
-    for (let j = 0; j < na - 1; j++) {
-      const a = i * na + j
-      red.set([a, a + 1, a + na + 1, a, a + na + 1, a + na], k)
-      k += 6
-    }
-  const vMar: Pieza = { v: malla(gl, [], red), n: red.length }
+  // la superficie del mar: con más puntos la imagen casi no cambia y en el celular se nota el costo
+  const superficie = (nr: number, na: number) => {
+    const red = new Uint16Array((nr - 1) * (na - 1) * 6)
+    for (let i = 0, k = 0; i < nr - 1; i++)
+      for (let j = 0; j < na - 1; j++) {
+        const a = i * na + j
+        red.set([a, a + 1, a + na + 1, a, a + na + 1, a + na], k)
+        k += 6
+      }
+    return { v: malla(gl, [], red), n: red.length, nr, na }
+  }
+  const liviano = { p: P.mar, ...superficie(40, 32) }
+  let entero: typeof liviano | undefined
 
   // ---- escena compartida
   const datos = new Float32Array(140)
@@ -320,7 +330,20 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
     gl.drawElements(gl.TRIANGLES, vTela.n, gl.UNSIGNED_SHORT, 0)
   }
 
-  const dibuja: Visor["dibuja"] = (seg, az, el, corte) => {
+  const completa: Visor["completa"] = async (tomas) => {
+    const { mar } = await programas(gl, { mar: [S.MAR_V, `#define TOMAS ${tomas}\n${S.MAR_F}`] }, T, signal)
+    entero = { p: mar, ...(tomas < 4 ? superficie(130, 90) : superficie(190, 110)) }
+  }
+
+  let [antes, par, vistas] = [false, true, -1]
+  const dibuja: Visor["dibuja"] = (seg, az, el, corte, completo = false) => {
+    const mar = (completo && entero) || liviano
+    if (completo !== antes) {
+      antes = completo
+      const lecturas = completo ? NITIDAS.completa : NITIDAS.liviana
+      nitidez(gl, T.tOlas, lecturas, gl.TEXTURE_2D_ARRAY)
+      nitidez(gl, T.tEstela, lecturas)
+    }
     const [w, h] = [gl.drawingBufferWidth, gl.drawingBufferHeight]
     const c = camara(corte, az, el, seg, w, h)
     const s = (k: number, f: number) => Math.sin((TAU * k * seg) / 10 + f)
@@ -347,43 +370,50 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
     gl.bindBuffer(gl.ARRAY_BUFFER, bRelinga)
     gl.bufferData(gl.ARRAY_BUFFER, paño.relingas, gl.DYNAMIC_DRAW)
 
+    // el liviano no rehace todo en cada cuadro: el reflejo va cuadro por medio, y las olas, unas 30 veces por segundo
+    par = !par
     gl.disable(gl.BLEND)
-    gl.disable(gl.DEPTH_TEST)
-    gl.viewport(0, 0, OLA, OLA)
-    let u = usa(P.olas)
-    olas.forEach((b, j) => {
-      for (let i = 0; i < m.olas; i++) b.q[i * 4 + 3] = (b.fase[i] - b.w[i] * seg) % TAU
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fOlas[j])
-      gl.uniform4fv(u.uOla, b.q)
-      gl.uniform1f(u.uLado, b.L)
-      pantalla()
-    })
-    gl.activeTexture(gl.TEXTURE0 + T.tOlas)
-    gl.generateMipmap(gl.TEXTURE_2D_ARRAY)
+    if (completo || par || Math.abs(seg - vistas) > 0.025) {
+      vistas = seg
+      gl.disable(gl.DEPTH_TEST)
+      gl.viewport(0, 0, OLA, OLA)
+      const u = usa(P.olas)
+      olas.forEach((b, j) => {
+        for (let i = 0; i < m.olas; i++) b.q[i * 4 + 3] = (b.fase[i] - b.w[i] * seg) % TAU
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fOlas[j])
+        gl.uniform4fv(u.uOla, b.q)
+        gl.uniform1f(u.uLado, b.L)
+        pantalla()
+      })
+      gl.activeTexture(gl.TEXTURE0 + T.tOlas)
+      gl.generateMipmap(gl.TEXTURE_2D_ARRAY)
+    }
 
     // el barco visto de frente a la cámara, para reflejarlo
     const [ax, ay] = c.barco
-    const copia = new Float32Array([
-      (2 * ay) / REF.ancho, 0, ax / 100, 0,
-      (-2 * ax) / REF.ancho, 0, ay / 100, 0,
-      0, 2 / REF.alto, 0, 0,
-      0, (-2 * REF.base) / REF.alto - 1, 0, 1,
-    ])
     gl.enable(gl.DEPTH_TEST)
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fReflejo)
-    gl.viewport(0, 0, REF.w, REF.h)
     gl.clearColor(0, 0, 0, 0)
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-    macizo(true, copia)
-    gl.activeTexture(gl.TEXTURE0 + T.tReflejo)
-    gl.generateMipmap(gl.TEXTURE_2D)
+    if (completo || !par) {
+      const copia = new Float32Array([
+        (2 * ay) / REF.ancho, 0, ax / 100, 0,
+        (-2 * ax) / REF.ancho, 0, ay / 100, 0,
+        0, 2 / REF.alto, 0, 0,
+        0, (-2 * REF.base) / REF.alto - 1, 0, 1,
+      ])
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fReflejo)
+      gl.viewport(0, 0, REF.w, REF.h)
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+      macizo(true, copia)
+      gl.activeTexture(gl.TEXTURE0 + T.tReflejo)
+      gl.generateMipmap(gl.TEXTURE_2D)
+    }
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, w, h)
-    gl.clear(gl.DEPTH_BUFFER_BIT)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     macizo(false, null)
 
-    u = usa(P.mar)
+    let u = usa(mar.p)
     // plano vertical del barco: su eje, o algo girado cuando se mira casi de punta
     const punta = Math.atan2(-ay, ax * Math.sign(ax || 1))
     const abre = Math.max(40 * GR - Math.abs(punta), 0) * (punta < 0 ? -1 : 1)
@@ -392,9 +422,9 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
     gl.uniform2f(u.uEslora, m.eslora[0], m.eslora[1])
     gl.uniform4fv(u.uBanda, bandas)
     gl.uniform4fv(u.uAbanico, c.mar)
-    gl.uniform2f(u.uMalla, nr, na)
-    gl.bindVertexArray(vMar.v)
-    gl.drawElements(gl.TRIANGLES, vMar.n, gl.UNSIGNED_SHORT, 0)
+    gl.uniform2f(u.uMalla, mar.nr, mar.na)
+    gl.bindVertexArray(mar.v)
+    gl.drawElements(gl.TRIANGLES, mar.n, gl.UNSIGNED_SHORT, 0)
 
     gl.depthFunc(gl.LEQUAL)
     usa(P.fondo)
@@ -425,5 +455,5 @@ export async function creaVisor(gl: GL, base: string, tomas: number, signal?: Ab
     gl.depthMask(true)
   }
 
-  return { dibuja, destruye: () => gl.getExtension("WEBGL_lose_context")?.loseContext() }
+  return { completa, dibuja, destruye: () => gl.getExtension("WEBGL_lose_context")?.loseContext() }
 }
